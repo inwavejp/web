@@ -14,12 +14,11 @@
   <meta property="og:title" content="inwave.｜中小企業のAI・DX支援と社内システム開発">
   <meta property="og:description" content="AI・システム開発・Web制作を通じて、中小企業の成長を支えます。">
   <meta property="og:url" content="https://inwave.jp/">
-  <meta property="og:image" content="https://inwave.jp/assets/wave.webp">
-  <meta property="og:image:alt" content="inwave. の文字を横切るガラスの波と、青い半透明のキー">
+  <meta property="og:image" content="https://inwave.jp/assets/mist.webp">
+  <meta property="og:image:alt" content="淡い青の光に浮かぶ、透き通ったガラスの輪郭">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="wave.js" defer></script>
 </head>
 <body class="inwave-surface">
   <div class="page inwave-surface" id="top">
@@ -35,28 +34,13 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="headline">
+        <picture class="hero-image" aria-hidden="true">
+          <source media="(max-width: 650px)" srcset="assets/mist-small.webp" width="720" height="612">
+          <img src="assets/mist.webp" width="1680" height="600" alt="" fetchpriority="high">
+        </picture>
         <div class="hero-heading">
-          <p class="hero-kicker" lang="en">Technology for business</p>
           <h1 id="headline"><span>テクノロジーで、</span><span>企業の未来を変える。</span></h1>
           <p class="hero-intro"><span>AI・システム開発・Web制作を通じて、</span><span>中小企業の成長を支えます。</span></p>
-        </div>
-        <div class="wave-stage" id="wave-stage">
-          <picture class="wave-poster">
-            <source media="(max-width: 520px)" srcset="assets/wave-small.webp">
-            <source media="(max-width: 850px)" srcset="assets/wave-medium.webp">
-            <img src="assets/wave.webp" width="1680" height="520" fetchpriority="high"
-              alt="inwave. の濃紺の文字を横切るガラスの波と、チルダを刻んだ青いキー">
-          </picture>
-          <canvas class="wave-canvas" aria-hidden="true"></canvas>
-          <button class="wave-key" type="button" aria-label="青いキーを押して波を起こす" aria-keyshortcuts="~" hidden>
-            <img src="assets/wave-key.webp" width="540" height="540" alt="" draggable="false">
-          </button>
-          <div class="wave-tools" hidden>
-            <span class="wave-hint">「~」を押すと波が広がります</span>
-            <button class="wave-toggle" type="button" aria-label="波の動きを一時停止" title="波の動きを一時停止">
-              <span class="wave-toggle-icon" aria-hidden="true"></span>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -70,19 +54,19 @@
         <h2 class="index" id="services-title"><span lang="en">Services</span><span class="visually-hidden">　サービス紹介</span></h2>
         <div class="service-list">
           <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">01</span><span class="service-name">社内システム開発</span><span class="price">個別見積もり</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <summary><span class="service-name">社内システム開発</span><span class="price">個別見積もり</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
             <p>表計算や台帳に分かれた情報をつなぎ、入力・集計・共有を業務に合わせて設計します。必要な機能と、今お使いのシステムとの連携範囲に応じてお見積もりします。</p>
           </details>
           <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">02</span><span class="service-name">AI導入・業務効率化</span><span class="price">10万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <summary><span class="service-name">AI導入・業務効率化</span><span class="price">10万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
             <p>要約、下書き、社内資料の検索など、手間のかかる業務を一つ選びます。担当者の確認も含めて、日々の仕事で使える手順を整えます。</p>
           </details>
           <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">03</span><span class="service-name">Webサイト制作</span><span class="price">15万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <summary><span class="service-name">Webサイト制作</span><span class="price">15万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
             <p>事業やサービスの伝え方を整理し、スマートフォンでの読みやすさ、表示速度、問い合わせへの導線を備えたサイトを制作します。</p>
           </details>
           <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">04</span><span class="service-name">DXパートナー</span><span class="price"><small>月額</small>5万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <summary><span class="service-name">DXパートナー</span><span class="price"><small>月額</small>5万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
             <p>改善したい業務の優先順位を一緒に決めます。導入した仕組みの見直しや、次の改善に継続して取り組む月額支援です。</p>
           </details>
         </div>
