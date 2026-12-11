@@ -14,12 +14,14 @@
   <meta property="og:title" content="inwave.｜中小企業のAI・DX支援と社内システム開発">
   <meta property="og:description" content="AI・システム開発・Web制作を通じて、中小企業の成長を支えます。">
   <meta property="og:url" content="https://inwave.jp/">
-  <meta property="og:image" content="https://inwave.jp/assets/glass.webp">
-  <meta property="og:image:alt" content="縦の溝を通してコバルトブルーの光がにじむガラス">
+  <meta property="og:image" content="https://inwave.jp/assets/workspace-preview.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="inwaveのトップページ。案件一覧と進捗の内訳を表示した業務画面のサンプル">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="glass-light.js" defer></script>
+  <script src="workspace-demo.js" defer></script>
 </head>
 <body class="inwave-surface">
   <div class="page inwave-surface" id="top">
@@ -34,17 +36,52 @@
     </header>
 
     <main id="main">
-      <section class="glass-hero" aria-labelledby="headline">
-        <picture class="glass-visual">
+      <section class="system-hero" aria-labelledby="headline">
+        <picture class="system-light">
           <source media="(max-width: 650px)" srcset="assets/glass-small.webp" width="780" height="621">
           <img src="assets/glass.webp" width="1680" height="560" fetchpriority="high" alt="">
         </picture>
-        <div class="glass-pane">
+        <div class="system-heading">
           <p class="hero-kicker" lang="en">Technology for business</p>
           <h1 id="headline"><span>テクノロジーで、</span><span>企業の未来を変える。</span></h1>
-          <p class="hero-intro"><span>AI・システム開発・Web制作</span><span>を通じて、</span><br><span>中小企業の成長を</span><span>支えます。</span></p>
-          <a class="hero-link" href="#services">支援内容を見る <span aria-hidden="true">↓</span></a>
+          <p class="hero-intro"><span>AI・システム開発・Web制作</span><span>を通じて、</span><span>中小企業の成長を</span><span>支えます。</span></p>
         </div>
+        <figure class="workspace" aria-labelledby="workspace-title">
+          <figcaption class="workspace-bar">
+            <span class="workspace-name" id="workspace-title"><span class="workspace-mark" aria-hidden="true"></span>案件管理</span>
+            <span class="sample-note">画面サンプル<span aria-hidden="true"> / </span><span class="visually-hidden">、</span>架空データ</span>
+          </figcaption>
+          <div class="workspace-body">
+            <section class="overview" aria-labelledby="overview-title">
+              <h2 id="overview-title">進捗の内訳</h2>
+              <div class="overview-content">
+                <div class="phase-chart" aria-hidden="true"><span><b data-total>4</b> 件</span></div>
+                <ul class="phase-key">
+                  <li data-phase="new"><span>受付</span><span><b data-count>1</b> 件</span></li>
+                  <li data-phase="active"><span>対応中</span><span><b data-count>2</b> 件</span></li>
+                  <li data-phase="done"><span>完了</span><span><b data-count>1</b> 件</span></li>
+                </ul>
+              </div>
+            </section>
+            <section class="case-list" aria-labelledby="cases-title">
+              <h2 id="cases-title">案件一覧</h2>
+              <table>
+                <caption class="visually-hidden">案件ごとの担当部門と進捗</caption>
+                <thead><tr><th scope="col">案件名</th><th scope="col" class="owner">担当</th><th scope="col" id="phase-title">進捗</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" id="case-quote">見積書の作成</th><td class="owner">営業</td><td><span class="phase-field" data-phase="active"><span>対応中</span></span></td></tr>
+                  <tr><th scope="row" id="case-delivery">納期の調整</th><td class="owner">業務</td><td><span class="phase-field" data-phase="new"><span>受付</span></span></td></tr>
+                  <tr><th scope="row" id="case-invoice">請求内容の確認</th><td class="owner">経理</td><td><span class="phase-field" data-phase="active"><span>対応中</span></span></td></tr>
+                  <tr><th scope="row" id="case-documents">資料の送付</th><td class="owner">営業</td><td><span class="phase-field" data-phase="done"><span>完了</span></span></td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+          <template id="phase-picker">
+            <select><option value="new">受付</option><option value="active">対応中</option><option value="done">完了</option></select>
+          </template>
+          <p class="visually-hidden" role="status" data-feedback></p>
+        </figure>
       </section>
 
       <section class="section about" id="about" aria-labelledby="about-title">
