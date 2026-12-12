@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://inwave.jp/assets/social.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="inwaveと営業管理システムのデモ画面">
+  <meta property="og:image:alt" content="inwaveのトップページ。ご相談から運用・改善までの流れ">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/NotoSansJP.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -31,11 +31,10 @@
     <div class="wrap header-inner">
       <a class="wordmark" lang="en" href="#top" aria-label="inwave トップ"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>inwave.</a>
       <nav id="navigation" aria-label="メインメニュー">
-        <a href="#services">サービス</a>
-        <a href="#demo">開発例</a>
-        <a href="#process">開発の流れ</a>
-        <a href="#about">私たちについて</a>
-        <a href="#faq">よくある質問</a>
+        <a href="#services" lang="en">Services</a>
+        <a href="#solutions" lang="en">Solutions</a>
+        <a href="#works" lang="en">Works</a>
+        <a href="#about" lang="en">About</a>
         <a href="#contact" class="mobile-contact">お問い合わせ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
       </nav>
       <div class="header-actions">
@@ -73,8 +72,8 @@
     </section>
 
     <section class="wrap about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="subtle-title">私たちについて</h2>
-      <p>inwave（インウェーブ）は、中小企業のシステム開発とAI導入を支援する個人事業です。普段お使いの帳票やツールを一緒に見ながら、日々の仕事で手間のかかる部分を探します。</p>
+      <h2 id="about-title" class="subtle-title">inwaveについて</h2>
+      <p>inwave（インウェーブ）は、中小企業の業務改善を支援します。普段使っている帳票やツールを一緒に見ながら、何度も入力する手間や、必要な情報を探す時間を減らす仕組みをつくります。</p>
     </section>
 
     <section class="wrap block" id="services" aria-labelledby="services-title">
@@ -105,11 +104,34 @@
       </div>
     </section>
 
-    <section class="wrap block" id="demo" aria-labelledby="demo-title">
-      <div class="intro demo-intro">
+    <section class="wrap block" id="solutions" aria-labelledby="solutions-title">
+      <div class="intro">
+        <h2 id="solutions-title">業務の課題と解決例</h2>
+        <p>日々の業務を改善する4つの提案例です。</p>
+      </div>
+      <div class="solutions-list">
+        <article>
+          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users-round"></use></svg>顧客情報が散らばっている</h3>
+          <p>担当者ごとのExcelファイルを一つの顧客台帳にまとめます。取引先を検索すると、進行中の案件と次にやることを確認できます。</p>
+          <a href="#demo" class="text-link">営業管理のデモを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down"></use></svg></a>
+        </article>
+        <article>
+          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt-text"></use></svg>請求のたびに転記している</h3>
+          <p>見積書の取引先、品目、単価を引き継いで、請求書の下書きを自動で作成します。担当者は納品時の変更点を確認して発行できます。</p>
+        </article>
+        <article>
+          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-search"></use></svg>社内資料が見つからない</h3>
+          <p>「出張の精算期限は？」と尋ねると、AIが社内規程を検索し、回答と一緒に根拠となる箇所を表示します。</p>
+        </article>
+        <article>
+          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panels-top-left"></use></svg>サイトからの相談が少ない</h3>
+          <p>悩みからサービスを探せるようにサイトを設計します。料金や依頼の流れを読んだ人が、その場で相談できるフォームを設けます。</p>
+        </article>
+      </div>
+      <div class="intro demo-intro" id="demo">
         <div>
-          <h2 id="demo-title">営業管理システムの開発例</h2>
-          <p>案件を開いて、見積金額や進捗を変えてみてください。デモ用の架空データを使っています。</p>
+          <h3>営業管理システムのデモ</h3>
+          <p>架空のデータで試せます。案件を開き、ステータスを「受注」に変えると、受注金額とグラフが更新されます。</p>
         </div>
         <button class="text-link" type="button" id="try-demo" aria-haspopup="dialog" hidden>大きな画面で試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></button>
       </div>
@@ -190,10 +212,29 @@
           </section>
         </div>
       </div>
-      <section id="works" class="works" aria-labelledby="works-title">
-        <h3 id="works-title">制作・開発実績</h3>
-        <p>掲載許可をいただいた事例を順次ご紹介します。</p>
-      </section>
+    </section>
+
+    <section class="wrap block works" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">制作・開発実績</h2>
+      <p>お客さまから掲載許可をいただいた事例を、こちらで順次ご紹介します。</p>
+    </section>
+
+    <section class="wrap block split" id="strengths" aria-labelledby="strengths-title">
+      <h2 id="strengths-title">inwaveの強み</h2>
+      <div class="strengths-list">
+        <div>
+          <h3>普段の仕事に合わせて設計</h3>
+          <p>使い慣れた帳票や承認の手順を伺い、担当者が作業する順番に沿って画面を設計します。</p>
+        </div>
+        <div>
+          <h3>一つの業務から始められる</h3>
+          <p>たとえば、まずは週報の集計だけを自動化。実際にどれだけ手間が減ったかを確かめてから、次に取り組む範囲を決められます。</p>
+        </div>
+        <div>
+          <h3>導入後も相談できる</h3>
+          <p>業務の変更や新しい担当者の声に合わせて、入力項目や集計方法を見直します。継続的な改善には月額のDXパートナーをご利用いただけます。</p>
+        </div>
+      </div>
     </section>
 
     <section class="wrap block" id="process" aria-labelledby="process-title">
@@ -210,40 +251,60 @@
       </ol>
     </section>
 
-    <section class="wrap block faq" id="faq" aria-labelledby="faq-title">
+    <section class="wrap block split" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">よくある質問</h2>
       <div class="questions">
         <details>
-          <summary>つくりたいものが曖昧でも相談できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>はい。「月末の集計に時間がかかる」など、困っている場面を一つお聞かせください。どこを変えると手間が減るか、一緒に整理します。</p>
+          <summary>相談前に準備は必要ですか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>つくりたいものが決まっていなくても大丈夫です。「月末の集計に時間がかかる」など、困っている場面を一つお聞かせください。どこを変えると手間が減るか、一緒に整理します。</p>
         </details>
         <details>
-          <summary>今使っているExcelや業務ソフトと連携できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <summary>今のツールと連携できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
           <p>お使いのソフトの仕様に応じて、ExcelやCSVの取り込み、APIを使った自動連携などを検討します。必要なデータと更新頻度を伺って、実現方法をご案内します。</p>
         </details>
         <details>
-          <summary>社内システム開発の費用はどう決まりますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <summary>開発費はどう決まりますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
           <p>必要な機能、既存データの移行、外部サービスとの連携範囲を確認してお見積もりします。最初は一つの業務に絞り、後から機能を広げることもできます。</p>
+        </details>
+        <details>
+          <summary>導入までの期間はどれくらい？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>機能の数や、移行するデータの量によって変わります。使い始めたい日を伺い、それまでに必要な機能と、後から追加できる機能を整理して日程をご提案します。</p>
+        </details>
+        <details>
+          <summary>保守や機能追加も頼めますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>はい。必要な保守の範囲や、追加したい機能を伺って費用をご案内します。日々の運用相談や継続的な改善には、月額5万円からのDXパートナーもあります。</p>
         </details>
       </div>
     </section>
+
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">お問い合わせ</h2>
-      <p>お問い合わせ窓口は現在準備中です。</p>
+      <p>お問い合わせ窓口は準備中です。</p>
     </section>
   </main>
   <footer class="site-footer wrap">
     <div class="footer-main">
       <div><a class="wordmark" lang="en" href="#top" aria-label="inwave トップ"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>inwave.</a><p>中小企業のためのAI・DX支援</p></div>
       <nav aria-label="フッターメニュー">
+        <a href="#about">inwaveについて</a>
         <a href="#services">サービスと料金</a>
-        <a href="#demo">開発例</a>
-        <a href="#process">開発の流れ</a>
-        <a href="#about">私たちについて</a>
+        <a href="#solutions">業務の課題と解決例</a>
         <a href="#works">制作・開発実績</a>
+        <a href="#strengths">inwaveの強み</a>
+        <a href="#process">開発の流れ</a>
         <a href="#faq">よくある質問</a>
+        <a href="#contact">お問い合わせ</a>
       </nav>
     </div>
+    <details class="privacy" id="privacy">
+      <summary>プライバシーポリシー <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+      <div>
+        <h3>サイトの閲覧について</h3>
+        <p>当サイトの配信にはCloudflareを利用しています。ページの表示や不正アクセスの防止のため、IPアドレスやブラウザの情報などが処理される場合があります。</p>
+        <h3>営業管理デモの入力内容について</h3>
+        <p>デモで入力した内容は、お使いのブラウザ内で表示と集計に使用します。入力内容はサーバーに送信されず、ページを再読み込みすると初期データに戻ります。お試しの際は架空の情報をご利用ください。</p>
+      </div>
+    </details>
     <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>
   </footer>
   <dialog id="editor" aria-labelledby="editor-title">
