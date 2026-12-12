@@ -1,0 +1,236 @@
+.desk, #editor {
+  color-scheme: light;
+  --border: #e6e8ed;
+  --muted: #636b7b;
+  --blue: #3458dc;
+  --hover: #f4f6fb;
+  background: #fff;
+  color: #171b24;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: -.01em;
+}
+.desk {
+  --sidebar: 192px;
+  container: salesdesk / inline-size;
+  box-shadow: 0 18px 38px -13px #131c361d, 0 3px 9px #1d305307;
+  border: 1px solid #dce0e8;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.desk button, .desk select { touch-action: manipulation; }
+.desk :focus-visible, #editor :focus-visible { outline-offset: -2px; }
+.desk .icon, .desk-icon .icon { height: 17px; width: 17px; }
+.desk h3, .desk h4, #editor h3 { font-weight: 580; letter-spacing: -.025em; margin: 0; }
+.desk h3 { font-size: 21px; }
+.desk h4 { font-size: 14px; }
+.desk-bar, .desk-logo, .crumbs, .search, .desk-icon, .view-header, .calendar, .new-deal,
+#desk-sidebar button, .metric-heading, .stat, .chart-key, .chart-key span, .record-tools, .all-deals, .filters,
+.task-item, .task-item label, .badge, .form-header { display: flex; align-items: center; }
+.desk-bar { height: 55px; border-bottom: 1px solid var(--border); gap: 13px; padding-right: 16px; }
+.desk-logo {
+  width: var(--sidebar);
+  gap: 8px;
+  padding-inline: 19px;
+  height: 100%;
+  font: 640 19px/1 Geist, sans-serif;
+  letter-spacing: -.05em;
+  border-right: 1px solid var(--border);
+  background: #fafbfc;
+}
+.desk-logo .icon { width: 24px; height: 24px; color: var(--blue); }
+.desk-icon { justify-content: center; flex: none; width: 32px; height: 32px; color: #545a66; border-radius: 6px; }
+.desk-icon:hover, #desk-sidebar button:hover, #by-stage button:hover { background-color: var(--hover); }
+.crumbs { color: var(--muted); gap: 9px; font-size: 12px; }
+.crumbs .icon { width: 14px; height: 14px; color: #a2a8b5; }
+.crumbs span { font-weight: 500; color: #202631; }
+.search {
+  margin-left: auto;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #fafbfc;
+  gap: 7px;
+  padding-inline: 10px;
+  width: min(20%, 190px);
+  color: var(--muted);
+}
+.search .icon { width: 15px; height: 15px; }
+.search input { width: 100%; min-width: 0; height: 30px; padding: 0; border: 0; background: transparent; font-size: 12px; color: #202631; }
+.search:focus-within { outline: 2px solid var(--blue); }
+.search input:focus-visible { outline: none; }
+.desk-body { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); }
+#desk-sidebar { padding: 16px 12px; background: #fafbfc; border-right: 1px solid var(--border); }
+#desk-sidebar button { width: 100%; border-radius: 7px; height: 37px; padding: 0 10px; gap: 10px; color: #4e5565; font-size: 13px; margin-bottom: 3px; }
+#desk-sidebar nav span { margin-left: auto; color: var(--muted); font-size: 12px; }
+#desk-sidebar button[aria-current] { color: #254fcf; background: #eaeffc; font-weight: 540; }
+.members { border-top: 1px solid var(--border); margin-top: 19px; padding-top: 20px; }
+.members h4 { font-size: 11px; font-weight: 480; color: var(--muted); padding: 0 10px 8px; }
+.avatar { display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%; background: url("assets/team-demo.webp") 0 0 / 200% auto; vertical-align: middle; }
+.avatar[data-person="1"] { background-position: 100% 0; }
+.avatar[data-person="2"] { background-position: 0 100%; }
+.avatar[data-person="3"] { background-position: 100% 100%; }
+.desk-main { padding: 22px 25px 25px; min-width: 0; min-height: 574px; }
+.view-header { gap: 10px; margin-bottom: 18px; }
+.calendar, .new-deal, .filters select {
+  border: 1px solid #dde1e8;
+  border-radius: 7px;
+  font-weight: 480;
+  font-size: 12px;
+  height: 34px;
+  gap: 7px;
+  padding-inline: 10px;
+  background: white;
+}
+.calendar { position: relative; margin-left: auto; padding: 0; }
+.calendar select { appearance: none; background: transparent; border: 0; height: 100%; padding-inline: 34px 30px; cursor: pointer; }
+.calendar .icon { position: absolute; pointer-events: none; width: 15px; left: 10px; color: #5d6472; }
+.calendar .icon:last-child { left: auto; right: 8px; }
+.new-deal { color: #fff; border-color: var(--blue); background: var(--blue); }
+.new-deal:hover { background: #2348cb; }
+.analytics { display: grid; grid-template-columns: 1.56fr 1fr; gap: 16px; }
+.panel { border: 1px solid var(--border); border-radius: 11px; min-width: 0; }
+.analytics .panel { padding: 17px 19px 12px; }
+.metric-heading, .record-tools, .form-header { justify-content: space-between; gap: 8px; }
+.chart-key { gap: 13px; }
+.chart-key span, #total { font-size: 11px; color: var(--muted); gap: 5px; }
+.chart-key span::before { content: ""; width: 13px; border-top: 2px solid #4163ee; }
+.chart-key span:last-child::before { border-top: 2px dashed #b3bbcc; }
+.stat { flex-wrap: wrap; gap: 8px; padding: 7px 0 6px; }
+.stat strong { font: 565 clamp(22px, 2.85cqw, 33px)/1.28 Geist, sans-serif; letter-spacing: -.05em; }
+#comparison { font-size: 11px; background-color: #e8f8f3; color: #187155; border-radius: 5px; padding: 3px 6px; }
+#comparison.negative { background: #fff1ed; color: #b13933; }
+.chart { position: relative; height: 125px; }
+#sales-chart, .chart input { position: absolute; inset: 0; height: 100%; width: 100%; }
+.chart input { cursor: crosshair; opacity: 0; margin: 0; }
+.chart:has(input:focus-visible) { outline: 2px solid var(--blue); }
+.tooltip { position: absolute; white-space: nowrap; background: #212635; color: white; border-radius: 6px; padding: 6px 9px; font-size: 11px; pointer-events: none; }
+.desk [data-phase="0"] { --color: #4276ef; --label: #2452b6; }
+.desk [data-phase="1"] { --color: #9665ef; --label: #7942b4; }
+.desk [data-phase="2"] { --color: #f0b253; --label: #855812; }
+.desk [data-phase="3"] { --color: #38b999; --label: #0c6f56; }
+.distribution { margin-block: 21px 13px; display: flex; gap: 3px; height: 11px; border-radius: 4px; overflow: hidden; }
+.distribution span { background: var(--color); }
+#by-stage button {
+  font-size: 12px;
+  display: grid;
+  grid-template-columns: 8px 1fr 32px minmax(78px, auto);
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border-radius: 4px;
+  width: 100%;
+  min-height: 34px;
+}
+.dot, .badge::before { content: ""; width: 7px; height: 7px; background: var(--color); border-radius: 50%; }
+#by-stage .count { color: var(--muted); }
+#by-stage .value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 530; }
+.records { margin-top: 16px; }
+.record-tools { padding: 11px 17px; min-height: 48px; }
+.all-deals { font-size: 12px; gap: 6px; color: var(--blue); }
+.all-deals .icon { width: 14px; }
+.filters { gap: 8px; }
+.filters select { cursor: pointer; height: 32px; }
+.table-wrap { max-height: 393px; overflow: auto; border-radius: 0 0 11px 11px; }
+.case-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+.case-table tr, .task-item { border-top: 1px solid var(--border); }
+.case-table th, .case-table td { padding: 9px 5px; font-weight: 420; text-align: left; }
+.case-table td, .deal-link, .case-table small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.case-table thead th { background-color: #f8f9fb; position: sticky; top: 0; z-index: 1; color: var(--muted); font-size: 11px; padding-block: 7px; }
+.case-table th:first-child { padding-left: 17px; width: 25%; }
+.case-table .owner { width: 16%; }
+.case-table .amount { width: 15%; }
+.case-table .date { width: 10%; color: var(--muted); }
+.case-table tr > :nth-child(5) { width: 14%; }
+.case-table .avatar { margin-right: 7px; width: 21px; height: 21px; }
+.case-table small { display: none; }
+.case-table tbody tr:hover { background-color: var(--hover); }
+.case-table tbody tr { position: relative; }
+.deal-link { display: block; text-align: left; font-weight: 520; width: 100%; }
+.deal-link:hover { color: var(--blue); }
+.case-table .deal-link::after { content: ""; position: absolute; inset: 0; }
+.badge { gap: 6px; padding: 3px 8px; width: fit-content; color: var(--label); border-radius: 20px; background: color-mix(in srgb, var(--color) 11%, white); font-size: 11px; font-weight: 500; }
+.badge::before { width: 6px; height: 6px; }
+.task-item { padding: 14px 18px; gap: 12px; }
+.task-item label { flex: 1; gap: 8px; overflow-wrap: anywhere; cursor: pointer; }
+.task-item input { accent-color: var(--blue); }
+.task-item input:checked + span { text-decoration: line-through; color: var(--muted); }
+.task-item .deal-link { width: 32%; font-size: 12px; color: var(--blue); }
+.empty { padding: 36px 16px; text-align: center; color: var(--muted); }
+
+dialog { padding: 0; border: none; border-radius: 16px; }
+dialog::backdrop { background: #070b1996; backdrop-filter: blur(6px); }
+html:has(dialog[open]) { overflow: hidden; }
+#demo-modal { width: min(96vw, 1380px); max-width: 100%; max-height: 95dvh; }
+.app-host .close-demo { display: none; }
+#editor { width: min(92vw, 460px); max-height: 92dvh; padding: 24px; }
+#editor form, #editor label { display: grid; gap: 15px; }
+#editor h3 { font-size: 19px; }
+#editor label { gap: 5px; font-weight: 500; min-width: 0; }
+#editor :is(input, select) { min-width: 0; width: 100%; border: 1px solid #dce1ea; border-radius: 7px; background: #fff; padding: 9px 10px; font-size: 16px; font-weight: 400; }
+#editor .form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#editor p { color: var(--muted); font-size: 12px; }
+#editor .button { background: var(--blue); color: white; border-radius: 9px; }
+
+@container salesdesk (min-width: 901px) {
+  .collapsed .desk-body { grid-template-columns: 1fr; }
+  .collapsed #desk-sidebar { display: none; }
+}
+@container salesdesk (max-width: 900px) {
+  .sidebar-toggle, .members, .desk-logo + .desk-icon { display: none; }
+  .desk-logo { width: auto; background: transparent; border: none; }
+  .desk-body { display: block; }
+  #desk-sidebar { padding: 5px 14px; border: none; border-bottom: 1px solid var(--border); background-color: white; }
+  #desk-sidebar nav { display: flex; gap: 8px; }
+  #desk-sidebar button { width: auto; margin-bottom: 0; }
+  .desk-main { padding: 17px 16px; }
+  .analytics .panel { padding-inline: 13px; }
+  .case-table .company { display: none; }
+}
+@container salesdesk (max-width: 670px) {
+  .analytics { grid-template-columns: 1fr; }
+  .crumbs, .case-table .date, .desk-icon.sidebar-toggle { display: none; }
+  .search { width: 36%; }
+  .search input { font-size: 16px; }
+  .search input::placeholder { font-size: 12px; }
+  #desk-sidebar nav { justify-content: space-between; }
+  .desk-main { min-height: 0; }
+  .view-header h3 { font-size: 18px; }
+  .case-table th:first-child { width: 33%; }
+  .case-table tr > :nth-child(5) { width: 95px; }
+  .case-table .owner, .case-table .amount { width: 22%; }
+  .case-table small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+  .deal-link { min-height: 26px; }
+  .pipeline .distribution { margin-block: 12px; }
+  #by-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  #by-stage button { grid-template-columns: 7px 1fr auto; gap: 6px; min-height: 38px; }
+  #by-stage .value { display: none; }
+}
+@container salesdesk (max-width: 520px) {
+  .desk-bar { gap: 4px; padding-right: 6px; height: 51px; }
+  .desk-logo { font-size: 16px; padding: 0 8px 0 12px; gap: 4px; }
+  .desk-logo .icon { width: 19px; height: 19px; }
+  .search { flex: 1; padding-inline: 6px; gap: 5px; }
+  .search .icon { display: none; }
+  #desk-sidebar { padding: 4px; }
+  #desk-sidebar nav { gap: 0; }
+  #desk-sidebar button { font-size: 12px; justify-content: center; flex: auto; height: 40px; gap: 4px; padding: 0 4px; }
+  #desk-sidebar nav span, #desk-sidebar .icon, .view-header h3, .case-table .owner { display: none; }
+  .desk-main { padding: 13px 9px; }
+  .view-header { justify-content: space-between; gap: 4px; margin-bottom: 12px; }
+  .calendar { margin: 0; }
+  .new-deal, .calendar { height: 40px; }
+  .analytics { gap: 10px; }
+  .records { margin-top: 10px; }
+  .record-tools { padding-inline: 10px; flex-wrap: wrap; }
+  .filters { gap: 4px; }
+  .filters select { padding-inline: 3px; }
+  .case-table th:first-child { padding-left: 9px; width: 44%; }
+  .case-table .amount { width: 28%; font-size: 11px; }
+  .case-table tr > :nth-child(5) { width: 81px; }
+  .case-table :is(th, td) { padding-inline: 3px; }
+  .badge { padding: 3px 6px; gap: 3px; }
+  .task-item { padding-inline: 8px; gap: 6px; }
+  .task-item .avatar { display: none; }
+  .task-item .deal-link { white-space: normal; overflow-wrap: anywhere; }
+}

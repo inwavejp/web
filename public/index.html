@@ -3,128 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="only light">
-  <meta name="theme-color" content="#f7f7f5">
-  <meta name="description" content="inwaveは中小企業のAI活用とDXを支援する個人事業です。社内システム開発、AI導入・業務効率化、Webサイト制作、月額のDXパートナーの支援内容と料金をご紹介します。">
-  <title>inwave.｜中小企業のAI・DX支援と社内システム開発</title>
+  <title>inwave.｜中小企業の業務システム開発・AI導入・Web制作</title>
+  <meta name="description" content="中小企業の業務に合わせた社内システム開発、AI導入・業務効率化、Webサイト制作、導入後のDX支援。営業管理システムのデモと、各サービスの費用・進め方をご覧いただけます。">
   <link rel="canonical" href="https://inwave.jp/">
-  <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="inwave.">
-  <meta property="og:title" content="inwave.｜中小企業のAI・DX支援と社内システム開発">
-  <meta property="og:description" content="AI・システム開発・Web制作を通じて、中小企業の成長を支えます。">
+  <meta property="og:title" content="inwave.｜中小企業の業務システム開発・AI導入・Web制作">
+  <meta property="og:description" content="業務の流れに合わせたシステム開発とAI活用。中小企業のためのDXパートナー、inwave。">
   <meta property="og:url" content="https://inwave.jp/">
-  <meta property="og:image" content="https://inwave.jp/assets/workspace-preview.webp">
+  <meta property="og:image" content="https://inwave.jp/assets/social.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="inwaveのトップページ。案件一覧と進捗の内訳を表示した業務画面のサンプル">
+  <meta property="og:image:alt" content="inwaveと営業管理システムのデモ画面">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/NotoSansJP.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="workspace-demo.js" defer></script>
+  <link rel="stylesheet" href="sales.css">
+  <script defer src="site.js"></script>
+  <script defer src="sales.js"></script>
 </head>
-<body class="inwave-surface">
-  <div class="page inwave-surface" id="top">
-    <a class="skip-link" href="#main">本文へ移動</a>
-    <header class="header">
-      <a class="wordmark" href="#top" lang="en" aria-label="inwave トップ">inwave.</a>
-      <nav class="header-links" aria-label="メインナビゲーション" lang="en">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" lang="en" href="#top" aria-label="inwave トップ"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>inwave.</a>
+      <nav id="navigation" aria-label="メインメニュー">
+        <a href="#services">サービス</a>
+        <a href="#demo">開発例</a>
+        <a href="#process">開発の流れ</a>
+        <a href="#about">私たちについて</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact" class="mobile-contact">お問い合わせ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
       </nav>
-    </header>
+      <div class="header-actions">
+        <button id="theme" class="circle" type="button" aria-label="ダークモードに切り替え" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg></button>
+        <a class="button contact-link" href="#contact">お問い合わせ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
+        <button class="button menu-button" type="button" aria-expanded="false" aria-controls="navigation" hidden>メニュー <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
 
-    <main id="main">
-      <section class="system-hero" aria-labelledby="headline">
-        <picture class="system-light">
-          <source media="(max-width: 650px)" srcset="assets/glass-small.webp" width="780" height="621">
-          <img src="assets/glass.webp" width="1680" height="560" fetchpriority="high" alt="">
-        </picture>
-        <div class="system-heading">
-          <p class="hero-kicker" lang="en">Technology for business</p>
-          <h1 id="headline"><span>テクノロジーで、</span><span>企業の未来を変える。</span></h1>
-          <p class="hero-intro"><span>AI・システム開発・Web制作</span><span>を通じて、</span><span>中小企業の成長を</span><span>支えます。</span></p>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="lead">
+        <p class="eyebrow">中小企業のためのDXパートナー</p>
+        <h1 id="headline">業務の流れに合わせた<br>システム開発とAI活用</h1>
+        <p class="summary"><span>転記や月末の集計を、もっと楽に。</span><span>inwaveは業務の整理から開発、<wbr>導入後の改善までお手伝いします。</span></p>
+        <div class="actions">
+          <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="button outline" href="#demo">開発例を試す</a>
         </div>
-        <figure class="workspace" aria-labelledby="workspace-title">
-          <figcaption class="workspace-bar">
-            <span class="workspace-name" id="workspace-title"><span class="workspace-mark" aria-hidden="true"></span>案件管理</span>
-            <span class="sample-note">画面サンプル<span aria-hidden="true"> / </span><span class="visually-hidden">、</span>架空データ</span>
-          </figcaption>
-          <div class="workspace-body">
-            <section class="overview" aria-labelledby="overview-title">
-              <h2 id="overview-title">進捗の内訳</h2>
-              <div class="overview-content">
-                <div class="phase-chart" aria-hidden="true"><span><b data-total>4</b> 件</span></div>
-                <ul class="phase-key">
-                  <li data-phase="new"><span>受付</span><span><b data-count>1</b> 件</span></li>
-                  <li data-phase="active"><span>対応中</span><span><b data-count>2</b> 件</span></li>
-                  <li data-phase="done"><span>完了</span><span><b data-count>1</b> 件</span></li>
-                </ul>
-              </div>
-            </section>
-            <section class="case-list" aria-labelledby="cases-title">
-              <h2 id="cases-title">案件一覧</h2>
-              <table>
-                <caption class="visually-hidden">案件ごとの担当部門と進捗</caption>
-                <thead><tr><th scope="col">案件名</th><th scope="col" class="owner">担当</th><th scope="col" id="phase-title">進捗</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" id="case-quote">見積書の作成</th><td class="owner">営業</td><td><span class="phase-field" data-phase="active"><span>対応中</span></span></td></tr>
-                  <tr><th scope="row" id="case-delivery">納期の調整</th><td class="owner">業務</td><td><span class="phase-field" data-phase="new"><span>受付</span></span></td></tr>
-                  <tr><th scope="row" id="case-invoice">請求内容の確認</th><td class="owner">経理</td><td><span class="phase-field" data-phase="active"><span>対応中</span></span></td></tr>
-                  <tr><th scope="row" id="case-documents">資料の送付</th><td class="owner">営業</td><td><span class="phase-field" data-phase="done"><span>完了</span></span></td></tr>
-                </tbody>
-              </table>
-            </section>
+      </div>
+      <div class="journey" aria-label="ご相談から運用までの5つの工程" role="group">
+        <div class="plot" aria-hidden="true">
+          <canvas id="wave"></canvas>
+          <div class="annotation"><strong lang="en">Step 05</strong><span>使いながら改善を重ねる</span></div>
+        </div>
+        <div class="stages">
+          <a href="#listen" data-caption="困っている作業を伺う">ご相談</a>
+          <a href="#define" data-caption="仕事の流れを整理する">業務整理</a>
+          <a href="#design" data-caption="画面をつくって試す">設計・試作</a>
+          <a href="#develop" data-caption="開発して現場に届ける">開発・導入</a>
+          <a href="#improve" data-caption="使いながら改善を重ねる">運用・改善</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="subtle-title">私たちについて</h2>
+      <p>inwave（インウェーブ）は、中小企業のシステム開発とAI導入を支援する個人事業です。普段お使いの帳票やツールを一緒に見ながら、日々の仕事で手間のかかる部分を探します。</p>
+    </section>
+
+    <section class="wrap block" id="services" aria-labelledby="services-title">
+      <div class="intro">
+        <h2 id="services-title">サービスと料金</h2>
+        <p>日々の作業の自動化から、社内システムの開発、導入後の運用まで。</p>
+      </div>
+      <div class="offers">
+        <details>
+          <summary><span>社内システム開発</span><span>複数の台帳をつなぎ、見積もりから請求までの情報を一元化します。</span><span>個別見積もり</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
+          <div class="more">
+            <p>誰がどこで入力し、次に誰が見るのかを整理します。たとえば案件の金額を一度入力すると、見積書と担当者別の集計に同じ数字が反映される仕組みをつくります。</p>
+            <a href="#demo" class="text-link">営業管理システムを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down"></use></svg></a>
           </div>
-          <template id="phase-picker">
-            <select><option value="new">受付</option><option value="active">対応中</option><option value="done">完了</option></select>
-          </template>
-          <p class="visually-hidden" role="status" data-feedback></p>
-        </figure>
-      </section>
+        </details>
+        <details>
+          <summary><span>AI導入・業務効率化</span><span>議事録づくりや社内の資料探しにかかる時間を減らします。</span><span>10万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
+          <div class="more"><p>会議の記録から次の作業を拾う、問い合わせに対する回答の候補を社内資料から探すなど、繰り返しの多い作業を選びます。人が確認しやすい形に整えて、実務で試します。</p></div>
+        </details>
+        <details>
+          <summary><span>Webサイト制作</span><span>会社の強みが伝わり、相談につながるサイトを企画・制作します。</span><span>15万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
+          <div class="more"><p>訪れる人が知りたいことを整理し、ページ構成、原稿、デザイン、実装まで進めます。スマートフォンでの読みやすさや表示速度、公開後の更新方法も考えて設計します。</p></div>
+        </details>
+        <details>
+          <summary><span>DXパートナー</span><span>ツール選びや運用の見直しを、継続して支援します。</span><span>月額5万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
+          <div class="more"><p>「この集計は自動化できる？」「今のツールを使い続けられる？」といった日々の相談を受け、改善にかかる手間と効果を見ながら、優先順位を決めて進めます。</p></div>
+        </details>
+      </div>
+    </section>
 
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <p class="index" lang="en">01 — About us</p>
-        <h2 class="section-title" id="about-title">中小企業の、<span class="keep">デジタルパートナー。</span></h2>
-        <p class="body-copy">inwaveは、中小企業のAI活用とDXを支援する個人事業です。いまの業務を伺い、必要なシステムや<span class="keep">Webサイト</span>をつくり、導入後の運用まで一緒に考えます。</p>
-      </section>
-
-      <section class="section services" id="services" aria-labelledby="services-title">
-        <h2 class="index" id="services-title"><span lang="en">02 — Services</span><span class="visually-hidden">　サービス紹介</span></h2>
-        <div class="service-list">
-          <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">01</span><span class="service-name">社内システム開発</span><span class="price">個別見積もり</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <p>表計算や台帳に分かれた情報をつなぎ、入力・集計・共有を業務に合わせて設計します。必要な機能と、今お使いのシステムとの連携範囲に応じてお見積もりします。</p>
-          </details>
-          <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">02</span><span class="service-name">AI導入・業務効率化</span><span class="price">10万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <p>要約、下書き、社内資料の検索など、手間のかかる業務を一つ選びます。担当者の確認も含めて、日々の仕事で使える手順を整えます。</p>
-          </details>
-          <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">03</span><span class="service-name">Webサイト制作</span><span class="price">15万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <p>事業やサービスの伝え方を整理し、スマートフォンでの読みやすさ、表示速度、問い合わせへの導線を備えたサイトを制作します。</p>
-          </details>
-          <details class="service">
-            <summary><span class="ordinal" aria-hidden="true">04</span><span class="service-name">DXパートナー</span><span class="price"><small>月額</small>5万円〜</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <p>改善したい業務の優先順位を一緒に決めます。導入した仕組みの見直しや、次の改善に継続して取り組む月額支援です。</p>
-          </details>
+    <section class="wrap block" id="demo" aria-labelledby="demo-title">
+      <div class="intro demo-intro">
+        <div>
+          <h2 id="demo-title">営業管理システムの開発例</h2>
+          <p>案件を開いて、見積金額や進捗を変えてみてください。デモ用の架空データを使っています。</p>
         </div>
+        <button class="text-link" type="button" id="try-demo" aria-haspopup="dialog" hidden>大きな画面で試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></button>
+      </div>
+      <div class="demo-background">
+        <div class="app-host">
+          <img class="poster" src="assets/salesdesk.webp" alt="営業管理のデモ画面。受注額や商談の進捗を一覧で確認できます。" width="1440" height="846" loading="lazy">
+          <section class="desk" aria-label="SalesDesk デモ" hidden>
+            <header class="desk-bar">
+              <div class="desk-logo" lang="en"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg> SalesDesk</div>
+              <button type="button" class="desk-icon sidebar-toggle" aria-label="サイドバーの表示切替" aria-controls="desk-sidebar" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panel-left"></use></svg></button>
+              <div class="crumbs">営業チーム <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg> <span id="view-name">ダッシュボード</span></div>
+              <label class="search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" placeholder="案件を検索" aria-label="案件を検索" autocomplete="off"></label>
+              <button type="button" class="desk-icon reset" title="デモを初期状態に戻す" aria-label="デモを初期状態に戻す"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rotate-ccw"></use></svg></button>
+              <button type="button" class="desk-icon close-demo" aria-label="拡大表示を閉じる"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+            </header>
+            <div class="desk-body">
+              <aside id="desk-sidebar">
+                <nav aria-label="営業管理">
+                  <button type="button" data-view="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg> ダッシュボード</button>
+                  <button type="button" data-view="deals"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase-business"></use></svg> 案件一覧 <span id="deal-count"></span></button>
+                  <button type="button" data-view="tasks"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#list-checks"></use></svg> タスク <span id="task-count"></span></button>
+                </nav>
+                <div class="members">
+                  <h4>メンバー</h4>
+                  <div id="owners"></div>
+                </div>
+              </aside>
+              <div class="desk-main">
+                <div class="view-header">
+                  <h3 id="view-title">ダッシュボード</h3>
+                  <label class="calendar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg>
+                    <select id="month" aria-label="表示月"><option value="11">2026年11月</option><option value="10">2026年10月</option></select><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+                  </label>
+                  <button type="button" class="new-deal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>新規案件</button>
+                </div>
+                <div class="analytics">
+                  <section class="panel revenue" aria-labelledby="revenue-title">
+                    <div class="metric-heading">
+                      <h4 id="revenue-title">受注金額</h4>
+                      <div class="chart-key"><span>当月</span><span>前月</span></div>
+                    </div>
+                    <div class="stat"><strong id="revenue"></strong><span id="comparison"></span></div>
+                    <div class="chart">
+                      <canvas id="sales-chart" aria-hidden="true"></canvas>
+                      <input type="range" min="1" max="30" value="30" aria-label="日別の累計受注額">
+                      <output class="tooltip" hidden></output>
+                    </div>
+                  </section>
+                  <section class="panel pipeline" aria-labelledby="pipeline-title">
+                    <div class="metric-heading"><h4 id="pipeline-title">案件ステータス</h4><span id="total"></span></div>
+                    <div class="distribution" aria-hidden="true"></div>
+                    <div id="by-stage"></div>
+                  </section>
+                </div>
+                <section class="panel records">
+                  <div class="record-tools">
+                    <h4 id="list-heading">最近の案件</h4>
+                    <button class="all-deals" type="button">すべて見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
+                    <div class="filters" hidden>
+                      <select id="stage-filter" aria-label="ステータスで絞り込む"><option value="">全ステータス</option></select>
+                      <select id="owner-filter" aria-label="担当者で絞り込む"><option value="">全担当者</option></select>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="case-table" aria-labelledby="list-heading">
+                      <thead>
+                        <tr><th scope="col">案件名</th><th scope="col" class="company">取引先</th><th scope="col" class="owner">担当者</th><th scope="col" class="amount">見積金額</th><th scope="col">ステータス</th><th scope="col" class="date">更新日</th></tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                    <div class="task-list" hidden></div>
+                    <p class="empty" hidden>該当する案件はありません。</p>
+                  </div>
+                </section>
+                <p class="sr-only sales-message" role="status"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="works" class="works" aria-labelledby="works-title">
+        <h3 id="works-title">制作・開発実績</h3>
+        <p>掲載許可をいただいた事例を順次ご紹介します。</p>
       </section>
+    </section>
 
-      <section class="section works" id="works" aria-labelledby="works-title">
-        <p class="index" lang="en">03 — Works</p>
-        <h2 class="section-title" id="works-title">制作・開発実績</h2>
-        <p class="body-copy">掲載の許可をいただいた事例を、こちらでご紹介します。</p>
-      </section>
+    <section class="wrap block" id="process" aria-labelledby="process-title">
+      <div class="intro">
+        <h2 id="process-title">開発の流れ</h2>
+        <p>営業管理システムを例に、ご相談から運用までの進め方をご紹介します。</p>
+      </div>
+      <ol class="steps">
+        <li id="listen"><span lang="en">Step 01</span><h3>ご相談</h3><p>「週末の営業会議に向けた集計に時間がかかる」など、困っている場面を伺います。</p></li>
+        <li id="define"><span lang="en">Step 02</span><h3>業務整理</h3><p>担当者が入力する案件表と、会議で使う報告書を比べて、重複する作業を洗い出します。</p></li>
+        <li id="design"><span lang="en">Step 03</span><h3>設計・試作</h3><p>試作した画面で入力や集計を試していただき、必要な機能と開発費用を決めます。</p></li>
+        <li id="develop"><span lang="en">Step 04</span><h3>開発・導入</h3><p>集計の仕組みをつくり、これまでの報告書と結果を照合してから、現場に導入します。</p></li>
+        <li id="improve"><span lang="en">Step 05</span><h3>運用・改善</h3><p>実際に使った方の声をもとに、入力項目や会議で見たい数字を調整していきます。</p></li>
+      </ol>
+    </section>
 
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <p class="index" lang="en">04 — Contact</p>
-        <h2 class="section-title" id="contact-title">お問い合わせ</h2>
-        <p class="body-copy">お問い合わせ窓口は準備中です。</p>
-      </section>
-    </main>
-    <footer class="footer"><a class="wordmark" lang="en" href="#top">inwave.</a><a class="back" href="#top">ページ先頭へ <span aria-hidden="true">↑</span></a></footer>
-  </div>
+    <section class="wrap block faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <div class="questions">
+        <details>
+          <summary>つくりたいものが曖昧でも相談できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>はい。「月末の集計に時間がかかる」など、困っている場面を一つお聞かせください。どこを変えると手間が減るか、一緒に整理します。</p>
+        </details>
+        <details>
+          <summary>今使っているExcelや業務ソフトと連携できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>お使いのソフトの仕様に応じて、ExcelやCSVの取り込み、APIを使った自動連携などを検討します。必要なデータと更新頻度を伺って、実現方法をご案内します。</p>
+        </details>
+        <details>
+          <summary>社内システム開発の費用はどう決まりますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>必要な機能、既存データの移行、外部サービスとの連携範囲を確認してお見積もりします。最初は一つの業務に絞り、後から機能を広げることもできます。</p>
+        </details>
+      </div>
+    </section>
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">お問い合わせ</h2>
+      <p>お問い合わせ窓口は現在準備中です。</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <div class="footer-main">
+      <div><a class="wordmark" lang="en" href="#top" aria-label="inwave トップ"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>inwave.</a><p>中小企業のためのAI・DX支援</p></div>
+      <nav aria-label="フッターメニュー">
+        <a href="#services">サービスと料金</a>
+        <a href="#demo">開発例</a>
+        <a href="#process">開発の流れ</a>
+        <a href="#about">私たちについて</a>
+        <a href="#works">制作・開発実績</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>
+  </footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form>
+      <div class="form-header">
+        <h3 id="editor-title">案件の詳細</h3>
+        <button type="button" class="desk-icon" aria-label="編集を閉じる"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+      </div>
+      <label>案件名<input name="title" required maxlength="48" pattern=".*\S.*" autocomplete="off"></label>
+      <label>取引先<input name="client" required maxlength="40" pattern=".*\S.*" autocomplete="off"></label>
+      <label>見積金額（円）<input name="amount" type="number" inputmode="numeric" min="0" max="999999999" required></label>
+      <div class="form-pair">
+        <label>担当者<select name="owner"></select></label>
+        <label>ステータス<select name="stage"></select></label>
+      </div>
+      <label>次のタスク（任意）<input name="task" maxlength="60" autocomplete="off"></label>
+      <p>デモ用の変更は、ページを再読み込みすると元に戻ります。</p>
+      <button class="button" type="submit">変更を反映</button>
+    </form>
+  </dialog>
+  <dialog id="demo-modal" aria-label="営業管理システムのデモ"></dialog>
 </body>
 </html>
