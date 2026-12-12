@@ -108,7 +108,7 @@
     const bottom = height - 22;
     const x = i => 2 + i / (current.length - 1) * (width - 9);
     const y = amount => bottom - (bottom - 8) * amount / (step * 3);
-    ctx.font = "11px Geist, sans-serif";
+    ctx.font = "11px " + getComputedStyle(canvas).fontFamily;
     ctx.fillStyle = "#797f8f";
     ctx.strokeStyle = "#e6e9ee";
     ctx.lineWidth = 1;
