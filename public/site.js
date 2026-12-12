@@ -35,6 +35,7 @@
   const canvas = document.getElementById("wave");
   const ctx = canvas.getContext("2d");
   const stages = [...journey.querySelectorAll(".stages a")];
+  const steps = stages.map(link => document.getElementById(link.hash.slice(1)));
   const note = journey.querySelector(".annotation");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let cursor = 1;
@@ -125,7 +126,9 @@
     canvas.height = Math.round(height * ratio);
     ctx.scale(ratio, ratio);
     const rect = canvas.getBoundingClientRect();
-    bounds = stages.map(item => (item.getBoundingClientRect().right - rect.left) / rect.width);
+    // On desktop the plot lines up with the five descriptions. Phones have compact links instead.
+    const columns = stages[0].offsetWidth ? stages : steps;
+    bounds = columns.map(item => (item.getBoundingClientRect().right - rect.left) / rect.width);
     bounds[bounds.length - 1] = 1;
     lineColors = ctx.createLinearGradient(0, 0, width, 0);
     stages.forEach((item, i) => {
@@ -152,21 +155,31 @@
     const select = () => selectPosition(i === stages.length - 1 ? 1 : (bounds[i] + (bounds[i-1] || 0)) / 2);
     item.addEventListener("focus", select);
     item.addEventListener("pointerenter", select);
+    steps[i].addEventListener("pointerenter", () => {
+      if (!item.offsetWidth) select();
+    });
   });
+  document.querySelector(".steps").addEventListener("pointerleave", () => selectPosition(1));
   journey.addEventListener("focusout", (event) => {
     if (!journey.contains(event.relatedTarget)) selectPosition(1);
   });
 
   resizeWave();
   new ResizeObserver(resizeWave).observe(canvas);
-  if (!reduced.matches && !location.hash) {
-    const start = performance.now();
-    function appear(now) {
-      const elapsed = Math.min(1, Math.max(0, (now - start) / 2150));
-      const progress = 1 - (1 - elapsed) ** 1.7;
-      draw(progress, progress);
-      if (elapsed < 1) animation = requestAnimationFrame(appear);
-    }
-    animation = requestAnimationFrame(appear);
+  if (!reduced.matches && "IntersectionObserver" in window) {
+    const intro = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      intro.disconnect();
+      if (reduced.matches || journey.contains(document.activeElement)) return;
+      const start = performance.now();
+      function appear(now) {
+        const elapsed = Math.min(1, Math.max(0, (now - start) / 1750));
+        const progress = 1 - (1 - elapsed) ** 1.7;
+        draw(progress, progress);
+        if (elapsed < 1) animation = requestAnimationFrame(appear);
+      }
+      animation = requestAnimationFrame(appear);
+    }, { threshold: .25 });
+    intro.observe(canvas);
   }
 })();

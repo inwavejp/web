@@ -394,17 +394,25 @@
       drawChart();
     });
   }
-  expand.addEventListener("click", () => {
+  let opener;
+  function expandDemo(event) {
+    event.preventDefault();
+    opener = event.currentTarget;
     host.style.minHeight = host.offsetHeight + "px";
     modal.append(app);
     modal.showModal();
     get(".close-demo").focus({ preventScroll: true });
+  }
+  expand.addEventListener("click", expandDemo);
+  document.querySelectorAll("[data-open-demo]").forEach(link => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", expandDemo);
   });
   get(".close-demo").addEventListener("click", () => modal.close());
   modal.addEventListener("close", () => {
     host.append(app);
     host.style.minHeight = "";
-    expand.focus({ preventScroll: true });
+    opener.focus({ preventScroll: true });
   });
 
   render();
