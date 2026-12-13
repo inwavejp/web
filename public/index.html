@@ -48,8 +48,8 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="lead">
-        <h1 id="headline">業務の流れに合わせた<br>システム開発とAI活用</h1>
-        <p class="summary">中小企業の業務を整理し、<wbr>開発から導入後の改善まで支援します。</p>
+        <h1 id="headline">毎日の業務を、<br>もっとシンプルに。</h1>
+        <p class="summary">中小企業のための<wbr>システム開発・AI導入・Web制作</p>
         <div class="actions">
           <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
           <button class="button outline" type="button" id="try-demo" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg> デモを開く</button>
@@ -131,97 +131,253 @@
             </div>
           </section>
         </div>
-        <figcaption>架空のデータを使った営業管理デモです。<span>案件のステータスを「受注」に変えると、受注金額とグラフが更新されます。</span></figcaption>
+        <figcaption>架空のデータで、案件の検索や編集を試せます。</figcaption>
       </figure>
     </section>
 
-    <section class="wrap about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="subtle-title">inwaveについて</h2>
-      <p>inwave（インウェーブ）は、中小企業の業務改善を支援します。普段使っている帳票やツールを一緒に見ながら、何度も入力する手間や、必要な情報を探す時間を減らす仕組みをつくります。</p>
+    <section class="wrap block about" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title" class="subtle-title">inwaveについて</h2>
+        <p>バラバラの情報を、<br>ひとつの仕組みに。</p>
+      </div>
+      <figure class="connections" aria-label="Excel、メール、帳票の情報をまとめて、集計や請求書の作成を自動化する例">
+        <div class="inputs">
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"></use></svg>Excel</span>
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>メール</span>
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#files"></use></svg>帳票</span>
+        </div>
+        <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+          <path id="join" d="M0 28H20C58 28 42 100 80 100H100 M0 100H100 M0 172H20C58 172 42 100 80 100H100"/>
+          <use href="#join"/>
+        </svg>
+        <div class="hub"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"></use></svg>業務システム</div>
+        <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+          <path id="split" d="M0 100H19C57 100 45 64 81 64H100 M0 100H19C57 100 45 136 81 136H100"/>
+          <use href="#split"/>
+        </svg>
+        <div class="outputs">
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg>自動集計</span>
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt-text"></use></svg>請求書作成</span>
+        </div>
+      </figure>
     </section>
 
     <section class="wrap block" id="services" aria-labelledby="services-title">
-      <div class="intro">
-        <h2 id="services-title">サービスと料金</h2>
-        <p>日々の作業の自動化から、社内システムの開発、導入後の運用まで。</p>
-      </div>
+      <h2 id="services-title">サービスと料金</h2>
       <div class="offers">
         <details>
-          <summary><span>社内システム開発</span><span>複数の台帳をつなぎ、見積もりから請求までの情報を一元化します。</span><span>50万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
+          <summary>
+            <img width="480" height="360" src="assets/system.webp" alt="" loading="lazy">
+            <span>社内システム開発</span>
+            <span class="price">50万円〜</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+          </summary>
           <div class="more">
-            <p>誰がどこで入力し、次に誰が見るのかを整理します。たとえば案件の金額を一度入力すると、見積書と担当者別の集計に同じ数字が反映される仕組みをつくります。</p>
-            <a href="#demo" class="text-link" data-open-demo>営業管理システムを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></a>
+            <p>顧客・案件・請求を一つの画面で管理。業務に合わせて設計します。</p>
+            <a href="#demo" class="text-link" data-open-demo>デモを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></a>
           </div>
         </details>
         <details>
-          <summary><span>AI導入・業務効率化</span><span>議事録づくりや社内の資料探しにかかる時間を減らします。</span><span>10万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
-          <div class="more"><p>会議の記録から次の作業を拾う、問い合わせに対する回答の候補を社内資料から探すなど、繰り返しの多い作業を選びます。人が確認しやすい形に整えて、実務で試します。</p></div>
+          <summary>
+            <img width="480" height="360" src="assets/ai.webp" alt="" loading="lazy">
+            <span>AI導入・業務効率化</span>
+            <span class="price">10万円〜</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+          </summary>
+          <div class="more"><p>議事録の要約や社内資料の検索など、繰り返す作業にAIを取り入れます。</p></div>
         </details>
         <details>
-          <summary><span>Webサイト制作</span><span>会社の強みが伝わり、相談につながるサイトを企画・制作します。</span><span>15万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
-          <div class="more"><p>訪れる人が知りたいことを整理し、ページ構成、原稿、デザイン、実装まで進めます。スマートフォンでの読みやすさや表示速度、公開後の更新方法も考えて設計します。</p></div>
+          <summary>
+            <img width="480" height="360" src="assets/web.webp" alt="" loading="lazy">
+            <span>Webサイト制作</span>
+            <span class="price">15万円〜</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+          </summary>
+          <div class="more"><p>事業の強みを伝え、相談につなげるサイトを企画から公開まで手がけます。</p></div>
         </details>
         <details>
-          <summary><span>DXパートナー</span><span>ツール選びや運用の見直しを、継続して支援します。</span><span>月額5万円〜</span><span class="circle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></summary>
-          <div class="more"><p>「この集計は自動化できる？」「今のツールを使い続けられる？」といった日々の相談を受け、改善にかかる手間と効果を見ながら、優先順位を決めて進めます。</p></div>
+          <summary>
+            <img width="480" height="360" src="assets/partner.webp" alt="" loading="lazy">
+            <span>DXパートナー</span>
+            <span class="price">月額5万円〜</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+          </summary>
+          <div class="more"><p>ツール選びから導入後の運用まで。月額で相談と改善を続けられます。</p></div>
         </details>
       </div>
     </section>
 
+
     <section class="wrap block" id="solutions" aria-labelledby="solutions-title">
-      <div class="intro">
-        <h2 id="solutions-title">業務の課題と解決例</h2>
-        <p>日々の業務を改善する4つの提案例です。</p>
+      <div class="solutions-header">
+        <h2 id="solutions-title">業務改善の提案例</h2>
+        <div class="topics" role="tablist" aria-label="提案のテーマ" hidden>
+          <button type="button" role="tab" id="tab-clients" aria-controls="clients" aria-selected="true">顧客管理</button>
+          <button type="button" role="tab" id="tab-billing" aria-controls="billing" aria-selected="false" tabindex="-1">見積・請求</button>
+          <button type="button" role="tab" id="tab-knowledge" aria-controls="knowledge" aria-selected="false" tabindex="-1">社内検索</button>
+          <button type="button" role="tab" id="tab-site" aria-controls="website" aria-selected="false" tabindex="-1">Web集客</button>
+        </div>
       </div>
-      <div class="solutions-list">
-        <article>
-          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users-round"></use></svg>顧客情報が散らばっている</h3>
-          <p>担当者ごとのExcelファイルを一つの顧客台帳にまとめます。取引先を検索すると、進行中の案件と次にやることを確認できます。</p>
-          <a href="#demo" class="text-link" data-open-demo>営業管理のデモを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></a>
-        </article>
-        <article>
-          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt-text"></use></svg>請求のたびに転記している</h3>
-          <p>見積書の取引先、品目、単価を引き継いで、請求書の下書きを自動で作成します。担当者は納品時の変更点を確認して発行できます。</p>
-        </article>
-        <article>
-          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-search"></use></svg>社内資料が見つからない</h3>
-          <p>「出張の精算期限は？」と尋ねると、AIが社内規程を検索し、回答と一緒に根拠となる箇所を表示します。</p>
-        </article>
-        <article>
-          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panels-top-left"></use></svg>サイトからの相談が少ない</h3>
-          <p>悩みからサービスを探せるようにサイトを設計します。料金や依頼の流れを読んだ人が、その場で相談できるフォームを設けます。</p>
-        </article>
+      <div class="example" id="clients" aria-labelledby="tab-clients">
+        <figure>
+          <figcaption><small lang="en">Before</small>担当者ごとに別のExcel</figcaption>
+          <div class="scene">
+            <div class="sheets">
+              <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"></use></svg>顧客リスト_佐藤.xlsx</div>
+              <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"></use></svg>顧客リスト_小林.xlsx</div>
+              <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"></use></svg>顧客リスト_鈴木.xlsx</div>
+            </div>
+          </div>
+        </figure>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
+        <figure>
+          <figcaption><small lang="en">After</small>全員の案件をひと目で</figcaption>
+          <div class="scene">
+            <div class="sample ledger">
+              <div class="sample-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users-round"></use></svg>顧客台帳 <a href="#demo" data-open-demo>デモを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></a></div>
+              <div><span class="avatar" data-person="0"></span>北庭ロジスティクス<span class="phase">提案中</span></div>
+              <div><span class="avatar" data-person="1"></span>日和デザイン<span class="phase">見積提出</span></div>
+              <div><span class="avatar" data-person="2"></span>青葉プランニング<span class="phase">初回相談</span></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="example" id="billing" aria-labelledby="tab-billing">
+        <figure>
+          <figcaption><small lang="en">Before</small>同じ金額を何度も入力</figcaption>
+          <div class="scene">
+            <div class="paperwork">
+              <div class="sample"><b>見積書</b><span>日和デザイン 御中</span><strong>¥1,680,000</strong></div>
+              <div class="sample"><b>請求書</b><span>日和デザイン 御中</span><strong>¥1,68<span class="caret"></span></strong></div>
+            </div>
+          </div>
+        </figure>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
+        <figure>
+          <figcaption><small lang="en">After</small>見積書から請求書を自動作成</figcaption>
+          <div class="scene">
+            <div class="sample invoice">
+              <div class="sample-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt-text"></use></svg>請求書 <span>下書き</span></div>
+              <p>日和デザイン 御中</p>
+              <strong>¥1,680,000</strong>
+              <div class="copied"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>見積書から転記済み</div>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="example" id="knowledge" aria-labelledby="tab-knowledge">
+        <figure>
+          <figcaption><small lang="en">Before</small>フォルダを一つずつ探す</figcaption>
+          <div class="scene">
+            <div class="folders">
+              <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#folder"></use></svg>総務</span>
+              <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#folder"></use></svg>規程</span>
+              <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#folder"></use></svg>経理</span>
+              <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-text"></use></svg>経費精算規程.pdf</span>
+            </div>
+          </div>
+        </figure>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
+        <figure>
+          <figcaption><small lang="en">After</small>AIが根拠と一緒に回答</figcaption>
+          <div class="scene">
+            <div class="sample answer">
+              <span>経費精算の締め日は？</span>
+              <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg>毎月25日です。</div>
+              <small><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-text"></use></svg>経費精算規程.pdf　4ページ</small>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="example" id="website" aria-labelledby="tab-site">
+        <figure>
+          <figcaption><small lang="en">Before</small>相談先が見つからない</figcaption>
+          <div class="scene">
+            <div class="sample mock-site">
+              <div class="browser-chrome"></div>
+              <div class="site-links">
+                <span>会社概要</span><span>事業紹介</span>
+                <span>お知らせ</span><span>採用情報</span>
+                <span>資料一覧</span><span>アクセス</span>
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mouse-pointer-2"></use></svg>
+            </div>
+          </div>
+        </figure>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
+        <figure>
+          <figcaption><small lang="en">After</small>料金を見て、その場で相談</figcaption>
+          <div class="scene">
+            <div class="sample mock-site">
+              <div class="browser-chrome"></div>
+              <div class="site-cta">
+                <div>Webサイト制作<strong>15万円〜</strong><span>相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></div>
+                <img width="480" height="360" src="assets/web.webp" loading="lazy" alt="">
+              </div>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mouse-pointer-2"></use></svg>
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
+
 
     <section class="wrap block works" id="works" aria-labelledby="works-title">
       <h2 id="works-title">制作・開発実績</h2>
-      <p>お客さまから掲載許可をいただいた事例を、こちらで順次ご紹介します。</p>
+      <p>公開準備中</p>
     </section>
 
-    <section class="wrap block split" id="strengths" aria-labelledby="strengths-title">
+    <section class="wrap block" id="strengths" aria-labelledby="strengths-title">
       <h2 id="strengths-title">inwaveの強み</h2>
       <div class="strengths-list">
         <div>
-          <h3>普段の仕事に合わせて設計</h3>
-          <p>使い慣れた帳票や承認の手順を伺い、担当者が作業する順番に沿って画面を設計します。</p>
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <path id="plane" d="M21 77 90 45l69 32v4l-69 32-69-32z M21 77l69 32 69-32 M90 109v4"/>
+            <use href="#plane" y="-18" class="accent-plane"/>
+            <use href="#plane" y="-36"/>
+            <path d="M44 30.3 113 62.3M67 19.6 136 51.7M44 51.7 113 19.6M67 62.3 136 30.3" fill="none" opacity=".42"/>
+            <path d="m67 40.9 23-10.6 23 10.6-23 10.8z" class="accent-plane"/>
+          </svg>
+          <h3>現場に合わせる</h3>
+          <p>いつもの作業手順を画面に反映</p>
         </div>
         <div>
-          <h3>一つの業務から始められる</h3>
-          <p>たとえば、まずは週報の集計だけを自動化。実際にどれだけ手間が減ったかを確かめてから、次に取り組む範囲を決められます。</p>
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <path id="module" d="m24 60 19-9 19 9v21l-19 9-19-9z M24 60l19 9 19-9M43 69v21"/>
+            <use href="#module" x="44" y="-22"/>
+            <use href="#module" x="22" y="-11"/>
+            <use href="#module" x="66" y="-11"/>
+            <use href="#module" x="44"/>
+            <use href="#module" x="88"/>
+            <use href="#module" x="22" y="11"/>
+            <use href="#module" x="66" y="11"/>
+            <use href="#module" x="44" y="22"/>
+            <path d="M68 36v22M106 36v22M87 45v22" stroke-dasharray="2 3"/>
+            <use href="#module" x="44" y="-42" class="accent-plane"/>
+          </svg>
+          <h3>小さく始める</h3>
+          <p>必要な機能を一つずつ追加</p>
         </div>
         <div>
-          <h3>導入後も相談できる</h3>
-          <p>業務の変更や新しい担当者の声に合わせて、入力項目や集計方法を見直します。継続的な改善には月額のDXパートナーをご利用いただけます。</p>
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <g fill="none">
+              <path id="orbit" d="M90 50C66 20 58 15 44 15a35 35 0 0 0 0 70C78 85 102 15 136 15a35 35 0 0 1 0 70C122 85 114 80 90 50Z"/>
+              <use href="#orbit" y="5"/>
+              <use href="#orbit" y="10"/>
+              <use href="#orbit" y="15"/>
+              <use href="#orbit" y="20"/>
+              <path d="M15 45c4-14 16-23 29-23 35 0 56 70 92 70 16 0 28-9 33-21" class="accent-line"/>
+            </g>
+          </svg>
+          <h3>導入後も支える</h3>
+          <p>現場の声をもとに継続して改善</p>
         </div>
       </div>
     </section>
 
+
     <section class="wrap block" id="process" aria-labelledby="process-title">
-      <div class="intro">
-        <h2 id="process-title">開発の流れ</h2>
-        <p>営業管理システムを例に、ご相談から運用までの進め方をご紹介します。</p>
-      </div>
+      <h2 id="process-title">開発の流れ</h2>
       <div class="journey" aria-label="ご相談から運用までの5つの工程" role="group">
         <div class="plot" aria-hidden="true">
           <canvas id="wave"></canvas>
@@ -236,11 +392,11 @@
         </div>
       </div>
       <ol class="steps">
-        <li id="listen"><span lang="en">Step 01</span><h3>ご相談</h3><p>「週末の営業会議に向けた集計に時間がかかる」など、困っている場面を伺います。</p></li>
-        <li id="define"><span lang="en">Step 02</span><h3>業務整理</h3><p>担当者が入力する案件表と、会議で使う報告書を比べて、重複する作業を洗い出します。</p></li>
-        <li id="design"><span lang="en">Step 03</span><h3>設計・試作</h3><p>試作した画面で入力や集計を試していただき、必要な機能と開発費用を決めます。</p></li>
-        <li id="develop"><span lang="en">Step 04</span><h3>開発・導入</h3><p>集計の仕組みをつくり、これまでの報告書と結果を照合してから、現場に導入します。</p></li>
-        <li id="improve"><span lang="en">Step 05</span><h3>運用・改善</h3><p>実際に使った方の声をもとに、入力項目や会議で見たい数字を調整していきます。</p></li>
+        <li id="listen"><span lang="en">Step 01</span><h3>ご相談</h3><p>困っている作業を伺います</p></li>
+        <li id="define"><span lang="en">Step 02</span><h3>業務整理</h3><p>重複する作業を洗い出します</p></li>
+        <li id="design"><span lang="en">Step 03</span><h3>設計・試作</h3><p>試作画面で使い勝手を確認</p></li>
+        <li id="develop"><span lang="en">Step 04</span><h3>開発・導入</h3><p>動作を確認して現場へ</p></li>
+        <li id="improve"><span lang="en">Step 05</span><h3>運用・改善</h3><p>使う人の声をもとに調整</p></li>
       </ol>
     </section>
 
@@ -249,23 +405,23 @@
       <div class="questions">
         <details>
           <summary>相談前に準備は必要ですか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>つくりたいものが決まっていなくても大丈夫です。「月末の集計に時間がかかる」など、困っている場面を一つお聞かせください。どこを変えると手間が減るか、一緒に整理します。</p>
+          <p>「月末の集計が大変」など、今のお悩みだけでご相談いただけます。</p>
         </details>
         <details>
           <summary>今のツールと連携できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>お使いのソフトの仕様に応じて、ExcelやCSVの取り込み、APIを使った自動連携などを検討します。必要なデータと更新頻度を伺って、実現方法をご案内します。</p>
+          <p>ExcelやCSVの取り込み、API連携など、今お使いのツールに合う方法をご案内します。</p>
         </details>
         <details>
           <summary>開発費はどう決まりますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>社内システム開発は50万円からです。必要な機能、既存データの移行、外部サービスとの連携範囲を確認してお見積もりします。最初は一つの業務に絞り、後から機能を広げることもできます。</p>
+          <p>社内システム開発は50万円からです。機能やデータ移行、外部連携の範囲でお見積もりします。</p>
         </details>
         <details>
           <summary>導入までの期間はどれくらい？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>機能の数や、移行するデータの量によって変わります。使い始めたい日を伺い、それまでに必要な機能と、後から追加できる機能を整理して日程をご提案します。</p>
+          <p>開発の規模によって変わります。ご希望の開始日に合わせて、優先する機能と日程をご提案します。</p>
         </details>
         <details>
           <summary>保守や機能追加も頼めますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>はい。必要な保守の範囲や、追加したい機能を伺って費用をご案内します。日々の運用相談や継続的な改善には、月額5万円からのDXパートナーもあります。</p>
+          <p>はい。保守や追加開発は個別にお見積もりします。継続的な相談には月額5万円からのDXパートナーもあります。</p>
         </details>
       </div>
     </section>
@@ -281,7 +437,7 @@
       <nav aria-label="フッターメニュー">
         <a href="#about">inwaveについて</a>
         <a href="#services">サービスと料金</a>
-        <a href="#solutions">業務の課題と解決例</a>
+        <a href="#solutions">業務改善の提案例</a>
         <a href="#works">制作・開発実績</a>
         <a href="#strengths">inwaveの強み</a>
         <a href="#process">開発の流れ</a>

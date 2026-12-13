@@ -31,6 +31,38 @@
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   });
 
+  // Keep the examples visible in document order when JavaScript is unavailable.
+  const topics = document.querySelector(".topics");
+  const tabs = [...topics.querySelectorAll('[role="tab"]')];
+  function showExample(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    }
+  }
+  tabs.forEach((tab, index) => {
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    panel.setAttribute("role", "tabpanel");
+    panel.tabIndex = 0;
+    tab.addEventListener("click", () => showExample(tab));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      showExample(tabs[target]);
+      tabs[target].focus();
+    });
+  });
+  showExample(tabs[0]);
+  topics.hidden = false;
+
   const journey = document.querySelector(".journey");
   const canvas = document.getElementById("wave");
   const ctx = canvas.getContext("2d");
@@ -38,6 +70,7 @@
   const steps = stages.map(link => document.getElementById(link.hash.slice(1)));
   const note = journey.querySelector(".annotation");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const connections = document.querySelector(".connections");
   let cursor = 1;
   let width, height, lineColors, bounds;
   let animation;
@@ -154,12 +187,17 @@
   stages.forEach((item, i) => {
     const select = () => selectPosition(i === stages.length - 1 ? 1 : (bounds[i] + (bounds[i-1] || 0)) / 2);
     item.addEventListener("focus", select);
-    item.addEventListener("pointerenter", select);
+    // Scrolling a focused step into view can put a different link under a stationary pointer.
+    item.addEventListener("pointerenter", () => {
+      if (!journey.contains(document.activeElement)) select();
+    });
     steps[i].addEventListener("pointerenter", () => {
       if (!item.offsetWidth) select();
     });
   });
-  document.querySelector(".steps").addEventListener("pointerleave", () => selectPosition(1));
+  document.querySelector(".steps").addEventListener("pointerleave", () => {
+    if (!journey.contains(document.activeElement)) selectPosition(1);
+  });
   journey.addEventListener("focusout", (event) => {
     if (!journey.contains(event.relatedTarget)) selectPosition(1);
   });
@@ -167,10 +205,18 @@
   resizeWave();
   new ResizeObserver(resizeWave).observe(canvas);
   if (!reduced.matches && "IntersectionObserver" in window) {
-    const intro = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      intro.disconnect();
-      if (reduced.matches || journey.contains(document.activeElement)) return;
+    const intro = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting || reduced.matches) continue;
+        intro.unobserve(target);
+        if (target === connections) connections.classList.add("flowing");
+        else if (!journey.contains(document.activeElement)) animateWave();
+      }
+    }, { threshold: .25 });
+    intro.observe(connections);
+    intro.observe(canvas);
+
+    function animateWave() {
       const start = performance.now();
       function appear(now) {
         const elapsed = Math.min(1, Math.max(0, (now - start) / 1750));
@@ -179,7 +225,6 @@
         if (elapsed < 1) animation = requestAnimationFrame(appear);
       }
       animation = requestAnimationFrame(appear);
-    }, { threshold: .25 });
-    intro.observe(canvas);
+    }
   }
 })();
