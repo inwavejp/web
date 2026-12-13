@@ -1,6 +1,4 @@
 (() => {
-  const themeButton = document.getElementById("theme");
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const root = document.documentElement;
   const menu = document.querySelector(".menu-button");
   const nav = document.getElementById("navigation");
@@ -74,15 +72,6 @@
   let cursor = 1;
   let width, height, lineColors, bounds;
   let animation;
-
-  function setTheme(dark) {
-    root.dataset.theme = dark ? "dark" : "light";
-    themeButton.setAttribute("aria-label", dark ? "ライトモードに切り替え" : "ダークモードに切り替え");
-    themeMeta.content = dark ? "#0e0e10" : "#ffffff";
-    if (width) draw(cursor);
-  }
-  themeButton.hidden = false;
-  themeButton.addEventListener("click", () => setTheme(root.dataset.theme !== "dark"));
 
   if (!ctx) return;
   journey.classList.add("ready");
