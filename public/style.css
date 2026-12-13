@@ -5,6 +5,14 @@
   font-display: swap;
 }
 
+/* The local Inter subset contains just the lettering in the header. */
+@font-face {
+  font-family: "Inter";
+  src: url("assets/Inter-Bold-Inwave.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: only light;
   --paper: #fff;
@@ -78,6 +86,16 @@ summary::-webkit-details-marker { display: none; }
   min-height: var(--header);
 }
 .site-name { justify-self: start; font-size: 23px; font-weight: 500; letter-spacing: -.025em; }
+.site-header .site-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: clamp(24px, 2.15vw, 29px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
 .header-actions { justify-self: end; }
 .circle, .button, .text-link, .footer-bottom a {
   display: inline-flex;
