@@ -104,7 +104,7 @@
       syncIllustrations();
     }, { threshold: [0, .5] });
     illustrations.forEach(scene => observer.observe(scene));
-    document.querySelectorAll(".connections, .steps").forEach(scene => observer.observe(scene));
+    observer.observe(document.querySelector(".connections"));
     reduced.addEventListener("change", syncIllustrations);
   }
 
@@ -174,4 +174,68 @@
     }, { passive: true });
   }
   setupProposals();
+
+  function setupProcess() {
+    const list = document.querySelector("#process .steps");
+    const steps = [...list.children];
+    const last = steps.length - 1;
+    const header = document.querySelector(".site-header");
+    let position = 0;
+    let frame = 0;
+    let previousTime = 0;
+
+    function requestUpdate() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function update(now) {
+      frame = 0;
+      if (reduced.matches) {
+        list.classList.remove("tracking");
+        return;
+      }
+
+      // On a phone the dots are stacked. On desktop they enter together,
+      // so spread the horizontal drawing across a larger part of the viewport.
+      const firstTop = steps[0].getBoundingClientRect().top;
+      const lastTop = steps[last].getBoundingClientRect().top;
+      const available = innerHeight - header.offsetHeight;
+      const start = innerHeight - available * .18;
+      const end = innerHeight - available * (lastTop > firstTop ? .44 : .6);
+      const progress = (start - firstTop) / (lastTop - firstTop + start - end);
+      const target = Math.max(0, Math.min(1, progress)) * last;
+      if (position === target && list.classList.contains("tracking")) {
+        previousTime = 0;
+        return;
+      }
+
+      // Advance one tip, allowing 220 ms per full segment on a fast flick.
+      // Use elapsed time so dropped frames don't slow down the connection.
+      const dt = previousTime ? now - previousTime : 16;
+      const delta = target - position;
+      const distance = Math.min(dt / 220, Math.abs(delta) * (1 - Math.exp(-dt / 55)));
+      position += Math.sign(delta) * distance;
+      if (Math.abs(target - position) < .01 || firstTop >= innerHeight || lastTop < 0) {
+        position = target;
+        previousTime = 0;
+      } else {
+        previousTime = now;
+        requestUpdate();
+      }
+
+      list.classList.add("tracking");
+      steps.forEach((step, i) => {
+        step.classList.toggle("reached", position >= i);
+        if (i < last) step.style.setProperty("--segment", Math.max(0, Math.min(1, position - i)) * 100 + "%");
+      });
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("pageshow", requestUpdate);
+    reduced.addEventListener("change", requestUpdate);
+    if ("ResizeObserver" in window) new ResizeObserver(requestUpdate).observe(document.querySelector("main"));
+    requestUpdate();
+  }
+  setupProcess();
 })();
