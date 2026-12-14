@@ -208,13 +208,12 @@
   const steps = stages.map(link => document.getElementById(link.hash.slice(1)));
   const note = journey.querySelector(".annotation");
   const connections = document.querySelector(".connections");
-  let progress = !reduced.matches && "IntersectionObserver" in window ? 0 : 1;
+  let progress = 1;
   let cursor = progress;
   let width, height, lineColors, bounds, ink;
   let animation = 0;
 
   if (!ctx) return;
-  journey.classList.add("ready");
 
   // A few shallow swells lead to a longer crest at the end of the timeline.
   const profile = [
@@ -247,26 +246,32 @@
     ctx.clearRect(0, 0, width, height);
     ctx.strokeStyle = lineColors;
     ctx.lineWidth = 1.25;
-    for (let i = 0; i <= count * reveal; i++) {
+    for (let i = 0; i <= count; i++) {
       const t = i / count;
       const x = xAt(t);
       if (Math.abs(marker - x) < 2) continue;
-      ctx.globalAlpha = t > cursor ? .18 : .64;
+      ctx.globalAlpha = t > reveal ? .26 : t > cursor ? .18 : .64;
       ctx.beginPath();
       ctx.moveTo(x, base);
       ctx.lineTo(x, yAt(t));
       ctx.stroke();
     }
 
+    // Keep the whole outline visible while the colour travels across it.
+    function curve(end, stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.beginPath();
+      ctx.moveTo(xAt(0), yAt(0));
+      for (let t = 3 / width; t < end; t += 3 / width) {
+        ctx.lineTo(xAt(t), yAt(t));
+      }
+      ctx.lineTo(xAt(end), yAt(end));
+      ctx.stroke();
+    }
     ctx.globalAlpha = 1;
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(xAt(0), yAt(0));
-    for (let t = 3 / width; t < reveal; t += 3 / width) {
-      ctx.lineTo(xAt(t), yAt(t));
-    }
-    ctx.lineTo(xAt(reveal), yAt(reveal));
-    ctx.stroke();
+    if (reveal < 1) curve(1, "#9faec4");
+    curve(reveal, lineColors);
 
     ctx.strokeStyle = ink;
     ctx.fillStyle = ink;
@@ -312,18 +317,22 @@
     bounds = columns.map(item => (item.getBoundingClientRect().right - rect.left) / rect.width);
     bounds[bounds.length - 1] = 1;
     lineColors = ctx.createLinearGradient(0, 0, width, 0);
+    ink = getComputedStyle(root).getPropertyValue("--ink").trim() || "#0d0d10";
     stages.forEach((item, i) => {
       const left = bounds[i - 1] || 0;
-      lineColors.addColorStop((left + bounds[i]) / 2, getComputedStyle(item).getPropertyValue("--accent"));
+      const accent = getComputedStyle(item).getPropertyValue("--accent").trim();
+      lineColors.addColorStop((left + bounds[i]) / 2, accent || ink);
     });
-    ink = getComputedStyle(root).getPropertyValue("--ink");
-    const reveal = journey.offsetHeight + 32 > window.innerHeight ? 1 : progress;
+    const reveal = progress;
     progress = -1;
-    draw(reveal === 1 && cursor === 0 ? 1 : cursor, reveal);
+    draw(cursor, reveal);
+    journey.classList.add("ready");
   }
 
   function selectPosition(x) {
+    if (!bounds) return;
     cancelAnimationFrame(animation);
+    animation = 0;
     draw(x);
   }
   function scrub(event) {
@@ -341,7 +350,9 @@
   journey.addEventListener("pointerleave", restore);
   document.querySelector(".steps").addEventListener("pointerleave", restore);
   stages.forEach((item, i) => {
-    const select = () => selectPosition(i === stages.length - 1 ? 1 : (bounds[i] + (bounds[i-1] || 0)) / 2);
+    const select = () => {
+      if (bounds) selectPosition(i === stages.length - 1 ? 1 : (bounds[i] + (bounds[i-1] || 0)) / 2);
+    };
     item.addEventListener("focus", select);
     const hover = event => {
       if (progress === 1 && event.pointerType === "mouse" && !journey.contains(document.activeElement)) select();
@@ -356,19 +367,24 @@
   });
 
   function animateWave() {
-    const start = performance.now();
+    const duration = stages[0].offsetWidth ? 2600 : 3500;
+    let start;
     function appear(now) {
-      const t = Math.max(0, Math.min(1, (now - start) / 3500));
+      if (start === undefined) start = now;
+      const t = Math.min(1, (now - start) / duration);
       const x = t - .035 * Math.sin(2 * Math.PI * t);
       draw(x, x);
-      if (t < 1) animation = requestAnimationFrame(appear);
+      animation = t < 1 ? requestAnimationFrame(appear) : 0;
     }
     animation = requestAnimationFrame(appear);
   }
 
-  resizeWave();
-  new ResizeObserver(resizeWave).observe(canvas);
-  if ("IntersectionObserver" in window) {
+  function setupWave() {
+    resizeWave();
+    if ("ResizeObserver" in window) new ResizeObserver(resizeWave).observe(canvas);
+    else window.addEventListener("resize", resizeWave);
+    if (!("IntersectionObserver" in window)) return;
+    let entered = false;
     const intro = new IntersectionObserver(entries => {
       for (const {target, isIntersecting, intersectionRatio} of entries) {
         if (reduced.matches) continue;
@@ -377,23 +393,24 @@
             connections.classList.add("flowing");
             intro.unobserve(target);
           }
-        } else if (!journey.contains(document.activeElement)) {
-          if (target.offsetHeight + 32 > window.innerHeight) {
-            selectPosition(1);
-          } else if (!isIntersecting) {
-            cancelAnimationFrame(animation);
-            animation = 0;
-            draw(0, 0);
-          } else if (intersectionRatio >= .95 && !animation && progress === 0) {
-            animateWave();
-          }
+        } else if (!isIntersecting) {
+          // The mobile list continues below the plot. Never erase its connections.
+          entered = false;
+          if (animation) selectPosition(1);
+        } else if (intersectionRatio >= .45 && !entered && bounds && !journey.contains(document.activeElement)) {
+          entered = true;
+          animateWave();
         }
       }
-    }, { threshold: [0, .25, .95], rootMargin: "0px 0px -32px" });
+    }, { threshold: [0, .25, .45] });
     intro.observe(connections);
-    intro.observe(journey);
+    intro.observe(canvas);
     reduced.addEventListener("change", () => {
       if (reduced.matches) selectPosition(1);
     });
   }
+
+  // WebKit can execute this deferred script before the colour variables are available.
+  if (document.readyState === "complete" || getComputedStyle(root).getPropertyValue("--ink").trim()) setupWave();
+  else window.addEventListener("load", setupWave, { once: true });
 })();

@@ -158,6 +158,9 @@ summary::-webkit-details-marker { display: none; }
 
 #process h2 { margin-bottom: 24px; }
 .plot { height: clamp(166px, 13.1vw, 210px); position: relative; overflow: hidden; }
+.wave-fallback { position: absolute; inset: 62px 5px 1px; width: calc(100% - 10px); height: calc(100% - 63px); }
+.journey.ready .wave-fallback { display: none; }
+.journey:not(.ready) .annotation { left: auto; right: 0; justify-items: end; }
 #wave { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .annotation {
   position: absolute;
@@ -198,7 +201,6 @@ summary::-webkit-details-marker { display: none; }
 .stages a:nth-child(3), .steps li:nth-child(3) { --accent: #8c65c2; }
 .stages a:nth-child(4), .steps li:nth-child(4) { --accent: #db6a7a; }
 .stages a:nth-child(5), .steps li:nth-child(5) { --accent: #d69428; }
-.journey:not(.ready) .plot { display: none; }
 
 .contact p { margin-top: 12px; font-size: 17px; }
 details { position: relative; }
@@ -294,7 +296,7 @@ details[open]::after, details:has(summary:hover)::after { transform: scaleX(1); 
   #navigation a { display: flex; align-items: center; justify-content: space-between; font-size: 16px; padding-block: 12px; }
   .steps { grid-template-columns: 1fr; margin-top: 38px; }
   .steps li { padding: 0 0 36px 26px; }
-  .steps li::before { inset: 10px auto -10px 5px; width: 1px; height: auto; transform: scaleY(var(--progress, 1)); transform-origin: top; }
+  .steps li::before { inset: 10px auto -10px 5px; width: 1px; height: auto; transform: none; }
   .steps li::after { top: 8px; }
   .steps li:last-child { padding-bottom: 0; }
   .steps li:last-child::before { bottom: 0; }
@@ -316,7 +318,7 @@ details[open]::after, details:has(summary:hover)::after { transform: scaleX(1); 
   .annotation strong { font-size: 20px; }
   .annotation span { font-size: 12px; }
   .stages { grid-template-columns: .78fr .9fr 1.1fr 1.12fr 1.1fr; }
-  .stages a { font-size: clamp(10px, 2.95vw, 13px); letter-spacing: -.04em; }
+  .stages a { font-size: clamp(11px, 3.25vw, 14px); letter-spacing: -.04em; }
   .contact p, .questions p { font-size: 15px; }
   .questions summary { font-size: 16px; gap: 18px; padding-block: 20px; }
   .contact { border-radius: 18px; margin-bottom: 42px; }
