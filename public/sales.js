@@ -300,13 +300,12 @@
     editing = deal;
     previousFocus = document.activeElement;
     const fields = form.elements;
-    editor.querySelector("h3").textContent = deal ? "案件の詳細" : "新規案件";
-    fields.title.value = deal?.title || "";
-    fields.client.value = deal?.client || "";
-    fields.owner.value = deal?.owner ?? (ownerFilter.value || 0);
-    fields.stage.value = deal?.stage ?? (stageFilter.value || 0);
-    fields.amount.value = deal?.amount ?? "";
-    fields.task.value = deal?.task || "";
+    fields.title.value = deal.title;
+    fields.client.value = deal.client;
+    fields.owner.value = deal.owner;
+    fields.stage.value = deal.stage;
+    fields.amount.value = deal.amount;
+    fields.task.value = deal.task;
     editor.showModal();
   }
 
@@ -315,6 +314,8 @@
     event.preventDefault();
     const fields = form.elements;
     const rows = data[month.value];
+    const index = rows.indexOf(editing);
+    if (index < 0) return;
     const task = fields.task.value.trim();
     const deal = {
       title: fields.title.value.trim(),
@@ -324,9 +325,9 @@
       amount: Number(fields.amount.value),
       day: month.value === "11" ? 30 : 31,
       task,
-      done: Boolean(editing?.done && editing.task === task)
+      done: editing.done && editing.task === task
     };
-    if (editing) rows.splice(rows.indexOf(editing), 1);
+    rows.splice(index, 1);
     rows.unshift(deal);
     editor.close();
     clearFilters();
@@ -360,7 +361,6 @@
     });
   });
   get(".all-deals").addEventListener("click", () => navigate("deals"));
-  get(".new-deal").addEventListener("click", () => openEditor(null));
   get(".sidebar-toggle").addEventListener("click", (event) => {
     const collapsed = app.classList.toggle("collapsed");
     event.currentTarget.setAttribute("aria-expanded", String(!collapsed));

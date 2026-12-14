@@ -29,37 +29,66 @@
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   });
 
-  // Keep the examples visible in document order when JavaScript is unavailable.
-  const topics = document.querySelector(".topics");
-  const tabs = [...topics.querySelectorAll('[role="tab"]')];
-  function showExample(selected) {
-    for (const tab of tabs) {
-      const active = tab === selected;
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+  // The page itself drives the comparison. Never capture wheel, touch or keyboard input.
+  function setupProposals() {
+    const section = document.getElementById("solutions");
+    const frame = section.querySelector(".solutions-frame");
+    const proposals = [...frame.querySelectorAll(".proposal")];
+    if (proposals.length < 2 || !CSS.supports("height", "1svh")) return;
+    const track = frame.querySelector(".story-track");
+    const segments = proposals.map(() => track.appendChild(document.createElement("span")));
+    const header = document.querySelector(".site-header");
+    const changes = proposals.length - 1;
+    section.style.setProperty("--changes", changes);
+    let pin, step, active, lastPosition;
+    let pending = false;
+
+    function update() {
+      pending = false;
+      if (!step) return;
+      // The first and last examples also get reading time on entry and exit.
+      const progress = (pin - section.getBoundingClientRect().top) / step + .5;
+      const position = Math.max(0, Math.min(proposals.length, progress));
+      if (position === lastPosition) return;
+      lastPosition = position;
+      const current = Math.min(changes, Math.floor(position));
+      if (current !== active) {
+        proposals.forEach((proposal, i) => {
+          proposal.classList.toggle("current", i === current);
+          proposal.classList.toggle("past", i < current);
+          segments[i].style.setProperty("--fill", i < current ? 1 : 0);
+        });
+        active = current;
+      }
+      segments[current].style.setProperty("--fill", position - current);
     }
+
+    function layout() {
+      section.classList.add("is-story");
+      const space = window.innerHeight - header.offsetHeight - frame.offsetHeight;
+      // On short screens or with large text, keep all content reachable in normal flow.
+      if (space < 16) {
+        section.classList.remove("is-story");
+        step = 0;
+        return;
+      }
+      pin = header.offsetHeight + Math.floor(space / 2);
+      section.style.setProperty("--pin", pin + "px");
+      step = (section.offsetHeight - frame.offsetHeight) / changes;
+      update();
+    }
+
+    layout();
+    document.fonts.ready.then(layout);
+    window.addEventListener("resize", layout);
+    window.addEventListener("pageshow", layout);
+    window.addEventListener("scroll", () => {
+      if (!step || pending) return;
+      pending = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
   }
-  tabs.forEach((tab, index) => {
-    const panel = document.getElementById(tab.getAttribute("aria-controls"));
-    panel.setAttribute("role", "tabpanel");
-    panel.tabIndex = 0;
-    tab.addEventListener("click", () => showExample(tab));
-    tab.addEventListener("keydown", event => {
-      const target = {
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        ArrowRight: (index + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      }[event.key];
-      if (target === undefined) return;
-      event.preventDefault();
-      showExample(tabs[target]);
-      tabs[target].focus();
-    });
-  });
-  showExample(tabs[0]);
-  topics.hidden = false;
+  setupProposals();
 
   const journey = document.querySelector(".journey");
   const canvas = document.getElementById("wave");

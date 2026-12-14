@@ -95,8 +95,7 @@
 .calendar select { appearance: none; background: transparent; border: 0; height: 100%; padding-inline: 34px 30px; cursor: pointer; }
 .calendar .icon { position: absolute; pointer-events: none; width: 15px; left: 10px; color: #5d6472; }
 .calendar .icon:last-child { left: auto; right: 8px; }
-.new-deal { color: #fff; border-color: var(--blue); background: var(--blue); }
-.new-deal:hover { background: #2348cb; }
+.new-deal { color: #fff; border-color: var(--blue); background: var(--blue); cursor: default; opacity: 1; }
 .analytics { display: grid; grid-template-columns: 1.56fr 1fr; gap: 16px; }
 .panel { border: 1px solid var(--border); border-radius: 11px; min-width: 0; }
 .analytics .panel { padding: 17px 19px 12px; }
