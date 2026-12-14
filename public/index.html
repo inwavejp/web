@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://inwave.jp/assets/social.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="inwaveのトップページ。営業管理システムの画面例">
+  <meta property="og:image:alt" content="inwaveのトップページ。案件・売上管理システムの画面例">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/NotoSansJP.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -61,17 +61,29 @@
           <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
       </div>
-      <figure id="sales" role="img" aria-label="営業管理システムの画面例。受注金額の推移と、案件ごとの見積金額や進捗を一覧で確認できます。">
+      <figure id="sales" role="img" aria-label="案件・売上管理システムの画面例。月間売上や受注件数、進行中の案件数と、見積から入金までの進捗がひと目でわかるダッシュボードです。">
         <div class="app-host">
           <div class="desk">
             <div class="desk-bar">
-              <strong><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg>営業管理</strong>
-              <time datetime="2026-11">2026年11月</time>
+              <strong><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg>案件・売上管理システム</strong>
+              <time datetime="2026-11"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg>2026年11月</time>
             </div>
+            <div class="desk-sidebar" aria-hidden="true">
+              <span><svg class="icon"><use href="assets/icons.svg#layout-dashboard"></use></svg>ダッシュボード</span>
+              <span><svg class="icon"><use href="assets/icons.svg#briefcase-business"></use></svg>案件一覧</span>
+              <span><svg class="icon"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg>売上管理</span>
+              <span><svg class="icon"><use href="assets/icons.svg#receipt-text"></use></svg>請求管理</span>
+              <span><svg class="icon"><use href="assets/icons.svg#users-round"></use></svg>取引先</span>
+              <div class="desk-account"><span class="avatar" data-person="0"></span>佐藤 直樹<small>営業部</small></div>
+            </div>
+            <dl class="metrics">
+              <div><dt>月間売上</dt><dd>¥12,840,000</dd></div>
+              <div><dt>受注件数</dt><dd>14<small>件</small></dd></div>
+              <div><dt>進行中の案件</dt><dd>6<small>件</small></dd></div>
+            </dl>
             <div class="analytics">
               <div class="revenue">
-                <div class="metric-heading">受注金額<span class="chart-key"><span>当月</span><span>前月</span></span></div>
-                <div class="stat"><strong>¥12,840,000</strong><span>前月比 +23.1%</span></div>
+                <div class="metric-heading">売上推移<span class="change">前月比 +23.1%</span><span class="chart-key"><span>当月</span><span>前月</span></span></div>
                 <div class="chart">
                   <svg viewBox="0 -4 580 138" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
@@ -90,40 +102,40 @@
                 <div class="chart-dates"><span>11/1</span><span>11/8</span><span>11/15</span><span>11/22</span><span>11/30</span></div>
               </div>
               <div class="pipeline">
-                <div class="metric-heading">案件ステータス<span>全18件</span></div>
-                <div class="distribution"><span class="initial"></span><span class="proposed"></span><span class="quoted"></span><span class="won"></span></div>
+                <div class="metric-heading">案件ステータス</div>
+                <div class="distribution"><span><strong>18</strong> 件</span></div>
                 <dl>
-                  <div><dt class="initial">初回相談</dt><dd>2件</dd><dd>¥1,420,000</dd></div>
-                  <div><dt class="proposed">提案中</dt><dd>3件</dd><dd>¥3,940,000</dd></div>
-                  <div><dt class="quoted">見積提出</dt><dd>2件</dd><dd>¥2,600,000</dd></div>
-                  <div><dt class="won">受注</dt><dd>11件</dd><dd>¥12,840,000</dd></div>
+                  <div><dt class="quoted">見積中</dt><dd>4件</dd></div>
+                  <div><dt class="won">受注</dt><dd>6件</dd></div>
+                  <div><dt class="invoiced">請求済</dt><dd>3件</dd></div>
+                  <div><dt class="paid">入金済</dt><dd>5件</dd></div>
                 </dl>
               </div>
             </div>
             <table class="case-table" aria-label="最近の案件">
               <thead>
-                <tr><th scope="col">案件名</th><th scope="col" class="company">取引先</th><th scope="col" class="owner">担当者</th><th scope="col" class="amount">見積金額</th><th scope="col">ステータス</th></tr>
+                <tr><th scope="col">案件名</th><th scope="col" class="company">取引先</th><th scope="col" class="owner">担当者</th><th scope="col" class="amount">金額</th><th scope="col">ステータス</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">顧客ポータルの構築</th><td class="company">日和デザイン</td>
+                  <th scope="row">オフィス移転</th><td class="company">日和デザイン</td>
                   <td class="owner"><span class="avatar" data-person="1"></span>小林 美月</td>
-                  <td class="amount">¥1,680,000</td><td><span class="quoted">見積提出</span></td>
+                  <td class="amount">¥1,680,000</td><td><span class="quoted">見積中</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">倉庫の入出庫管理</th><td class="company">北庭ロジスティクス</td>
+                  <th scope="row">倉庫の設備点検</th><td class="company">北庭ロジスティクス</td>
                   <td class="owner"><span class="avatar" data-person="0"></span>佐藤 直樹</td>
-                  <td class="amount">¥2,150,000</td><td><span class="proposed">提案中</span></td>
+                  <td class="amount">¥540,000</td><td><span class="won">受注</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">採用サイトの更新</th><td class="company">小森工房</td>
+                  <th scope="row">什器の追加納品</th><td class="company">小森工房</td>
                   <td class="owner"><span class="avatar" data-person="3"></span>清水 彩</td>
-                  <td class="amount">¥680,000</td><td><span class="won">受注</span></td>
+                  <td class="amount">¥680,000</td><td><span class="invoiced">請求済</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">請求書の自動発行</th><td class="company">青葉プランニング</td>
+                  <th scope="row">会議室の改装</th><td class="company">青葉プランニング</td>
                   <td class="owner"><span class="avatar" data-person="2"></span>鈴木 遼</td>
-                  <td class="amount">¥780,000</td><td><span class="initial">初回相談</span></td>
+                  <td class="amount">¥1,200,000</td><td><span class="paid">入金済</span></td>
                 </tr>
               </tbody>
             </table>
