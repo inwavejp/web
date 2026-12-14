@@ -1,4 +1,20 @@
 (() => {
+  const menu = document.querySelector(".site-menu");
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) menu.open = false;
+  });
+  function dismissOutside(event) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  }
+  document.addEventListener("pointerdown", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus({ preventScroll: true });
+    }
+  });
+
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const illustrations = document.querySelectorAll(".example, .strengths-list");
 
