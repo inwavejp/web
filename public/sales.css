@@ -1,230 +1,130 @@
+/* The sales screen is a single, non-interactive illustration. */
 .desk {
   --border: #e6e8ed;
   --muted: #636b7b;
-  --blue: #3458dc;
-  --hover: #f4f6fb;
-  background: #fff;
+  --inset: clamp(18px, 2.3vw, 30px);
+  background: var(--paper);
   color: #171b24;
   font-size: 13px;
   line-height: 1.5;
-  text-align: left;
   letter-spacing: -.01em;
-  --sidebar: 192px;
-  container: salesdesk / inline-size;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 2px 6px #18233a08;
   border: 1px solid #dce0e8;
   border-radius: 15px;
   overflow: hidden;
 }
-.desk button, .desk select { touch-action: manipulation; }
-.desk :focus-visible { outline-offset: -2px; }
-.desk .icon, .desk-icon .icon { height: 17px; width: 17px; }
-.desk h3, .desk h4 { font-weight: 580; letter-spacing: -.025em; margin: 0; }
-.desk h3 { font-size: 21px; }
-.desk h4 { font-size: 14px; }
-.desk-bar, .desk-name, .crumbs, .search, .desk-icon, .view-header, .calendar, .new-deal,
-#desk-sidebar button, .metric-heading, .stat, .chart-key, .chart-key span, .record-tools, .all-deals, .filters,
-.task-item, .task-item label, .badge { display: flex; align-items: center; }
-.desk-bar { height: 55px; border-bottom: 1px solid var(--border); gap: 13px; padding-right: 16px; }
-.desk-name {
-  width: var(--sidebar);
-  gap: 8px;
-  padding-inline: 19px;
-  height: 100%;
-  font-size: 16px;
-  font-weight: 580;
-  line-height: 1;
-  letter-spacing: -.025em;
-  border-right: 1px solid var(--border);
-  background: #fafbfc;
+.desk-bar, .desk-bar strong, .metric-heading, .chart-key, .chart-key span, .stat, .chart-dates {
+  display: flex;
+  align-items: center;
 }
-.desk-icon { justify-content: center; flex: none; width: 32px; height: 32px; color: #545a66; border-radius: 6px; }
-.desk-icon:hover, #desk-sidebar button:hover, #by-stage button:hover { background-color: var(--hover); }
-.crumbs { color: var(--muted); gap: 9px; font-size: 12px; }
-.crumbs .icon { width: 14px; height: 14px; color: #a2a8b5; }
-.crumbs span { font-weight: 500; color: #202631; }
-.search {
-  margin-left: auto;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: #fafbfc;
-  gap: 7px;
-  padding-inline: 10px;
-  width: min(20%, 190px);
-  color: var(--muted);
+.desk-bar, .metric-heading, .chart-dates { justify-content: space-between; }
+.desk-bar { padding: 17px var(--inset); border-bottom: 1px solid var(--border); }
+.desk-bar strong { gap: 9px; font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+.desk-bar .icon { color: var(--blue); }
+.desk-bar time { color: var(--muted); }
+.analytics { display: grid; grid-template-columns: 1.6fr 1fr; padding-block: 24px; }
+.revenue, .pipeline { min-width: 0; padding-inline: var(--inset); }
+.metric-heading { font-size: 15px; font-weight: 560; }
+.metric-heading > span, .chart-dates { color: var(--muted); font-size: 12px; font-weight: 400; }
+.chart-key { gap: 14px; }
+.chart-key span { gap: 6px; }
+.chart-key span::before { content: ""; width: 14px; border-top: 2px solid #4163ee; }
+.chart-key span:last-child::before { border-top: 2px dashed #aab4cb; }
+.stat { gap: 10px; margin-block: 6px 14px; }
+.stat strong { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -.03em; }
+.stat span { font-size: 12px; color: #126c54; background: #e8f8f3; border-radius: 5px; padding: 3px 7px; }
+.chart { position: relative; margin-right: 5px; }
+.chart svg { display: block; width: 100%; height: clamp(104px, 10vw, 132px); overflow: hidden; }
+.chart path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.chart::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 2.9%;
+  transform: translate(50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4163ee;
+  box-shadow: 0 0 0 2px white;
 }
-.search .icon { width: 15px; height: 15px; }
-.search input { width: 100%; min-width: 0; height: 30px; padding: 0; border: 0; background: transparent; font-size: 12px; color: #202631; }
-.search:focus-within { outline: 2px solid var(--blue); }
-.search input:focus-visible { outline: none; }
-.desk-body { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); }
-#desk-sidebar { padding: 16px 12px; background: #fafbfc; border-right: 1px solid var(--border); }
-#desk-sidebar button { width: 100%; border-radius: 7px; height: 37px; padding: 0 10px; gap: 10px; color: #4e5565; font-size: 13px; margin-bottom: 3px; }
-#desk-sidebar nav span { margin-left: auto; color: var(--muted); font-size: 12px; }
-#desk-sidebar button[aria-current] { color: #254fcf; background: #eaeffc; font-weight: 540; }
-.members { border-top: 1px solid var(--border); margin-top: 19px; padding-top: 20px; }
-.members h4 { font-size: 11px; font-weight: 480; color: var(--muted); padding: 0 10px 8px; }
+.chart-dates { margin-top: 6px; }
+.pipeline { display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+.desk .initial { --color: #4276ef; }
+.desk .proposed { --color: #9665ef; }
+.desk .quoted { --color: #f0ad43; }
+.desk .won { --color: #33b596; }
+.distribution {
+  display: grid;
+  grid-template-columns: 2fr 3fr 2fr 11fr;
+  gap: 3px;
+  height: 12px;
+  margin-block: 22px 12px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.distribution span { background: var(--color); }
+.pipeline dl { flex: 1; display: grid; }
+.pipeline dl > div { display: grid; grid-template-columns: 1fr 3.2em 7em; align-items: center; }
+.pipeline dd { text-align: right; font-weight: 530; }
+.pipeline dd:first-of-type { color: var(--muted); font-weight: 400; }
+.pipeline dt::before, .case-table td:last-child span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  margin-bottom: .12em;
+  border-radius: 50%;
+  background: var(--color);
+}
+.case-table { width: 100%; border-collapse: collapse; text-align: left; }
+.case-table tr { border-top: 1px solid var(--border); }
+.case-table th, .case-table td { padding: 13px 6px; font-weight: 420; }
+.case-table thead th { background-color: #f8f9fb; color: var(--muted); font-size: 12px; padding-block: 9px; }
+.case-table tr > :first-child { padding-left: var(--inset); }
+.case-table tr > :last-child { padding-right: var(--inset); }
+.case-table tbody th { font-weight: 520; }
+.case-table .amount { text-align: right; padding-right: clamp(24px, 5vw, 76px); }
 .avatar { display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%; background: url("assets/team-demo.webp") 0 0 / 200% auto; vertical-align: middle; }
 .avatar[data-person="1"] { background-position: 100% 0; }
 .avatar[data-person="2"] { background-position: 0 100%; }
 .avatar[data-person="3"] { background-position: 100% 100%; }
-.desk-main { padding: 22px 25px 25px; min-width: 0; min-height: 574px; }
-.view-header { gap: 10px; margin-bottom: 18px; }
-.calendar, .new-deal, .filters select {
-  border: 1px solid #dde1e8;
-  border-radius: 7px;
-  font-weight: 480;
-  font-size: 12px;
-  height: 34px;
-  gap: 7px;
-  padding-inline: 10px;
-  background: white;
-}
-.calendar { position: relative; margin-left: auto; padding: 0; }
-.calendar select { appearance: none; background: transparent; border: 0; height: 100%; padding-inline: 34px 30px; cursor: pointer; }
-.calendar .icon { position: absolute; pointer-events: none; width: 15px; left: 10px; color: #5d6472; }
-.calendar .icon:last-child { left: auto; right: 8px; }
-.new-deal { color: #fff; border-color: var(--blue); background: var(--blue); cursor: default; opacity: 1; }
-.analytics { display: grid; grid-template-columns: 1.56fr 1fr; gap: 16px; }
-.panel { border: 1px solid var(--border); border-radius: 11px; min-width: 0; }
-.analytics .panel { padding: 17px 19px 12px; }
-.metric-heading, .record-tools { justify-content: space-between; gap: 8px; }
-.chart-key { gap: 13px; }
-.chart-key span, .day-value, #total { font-size: 11px; color: var(--muted); gap: 5px; }
-.day-value:not([hidden]) + .chart-key { display: none; }
-.chart-key span::before { content: ""; width: 13px; border-top: 2px solid #4163ee; }
-.chart-key span:last-child::before { border-top: 2px dashed #b3bbcc; }
-.stat { flex-wrap: wrap; gap: 8px; padding: 7px 0 6px; }
-.stat strong { font-size: clamp(22px, 2.85cqw, 33px); font-weight: 700; line-height: 1.28; letter-spacing: -.025em; }
-#comparison { font-size: 11px; background-color: #e8f8f3; color: #187155; border-radius: 5px; padding: 3px 6px; }
-#comparison.negative { background: #fff1ed; color: #b13933; }
-.chart { position: relative; height: 125px; }
-#sales-chart, .chart input { position: absolute; inset: 0; height: 100%; width: 100%; }
-.chart input { cursor: crosshair; opacity: 0; margin: 0; touch-action: pan-y pinch-zoom; }
-.chart:has(input:focus-visible) { outline: 2px solid var(--blue); }
-.desk [data-phase="0"] { --color: #4276ef; --label: #2452b6; }
-.desk [data-phase="1"] { --color: #9665ef; --label: #7942b4; }
-.desk [data-phase="2"] { --color: #f0b253; --label: #855812; }
-.desk [data-phase="3"] { --color: #38b999; --label: #0c6f56; }
-.distribution { margin-block: 21px 13px; display: flex; gap: 3px; height: 11px; border-radius: 4px; overflow: hidden; }
-.distribution span { background: var(--color); }
-#by-stage button {
-  font-size: 12px;
-  display: grid;
-  grid-template-columns: 8px 1fr 32px minmax(78px, auto);
-  align-items: center;
-  gap: 8px;
-  text-align: left;
-  border-radius: 4px;
-  width: 100%;
-  min-height: 34px;
-}
-.dot, .badge::before { content: ""; width: 7px; height: 7px; background: var(--color); border-radius: 50%; }
-#by-stage .count { color: var(--muted); }
-#by-stage .value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 530; }
-.records { margin-top: 16px; }
-.record-tools { padding: 11px 17px; min-height: 48px; }
-.all-deals { font-size: 12px; gap: 6px; color: var(--blue); }
-.all-deals .icon { width: 14px; }
-.filters { gap: 8px; }
-.filters select { cursor: pointer; height: 32px; }
-.table-wrap { max-height: 393px; overflow: auto; border-radius: 0 0 11px 11px; }
-.case-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
-.case-table tr, .task-item { border-top: 1px solid var(--border); }
-.case-table th, .case-table td { padding: 9px 5px; font-weight: 420; text-align: left; }
-.case-table td, .deal-name, .case-table small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.case-table thead th { background-color: #f8f9fb; position: sticky; top: 0; z-index: 1; color: var(--muted); font-size: 11px; padding-block: 7px; }
-.case-table th:first-child { padding-left: 17px; width: 25%; }
-.case-table .owner { width: 16%; }
-.case-table .amount { width: 15%; }
-.case-table .date { width: 10%; color: var(--muted); }
-.case-table tr > :nth-child(5) { width: 14%; }
-.case-table .avatar { margin-right: 7px; width: 21px; height: 21px; }
-.case-table small { display: none; }
-.deal-name { display: block; text-align: left; font-weight: 520; width: 100%; }
-.badge { gap: 6px; padding: 3px 8px; width: fit-content; color: var(--label); border-radius: 20px; background: color-mix(in srgb, var(--color) 11%, white); font-size: 11px; font-weight: 500; }
-.badge::before { width: 6px; height: 6px; }
-.task-item { padding: 14px 18px; gap: 12px; }
-.task-item label { flex: 1; gap: 8px; overflow-wrap: anywhere; cursor: pointer; }
-.task-item input { accent-color: var(--blue); }
-.task-item input:checked + span { text-decoration: line-through; color: var(--muted); }
-.task-item .deal-name { width: 32%; font-size: 12px; color: var(--muted); }
-.empty { padding: 36px 16px; text-align: center; color: var(--muted); }
+.case-table .avatar { margin-right: 8px; }
 
-@container salesdesk (min-width: 901px) {
-  .collapsed .desk-body { grid-template-columns: 1fr; }
-  .collapsed #desk-sidebar { display: none; }
+@media (max-width: 960px) {
+  .desk { font-size: 12px; }
+  .analytics { grid-template-columns: 1.35fr 1fr; padding-block: 19px; }
+  .case-table .amount { padding-right: 18px; }
 }
-@container salesdesk (max-width: 900px) {
-  .sidebar-toggle, .members, .desk-name + .desk-icon { display: none; }
-  .desk-name { width: auto; background: transparent; border: none; }
-  .desk-body { display: block; }
-  #desk-sidebar { padding: 5px 14px; border: none; border-bottom: 1px solid var(--border); background-color: white; }
-  #desk-sidebar nav { display: flex; gap: 8px; }
-  #desk-sidebar button { width: auto; margin-bottom: 0; }
-  .desk-main { padding: 17px 16px; }
-  .analytics .panel { padding-inline: 13px; }
-  .case-table .company { display: none; }
+@media (max-width: 760px) {
+  .analytics { display: block; }
+  .pipeline, .case-table .company { display: none; }
 }
-@container salesdesk (max-width: 670px) {
-  .analytics { grid-template-columns: 1fr; }
-  .crumbs, .case-table .date, .desk-icon.sidebar-toggle { display: none; }
-  .search { width: 36%; }
-  .search input { font-size: 16px; }
-  .search input::placeholder { font-size: 12px; }
-  #desk-sidebar nav { justify-content: space-between; }
-  .desk-main { min-height: 0; }
-  .view-header h3 { font-size: 18px; }
-  .case-table th:first-child { width: 33%; }
-  .case-table tr > :nth-child(5) { width: 95px; }
-  .case-table .owner, .case-table .amount { width: 22%; }
-  .case-table small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
-  .deal-name { min-height: 26px; }
-  .pipeline .distribution { margin-block: 12px; }
-  #by-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
-  #by-stage button { grid-template-columns: 7px 1fr auto; gap: 6px; min-height: 38px; }
-  #by-stage .value { display: none; }
+@media (max-width: 560px) {
+  .desk { --inset: clamp(12px, 4vw, 20px); }
+  .desk-bar { padding-block: 12px; }
+  .desk-bar strong { font-size: 15px; gap: 7px; }
+  .analytics { padding-block: 16px; }
+  .metric-heading { font-size: 13px; }
+  .metric-heading > span, .chart-dates, .stat span, .case-table thead th { font-size: 11px; }
+  .stat { gap: 8px; margin-block: 4px 12px; }
+  .stat strong { font-size: clamp(22px, 6.4vw, 28px); }
+  .chart svg { height: clamp(78px, 13svh, 120px); }
+  .case-table .owner { display: none; }
+  .case-table :is(th, td) { padding: 12px 3px; }
+  .case-table .amount { padding-right: 4vw; }
+  .case-table td:last-child span::before { width: 6px; height: 6px; margin-right: 5px; }
 }
-@container salesdesk (max-width: 520px) {
-  .desk-bar { gap: 4px; padding-right: 6px; height: 51px; }
-  .desk-name { flex: none; font-size: 14px; padding: 0 6px 0 12px; gap: 7px; }
-  .search { flex: 1; min-width: 0; padding-inline: 6px; gap: 5px; }
-  .search .icon { display: none; }
-  #desk-sidebar { padding: 4px; }
-  #desk-sidebar nav { gap: 0; }
-  #desk-sidebar button { font-size: 12px; justify-content: center; flex: auto; height: 40px; gap: 4px; padding: 0 4px; }
-  #desk-sidebar nav span, #desk-sidebar .icon, .view-header h3, .case-table .owner { display: none; }
-  .desk-main { padding: 13px 9px; }
-  .view-header { justify-content: space-between; gap: 4px; margin-bottom: 12px; }
-  .calendar { margin: 0; }
-  .new-deal, .calendar { height: 40px; }
-  .analytics { gap: 10px; }
-  .records { margin-top: 10px; }
-  .record-tools { padding-inline: 10px; flex-wrap: wrap; }
-  .filters { gap: 4px; }
-  .filters select { padding-inline: 3px; }
-  .case-table th:first-child { padding-left: 9px; width: 44%; }
-  .case-table .amount { width: 28%; font-size: 11px; }
-  .case-table tr > :nth-child(5) { width: 81px; }
-  .case-table :is(th, td) { padding-inline: 3px; }
-  .badge { padding: 3px 6px; gap: 3px; }
-  .task-item { padding-inline: 8px; gap: 6px; }
-  .task-item .avatar { display: none; }
-  .task-item .deal-name { white-space: normal; overflow-wrap: anywhere; }
-}
-
-@media (max-width: 650px) and (max-height: 760px) {
-  .app-host .chart { height: clamp(80px, 14.5svh, 105px); }
-  .app-host .analytics .panel { padding-block: 10px; }
-  .app-host .desk-main { padding-top: 8px; }
-  .app-host .view-header { margin-bottom: 8px; }
+@media (max-width: 360px) {
+  .case-table { font-size: 11px; }
+  .case-table .amount { padding-right: 7px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .app-host #sales-chart, .app-host .distribution {
-    animation: reveal-data .9s cubic-bezier(.22,.66,.32,1);
-  }
+  .chart, .distribution { animation: reveal-data .9s cubic-bezier(.22,.66,.32,1); }
   @keyframes reveal-data {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
   }
 }

@@ -23,7 +23,6 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="sales.css">
   <script defer src="site.js"></script>
-  <script defer src="sales.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">本文へ移動</a>
@@ -62,80 +61,73 @@
           <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
       </div>
-      <figure id="sales" aria-label="営業管理システムの画面例">
+      <figure id="sales" role="img" aria-label="営業管理システムの画面例。受注金額の推移と、案件ごとの見積金額や進捗を一覧で確認できます。">
         <div class="app-host">
-          <img class="poster" src="assets/salesdesk.webp" alt="営業管理システムの画面例。受注額や商談の進捗を一覧で確認できます。" width="1440" height="839">
-          <section class="desk" aria-label="営業管理" hidden>
-            <header class="desk-bar">
-              <div class="desk-name">営業管理</div>
-              <button type="button" class="desk-icon sidebar-toggle" aria-label="サイドバーの表示切替" aria-controls="desk-sidebar" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panel-left"></use></svg></button>
-              <div class="crumbs">営業チーム <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg> <span id="view-name">ダッシュボード</span></div>
-              <label class="search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" placeholder="案件を検索" aria-label="案件を検索" autocomplete="off"></label>
-              <button type="button" class="desk-icon reset" title="表示を初期状態に戻す" aria-label="表示を初期状態に戻す"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rotate-ccw"></use></svg></button>
-            </header>
-            <div class="desk-body">
-              <aside id="desk-sidebar">
-                <nav aria-label="営業管理">
-                  <button type="button" data-view="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg> ダッシュボード</button>
-                  <button type="button" data-view="deals"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase-business"></use></svg> 案件一覧 <span id="deal-count"></span></button>
-                  <button type="button" data-view="tasks"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#list-checks"></use></svg> タスク <span id="task-count"></span></button>
-                </nav>
-                <div class="members">
-                  <h4>メンバー</h4>
-                  <div id="owners"></div>
+          <div class="desk">
+            <div class="desk-bar">
+              <strong><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg>営業管理</strong>
+              <time datetime="2026-11">2026年11月</time>
+            </div>
+            <div class="analytics">
+              <div class="revenue">
+                <div class="metric-heading">受注金額<span class="chart-key"><span>当月</span><span>前月</span></span></div>
+                <div class="stat"><strong>¥12,840,000</strong><span>前月比 +23.1%</span></div>
+                <div class="chart">
+                  <svg viewBox="0 -4 580 138" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="revenue-fill" x2="0" y2="1">
+                        <stop stop-color="#4163ee" stop-opacity=".2"/>
+                        <stop offset="1" stop-color="#4163ee" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 0H580M0 43H580M0 87H580M0 130H580" stroke="#e6e9ef" fill="none"/>
+                    <path d="M0 130L19 123H97L116 108H135L155 98H232L251 78H309L329 73H367L387 59H445L464 41H483L503 37H561L580 24"
+                      fill="none" stroke="#aab4cb" stroke-width="1.6" stroke-dasharray="4 4"/>
+                    <path d="M-4 140V130H0L20 123H40L60 114H80L100 107H140L160 94H200L220 89L240 72H280L300 64H340L360 45H440L460 23H480L500 7H540L560 0H584V140"
+                      fill="url(#revenue-fill)" stroke="#4163ee" stroke-width="2.4"/>
+                  </svg>
                 </div>
-              </aside>
-              <div class="desk-main">
-                <div class="view-header">
-                  <h3 id="view-title">ダッシュボード</h3>
-                  <label class="calendar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg>
-                    <select id="month" aria-label="表示月"><option value="11">2026年11月</option><option value="10">2026年10月</option></select><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
-                  </label>
-                  <button type="button" class="new-deal" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>新規案件</button>
-                </div>
-                <div class="analytics">
-                  <section class="panel revenue" aria-labelledby="revenue-title">
-                    <div class="metric-heading">
-                      <h4 id="revenue-title">受注金額</h4>
-                      <span class="day-value" aria-hidden="true" hidden></span>
-                      <div class="chart-key"><span>当月</span><span>前月</span></div>
-                    </div>
-                    <div class="stat"><strong id="revenue"></strong><span id="comparison"></span></div>
-                    <div class="chart">
-                      <canvas id="sales-chart" aria-hidden="true"></canvas>
-                      <input type="range" min="1" max="30" value="30" aria-label="日別の累計受注額">
-                    </div>
-                  </section>
-                  <section class="panel pipeline" aria-labelledby="pipeline-title">
-                    <div class="metric-heading"><h4 id="pipeline-title">案件ステータス</h4><span id="total"></span></div>
-                    <div class="distribution" aria-hidden="true"></div>
-                    <div id="by-stage"></div>
-                  </section>
-                </div>
-                <section class="panel records">
-                  <div class="record-tools">
-                    <h4 id="list-heading">最近の案件</h4>
-                    <button class="all-deals" type="button">すべて見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
-                    <div class="filters" hidden>
-                      <select id="stage-filter" aria-label="ステータスで絞り込む"><option value="">全ステータス</option></select>
-                      <select id="owner-filter" aria-label="担当者で絞り込む"><option value="">全担当者</option></select>
-                    </div>
-                  </div>
-                  <div class="table-wrap">
-                    <table class="case-table" aria-labelledby="list-heading">
-                      <thead>
-                        <tr><th scope="col">案件名</th><th scope="col" class="company">取引先</th><th scope="col" class="owner">担当者</th><th scope="col" class="amount">見積金額</th><th scope="col">ステータス</th><th scope="col" class="date">更新日</th></tr>
-                      </thead>
-                      <tbody></tbody>
-                    </table>
-                    <div class="task-list" hidden></div>
-                    <p class="empty" hidden>該当する案件はありません。</p>
-                  </div>
-                </section>
-                <p class="sr-only sales-message" role="status"></p>
+                <div class="chart-dates"><span>11/1</span><span>11/8</span><span>11/15</span><span>11/22</span><span>11/30</span></div>
+              </div>
+              <div class="pipeline">
+                <div class="metric-heading">案件ステータス<span>全18件</span></div>
+                <div class="distribution"><span class="initial"></span><span class="proposed"></span><span class="quoted"></span><span class="won"></span></div>
+                <dl>
+                  <div><dt class="initial">初回相談</dt><dd>2件</dd><dd>¥1,420,000</dd></div>
+                  <div><dt class="proposed">提案中</dt><dd>3件</dd><dd>¥3,940,000</dd></div>
+                  <div><dt class="quoted">見積提出</dt><dd>2件</dd><dd>¥2,600,000</dd></div>
+                  <div><dt class="won">受注</dt><dd>11件</dd><dd>¥12,840,000</dd></div>
+                </dl>
               </div>
             </div>
-          </section>
+            <table class="case-table" aria-label="最近の案件">
+              <thead>
+                <tr><th scope="col">案件名</th><th scope="col" class="company">取引先</th><th scope="col" class="owner">担当者</th><th scope="col" class="amount">見積金額</th><th scope="col">ステータス</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">顧客ポータルの構築</th><td class="company">日和デザイン</td>
+                  <td class="owner"><span class="avatar" data-person="1"></span>小林 美月</td>
+                  <td class="amount">¥1,680,000</td><td><span class="quoted">見積提出</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">倉庫の入出庫管理</th><td class="company">北庭ロジスティクス</td>
+                  <td class="owner"><span class="avatar" data-person="0"></span>佐藤 直樹</td>
+                  <td class="amount">¥2,150,000</td><td><span class="proposed">提案中</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">採用サイトの更新</th><td class="company">小森工房</td>
+                  <td class="owner"><span class="avatar" data-person="3"></span>清水 彩</td>
+                  <td class="amount">¥680,000</td><td><span class="won">受注</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">請求書の自動発行</th><td class="company">青葉プランニング</td>
+                  <td class="owner"><span class="avatar" data-person="2"></span>鈴木 遼</td>
+                  <td class="amount">¥780,000</td><td><span class="initial">初回相談</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </figure>
     </section>
@@ -422,8 +414,6 @@
       <div>
         <h3>サイトの閲覧について</h3>
         <p>当サイトの配信にはCloudflareを利用しています。ページの表示や不正アクセスの防止のため、IPアドレスやブラウザの情報などが処理される場合があります。</p>
-        <h3>営業管理画面での検索について</h3>
-        <p>営業管理画面の検索欄に入力した内容は、ブラウザ内での絞り込みにのみ使用し、サーバーには送信しません。</p>
       </div>
     </details>
     <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>
