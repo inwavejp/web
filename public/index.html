@@ -33,7 +33,6 @@
       <nav id="navigation" aria-label="メインメニュー">
         <a href="#services" lang="en">Services</a>
         <a href="#solutions" lang="en">Solutions</a>
-        <a href="#works" lang="en">Works</a>
         <a href="#about" lang="en">About</a>
         <a href="#contact" class="mobile-contact">お問い合わせ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
       </nav>
@@ -51,7 +50,6 @@
         <p class="summary">中小企業のための<wbr>システム開発・AI導入・Web制作</p>
         <div class="actions">
           <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-          <button class="button outline" type="button" id="try-demo" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg> デモを開く</button>
         </div>
       </div>
       <figure id="demo" aria-label="営業管理システムのデモ">
@@ -248,7 +246,7 @@
               <div class="scene">
                 <div class="paperwork">
                   <div class="sample"><b>見積書</b><span>日和デザイン 御中</span><strong>¥1,680,000</strong></div>
-                  <div class="sample"><b>請求書</b><span>日和デザイン 御中</span><strong>¥1,68<span class="caret"></span></strong></div>
+                  <div class="sample"><b>請求書</b><span>日和デザイン 御中</span><strong>¥<span class="digits">1,680,000</span><span class="caret"></span></strong></div>
                 </div>
               </div>
             </figure>
@@ -286,7 +284,7 @@
               <div class="scene">
                 <div class="sample answer">
                   <span>経費精算の締め日は？</span>
-                  <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg>毎月25日です。</div>
+                  <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg><span>毎月25日です。</span></div>
                   <small><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-text"></use></svg>経費精算規程.pdf　4ページ</small>
                 </div>
               </div>
@@ -330,28 +328,26 @@
     </section>
 
 
-    <section class="wrap block works" id="works" aria-labelledby="works-title">
-      <h2 id="works-title">制作・開発実績</h2>
-      <p>公開準備中</p>
-    </section>
-
     <section class="wrap block" id="strengths" aria-labelledby="strengths-title">
       <h2 id="strengths-title">inwaveの強み</h2>
       <div class="strengths-list">
         <div>
-          <svg viewBox="0 0 180 120" aria-hidden="true">
+          <svg class="layers" viewBox="0 0 180 120" aria-hidden="true">
             <path id="plane" d="M21 77 90 45l69 32v4l-69 32-69-32z M21 77l69 32 69-32 M90 109v4"/>
             <use href="#plane" y="-18" class="accent-plane"/>
-            <use href="#plane" y="-36"/>
-            <path d="M44 30.3 113 62.3M67 19.6 136 51.7M44 51.7 113 19.6M67 62.3 136 30.3" fill="none" opacity=".42"/>
+            <g>
+              <use href="#plane" y="-36"/>
+              <path d="M44 30.3 113 62.3M67 19.6 136 51.7M44 51.7 113 19.6M67 62.3 136 30.3" fill="none" opacity=".42"/>
+            </g>
             <path d="m67 40.9 23-10.6 23 10.6-23 10.8z" class="accent-plane"/>
           </svg>
           <h3>現場に合わせる</h3>
           <p>いつもの作業手順を画面に反映</p>
         </div>
         <div>
-          <svg viewBox="0 0 180 120" aria-hidden="true">
-            <path id="module" d="m24 60 19-9 19 9v21l-19 9-19-9z M24 60l19 9 19-9M43 69v21"/>
+          <svg class="blocks" viewBox="0 0 180 120" aria-hidden="true">
+            <defs><path id="module" d="m24 60 19-9 19 9v21l-19 9-19-9z M24 60l19 9 19-9M43 69v21"/></defs>
+            <use href="#module"/>
             <use href="#module" x="44" y="-22"/>
             <use href="#module" x="22" y="-11"/>
             <use href="#module" x="66" y="-11"/>
@@ -367,14 +363,16 @@
           <p>必要な機能を一つずつ追加</p>
         </div>
         <div>
-          <svg viewBox="0 0 180 120" aria-hidden="true">
+          <svg class="support" viewBox="0 0 180 120" aria-hidden="true">
             <g fill="none">
-              <path id="orbit" d="M90 50C66 20 58 15 44 15a35 35 0 0 0 0 70C78 85 102 15 136 15a35 35 0 0 1 0 70C122 85 114 80 90 50Z"/>
+              <defs><path id="orbit" pathLength="1" d="M90 50C66 20 58 15 44 15a35 35 0 0 0 0 70C78 85 102 15 136 15a35 35 0 0 1 0 70C122 85 114 80 90 50Z"/></defs>
+              <use href="#orbit"/>
               <use href="#orbit" y="5"/>
-              <use href="#orbit" y="10"/>
+              <use href="#orbit" y="10" class="guide"/>
               <use href="#orbit" y="15"/>
               <use href="#orbit" y="20"/>
-              <path d="M15 45c4-14 16-23 29-23 35 0 56 70 92 70 16 0 28-9 33-21" class="accent-line"/>
+              <use href="#orbit" y="8" class="accent-line orbit-trace" opacity="0" stroke-dasharray=".16 .84"/>
+              <path d="M15 45c4-14 16-23 29-23 35 0 56 70 92 70 16 0 28-9 33-21" class="accent-line" pathLength="1"/>
             </g>
           </svg>
           <h3>導入後も支える</h3>
@@ -382,7 +380,6 @@
         </div>
       </div>
     </section>
-
 
     <section class="wrap block" id="process" aria-labelledby="process-title">
       <h2 id="process-title">開発の流れ</h2>
@@ -446,7 +443,6 @@
         <a href="#about">inwaveについて</a>
         <a href="#services">サービスと料金</a>
         <a href="#solutions">業務改善の提案例</a>
-        <a href="#works">制作・開発実績</a>
         <a href="#strengths">inwaveの強み</a>
         <a href="#process">開発の流れ</a>
         <a href="#faq">よくある質問</a>

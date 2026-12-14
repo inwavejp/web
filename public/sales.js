@@ -58,7 +58,6 @@
   const month = get("#month");
   const stageFilter = get("#stage-filter");
   const ownerFilter = get("#owner-filter");
-  const expand = document.getElementById("try-demo");
   const modal = document.getElementById("demo-modal");
   const host = document.querySelector(".app-host");
   const yen = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" });
@@ -403,7 +402,6 @@
     modal.showModal();
     get(".close-demo").focus({ preventScroll: true });
   }
-  expand.addEventListener("click", expandDemo);
   document.querySelectorAll("[data-open-demo]").forEach(link => {
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", expandDemo);
@@ -418,6 +416,5 @@
   render();
   host.querySelector(".poster").hidden = true;
   app.hidden = false;
-  expand.hidden = false;
   new ResizeObserver(drawChart).observe(canvas);
 })();

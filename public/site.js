@@ -29,6 +29,114 @@
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   });
 
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const illustrations = document.querySelectorAll(".example, .strengths-list");
+
+  // Keep the resting artwork in the markup. Animations only run during a visit to a scene.
+  function prepareIllustration(scene) {
+    const effects = [];
+    const ease = "cubic-bezier(.2,.74,.2,1)";
+    function play(selector, keyframes, delay, duration, stagger = 0, easing = ease) {
+      scene.querySelectorAll(selector).forEach((node, i) => {
+        const motion = node.animate(keyframes, {
+          delay: delay + i * stagger, duration, easing, fill: "backwards"
+        });
+        if (!scene.classList.contains("ready")) motion.pause();
+        effects.push(motion);
+      });
+    }
+    const rise = { opacity: [0, 1], translate: ["0 12px", "0 0"] };
+    const reveal = { clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] };
+    const settle = { opacity: [.14, 1, 1], transform: ["translateY(-16px)", "translateY(2px)", "none"], offset: [0, .75, 1] };
+    const trace = { strokeDasharray: ["1 1", "1 1"], strokeDashoffset: [1, 0] };
+
+    if (scene.classList.contains("strengths-list")) {
+      play(".layers > use", { transform: ["translate(-19px, 9px)", "none"] }, 60, 780);
+      play(".layers > g", { transform: ["translate(19px, -9px)", "none"] }, 140, 780);
+      play(".layers > path.accent-plane", settle, 650, 550);
+      play(".blocks use:not(.accent-plane)", settle, 480, 460, 85);
+      play(".blocks > path", { opacity: [0, 1] }, 1200, 280);
+      play(".blocks .accent-plane", settle, 1370, 630);
+      play(".support .guide", { opacity: [.18, 1] }, 900, 950);
+      play(".support use:not(.guide, .orbit-trace)", trace, 840, 1150, 70, "ease-in-out");
+      play(".orbit-trace", { strokeDashoffset: [0, -1], opacity: [0, 1, 1, 0] }, 1510, 1570, 0, "linear");
+      play(".support path.accent-line", trace, 2590, 690);
+      return effects;
+    }
+
+    // Each before/after sequence has the same transfer cue in the middle.
+    play(":scope > .icon", {
+      scale: [1, 1.1, 1], color: ["#0d0d10", "#3458dc", "#0d0d10"],
+      boxShadow: ["0 0 0 0 #3458dc26", "0 0 0 4px #3458dc20", "0 0 0 13px #3458dc00"]
+    }, 780, 760);
+    switch (scene.id) {
+      case "clients":
+        play(".sheets > div", [
+          { transform: "translateY(var(--stack-y, 0px)) scale(.94)", opacity: .35 },
+          { opacity: 1 }
+        ], 90, 780, 90);
+        play(".ledger > div:not(.sample-head)", { opacity: [.15, 1], translate: ["-16px 0", "0 0"] }, 860, 480, 210);
+        play(".phase", { scale: [.72, 1.06, 1], opacity: [0, 1, 1] }, 1030, 500, 210);
+        break;
+      case "billing":
+        play(".paperwork .sample:last-child", { translate: ["-18% -12%", "0 0"] }, 150, 630);
+        play(".digits", { width: ["0ch", "9ch"] }, 340, 840, 0, "steps(9)");
+        play(".invoice strong", reveal, 970, 510);
+        play(".copied", rise, 1320, 500);
+        play(".copied .icon", { scale: [.6, 1.22, 1] }, 1470, 450);
+        break;
+      case "knowledge":
+        play(".folders span", { opacity: [.18, 1], translate: ["-12px 0", "0 0"] }, 100, 440, 190);
+        play(".answer > span", rise, 720, 460);
+        play(".answer div .icon", { rotate: ["-90deg", "0deg"], scale: [.3, 1.2, 1] }, 1090, 580);
+        play(".answer div span", reveal, 1190, 640, 0, "steps(8)");
+        play(".answer small", rise, 1780, 460);
+        break;
+      case "website":
+        play(".site-links + .icon", [
+          { left: "25%", top: "32%" }, { left: "72%", top: "34%" },
+          { left: "25%", top: "77%" }, { left: "48%", top: "44%" }
+        ], 120, 1400, 0, "ease-in-out");
+        play(".site-cta + .icon", { translate: ["6em -3.8em", "0 0"] }, 830, 880);
+        play(".site-cta span", { scale: [1, .92, 1], boxShadow: ["0 0 0 0 #3458dc33", "0 0 0 4px #3458dc33", "0 0 0 12px #3458dc00"] }, 1580, 580);
+        break;
+    }
+    return effects;
+  }
+
+  // Set the first frame at the edge of the viewport. Start once the drawing is readable.
+  const prepared = new Map();
+  function syncIllustrations() {
+    for (const scene of illustrations) {
+      const active = !reduced.matches && scene.classList.contains("in-view") &&
+        !scene.closest(".is-story .proposal:not(.current)");
+      const effects = prepared.get(scene);
+      if (active && !effects) {
+        prepared.set(scene, prepareIllustration(scene));
+      } else if (!active && effects) {
+        effects.forEach(a => a.cancel());
+        prepared.delete(scene);
+      } else if (effects && scene.classList.contains("ready")) {
+        effects.forEach(a => { if (a.playState === "paused") a.play(); });
+      }
+    }
+  }
+
+  if ("IntersectionObserver" in window && Element.prototype.animate) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("in-view", entry.isIntersecting);
+        if (entry.intersectionRatio >= .5 || entry.boundingClientRect.height > innerHeight) {
+          entry.target.classList.add("ready");
+        }
+        if (!entry.isIntersecting) entry.target.classList.remove("ready");
+      }
+      syncIllustrations();
+    }, { threshold: [0, .5] });
+    illustrations.forEach(scene => observer.observe(scene));
+    reduced.addEventListener("change", syncIllustrations);
+  }
+
   // The page itself drives the comparison. Never capture wheel, touch or keyboard input.
   function setupProposals() {
     const section = document.getElementById("solutions");
@@ -59,6 +167,7 @@
           segments[i].style.setProperty("--fill", i < current ? 1 : 0);
         });
         active = current;
+        syncIllustrations();
       }
       segments[current].style.setProperty("--fill", position - current);
     }
@@ -70,12 +179,14 @@
       if (space < 16) {
         section.classList.remove("is-story");
         step = 0;
+        syncIllustrations();
         return;
       }
       pin = header.offsetHeight + Math.floor(space / 2);
       section.style.setProperty("--pin", pin + "px");
       step = (section.offsetHeight - frame.offsetHeight) / changes;
       update();
+      syncIllustrations();
     }
 
     layout();
@@ -96,11 +207,11 @@
   const stages = [...journey.querySelectorAll(".stages a")];
   const steps = stages.map(link => document.getElementById(link.hash.slice(1)));
   const note = journey.querySelector(".annotation");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const connections = document.querySelector(".connections");
-  let cursor = 1;
-  let width, height, lineColors, bounds;
-  let animation;
+  let progress = !reduced.matches && "IntersectionObserver" in window ? 0 : 1;
+  let cursor = progress;
+  let width, height, lineColors, bounds, ink;
+  let animation = 0;
 
   if (!ctx) return;
   journey.classList.add("ready");
@@ -122,39 +233,50 @@
     return from + (to - from) * blend;
   }
 
+  // The leading point, curve and progress rails all use the same horizontal scale.
   function draw(position, reveal = 1) {
     cursor = Math.min(1, Math.max(0, position));
     const stage = bounds.findIndex(end => cursor <= end);
     const step = stages[stage];
-    const marker = 4 + cursor * (width - 8);
-    const peak = height - 63;
     const base = height - 1;
-    const ink = getComputedStyle(root).getPropertyValue("--ink");
-    const count = Math.round(width / 11);
+    const xAt = t => 5 + t * (width - 10);
+    const yAt = t => base - (height - 63) * waveHeight(t);
+    const marker = xAt(cursor);
+    const y = yAt(cursor);
+    const count = Math.max(1, Math.round(width / 11));
     ctx.clearRect(0, 0, width, height);
-    const top = x => base - peak * waveHeight(x) * Math.min(1, Math.max(.06, (reveal - x) * 4 + 1));
     ctx.strokeStyle = lineColors;
-    ctx.lineWidth = 1.35;
-    for (let i = 0; i <= count; i++) {
-      const x = i / count;
-      const bar = 4 + x * (width - 8);
-      if (Math.abs(marker - bar) < 2) continue;
-      ctx.globalAlpha = x > cursor ? .2 : .82;
+    ctx.lineWidth = 1.25;
+    for (let i = 0; i <= count * reveal; i++) {
+      const t = i / count;
+      const x = xAt(t);
+      if (Math.abs(marker - x) < 2) continue;
+      ctx.globalAlpha = t > cursor ? .18 : .64;
       ctx.beginPath();
-      ctx.moveTo(bar, base);
-      ctx.lineTo(bar, top(x));
+      ctx.moveTo(x, base);
+      ctx.lineTo(x, yAt(t));
       ctx.stroke();
     }
+
     ctx.globalAlpha = 1;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(xAt(0), yAt(0));
+    for (let t = 3 / width; t < reveal; t += 3 / width) {
+      ctx.lineTo(xAt(t), yAt(t));
+    }
+    ctx.lineTo(xAt(reveal), yAt(reveal));
+    ctx.stroke();
+
     ctx.strokeStyle = ink;
     ctx.fillStyle = ink;
     ctx.lineWidth = 1.15;
     ctx.beginPath();
     ctx.moveTo(marker, base);
-    ctx.lineTo(marker, top(cursor));
+    ctx.lineTo(marker, y);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(marker, top(cursor), 4, 0, 2 * Math.PI);
+    ctx.arc(marker, y, 4, 0, 2 * Math.PI);
     ctx.fill();
 
     if (!step.classList.contains("selected")) {
@@ -162,10 +284,18 @@
       note.querySelector("strong").textContent = "Step " + String(stage + 1).padStart(2, "0");
       note.querySelector("span").textContent = step.dataset.caption;
     }
-    const offset = Math.min(Math.max(marker - note.offsetWidth / 2, 0), width - note.offsetWidth);
-    note.style.left = offset + "px";
-    note.style.textAlign = cursor > .88 ? "right" : cursor < .12 ? "left" : "center";
-    note.style.top = Math.max(0, top(cursor) - 62) + "px";
+    note.style.setProperty("--anchor", -cursor * 100 + "%");
+    note.style.transform = "translate(" + cursor * width + "px," + Math.max(0, y - 62) + "px)";
+
+    if (reveal === progress) return;
+    progress = reveal;
+    stages.forEach((item, i) => {
+      const start = bounds[i - 1] || 0;
+      const part = Math.max(0, Math.min(1, (reveal - start) / (bounds[i] - start)));
+      item.style.setProperty("--progress", part);
+      steps[i].style.setProperty("--progress", part);
+      steps[i].classList.toggle("upcoming", reveal < start);
+    });
   }
 
   function resizeWave() {
@@ -186,7 +316,10 @@
       const left = bounds[i - 1] || 0;
       lineColors.addColorStop((left + bounds[i]) / 2, getComputedStyle(item).getPropertyValue("--accent"));
     });
-    draw(cursor);
+    ink = getComputedStyle(root).getPropertyValue("--ink");
+    const reveal = journey.offsetHeight + 32 > window.innerHeight ? 1 : progress;
+    progress = -1;
+    draw(reveal === 1 && cursor === 0 ? 1 : cursor, reveal);
   }
 
   function selectPosition(x) {
@@ -197,52 +330,70 @@
     const rect = canvas.getBoundingClientRect();
     selectPosition((event.clientX - rect.left) / rect.width);
   }
-  canvas.addEventListener("pointermove", scrub);
-  canvas.addEventListener("pointerdown", scrub);
-  journey.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse" && !journey.contains(document.activeElement)) selectPosition(1);
+  // A stationary pointer can cross the graph during a scroll. Let the wipe finish first.
+  canvas.addEventListener("pointermove", event => {
+    if (progress === 1 && event.pointerType !== "touch") scrub(event);
   });
+  canvas.addEventListener("click", scrub);
+  function restore(event) {
+    if (progress === 1 && event.pointerType === "mouse" && !journey.contains(document.activeElement)) selectPosition(1);
+  }
+  journey.addEventListener("pointerleave", restore);
+  document.querySelector(".steps").addEventListener("pointerleave", restore);
   stages.forEach((item, i) => {
     const select = () => selectPosition(i === stages.length - 1 ? 1 : (bounds[i] + (bounds[i-1] || 0)) / 2);
     item.addEventListener("focus", select);
-    // Scrolling a focused step into view can put a different link under a stationary pointer.
-    item.addEventListener("pointerenter", () => {
-      if (!journey.contains(document.activeElement)) select();
+    const hover = event => {
+      if (progress === 1 && event.pointerType === "mouse" && !journey.contains(document.activeElement)) select();
+    };
+    item.addEventListener("pointerenter", hover);
+    steps[i].addEventListener("pointerenter", event => {
+      if (!item.offsetWidth) hover(event);
     });
-    steps[i].addEventListener("pointerenter", () => {
-      if (!item.offsetWidth) select();
-    });
-  });
-  document.querySelector(".steps").addEventListener("pointerleave", () => {
-    if (!journey.contains(document.activeElement)) selectPosition(1);
   });
   journey.addEventListener("focusout", (event) => {
     if (!journey.contains(event.relatedTarget)) selectPosition(1);
   });
 
+  function animateWave() {
+    const start = performance.now();
+    function appear(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 3500));
+      const x = t - .035 * Math.sin(2 * Math.PI * t);
+      draw(x, x);
+      if (t < 1) animation = requestAnimationFrame(appear);
+    }
+    animation = requestAnimationFrame(appear);
+  }
+
   resizeWave();
   new ResizeObserver(resizeWave).observe(canvas);
-  if (!reduced.matches && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     const intro = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting || reduced.matches) continue;
-        intro.unobserve(target);
-        if (target === connections) connections.classList.add("flowing");
-        else if (!journey.contains(document.activeElement)) animateWave();
+      for (const {target, isIntersecting, intersectionRatio} of entries) {
+        if (reduced.matches) continue;
+        if (target === connections) {
+          if (intersectionRatio >= .25) {
+            connections.classList.add("flowing");
+            intro.unobserve(target);
+          }
+        } else if (!journey.contains(document.activeElement)) {
+          if (target.offsetHeight + 32 > window.innerHeight) {
+            selectPosition(1);
+          } else if (!isIntersecting) {
+            cancelAnimationFrame(animation);
+            animation = 0;
+            draw(0, 0);
+          } else if (intersectionRatio >= .95 && !animation && progress === 0) {
+            animateWave();
+          }
+        }
       }
-    }, { threshold: .25 });
+    }, { threshold: [0, .25, .95], rootMargin: "0px 0px -32px" });
     intro.observe(connections);
-    intro.observe(canvas);
-
-    function animateWave() {
-      const start = performance.now();
-      function appear(now) {
-        const elapsed = Math.min(1, Math.max(0, (now - start) / 1750));
-        const progress = 1 - (1 - elapsed) ** 1.7;
-        draw(progress, progress);
-        if (elapsed < 1) animation = requestAnimationFrame(appear);
-      }
-      animation = requestAnimationFrame(appear);
-    }
+    intro.observe(journey);
+    reduced.addEventListener("change", () => {
+      if (reduced.matches) selectPosition(1);
+    });
   }
 })();
