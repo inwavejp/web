@@ -62,14 +62,6 @@
         play(".answer div span", reveal, 1190, 640, 0, "steps(8)");
         play(".answer small", rise, 1780, 460);
         break;
-      case "website":
-        play(".site-links + .icon", [
-          { left: "25%", top: "32%" }, { left: "72%", top: "34%" },
-          { left: "25%", top: "77%" }, { left: "48%", top: "44%" }
-        ], 120, 1400, 0, "ease-in-out");
-        play(".site-cta + .icon", { translate: ["6em -3.8em", "0 0"] }, 830, 880);
-        play(".site-cta span", { scale: [1, .92, 1], boxShadow: ["0 0 0 0 #3458dc33", "0 0 0 4px #3458dc33", "0 0 0 12px #3458dc00"] }, 1580, 580);
-        break;
     }
     return effects;
   }

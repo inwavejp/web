@@ -399,6 +399,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 560; letter-spacing: -.045e
 .more { margin-top: -10px; }
 .more, .questions p { max-width: 44em; color: var(--copy); line-height: 1.9; padding-bottom: 24px; }
 .more { font-size: 15px; }
+.phrases { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 @media (max-width: 960px) {
   .offers { grid-template-columns: 1fr 1fr; }
   .offers details { padding-inline: 7%; }
@@ -468,7 +469,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 560; letter-spacing: -.045e
 
 
 .example figcaption, .sample-head, .sample > div, .sheets > div,
-.folders span, .answer small, .site-cta span { display: flex; align-items: center; }
+.folders span, .answer small { display: flex; align-items: center; }
 #solutions { position: relative; }
 .proposal { break-inside: avoid; }
 .proposal h3 {
@@ -548,7 +549,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 560; letter-spacing: -.045e
 .paperwork .sample { width: 55%; position: absolute; display: grid; gap: .35em; padding: 5%; }
 .paperwork .sample:first-child { top: 8%; left: 2%; transform: rotate(-6deg); }
 .paperwork .sample:last-child { right: 2%; bottom: 6%; transform: rotate(6deg); }
-.paperwork b, .site-cta strong { font-weight: 550; }
+.paperwork b { font-weight: 550; }
 .paperwork .sample > span { font-size: .85em; color: #545e70; }
 .paperwork strong { font-size: 1.36em; margin-top: .5em; padding-top: .4em; border-top: 1px solid #e8eaf1; }
 .digits { display: inline-block; overflow: hidden; vertical-align: bottom; font-family: ui-monospace, monospace; letter-spacing: 0; }
@@ -570,17 +571,6 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 560; letter-spacing: -.045e
 .answer > div { font-size: 1.14em; font-weight: 530; padding: 1.3em 0 .7em; }
 .answer div .icon { color: #3b5de2; }
 .answer small { font-size: .89em; color: #515e76; gap: .6em; padding: 1em 0 .25em; border-top: 1px solid #e2e7f4; }
-.mock-site { position: relative; }
-.browser-chrome { height: 2.1em; background: #fafbff; border-bottom: 1px solid #e9e9ed; }
-.browser-chrome::before { content: ""; background: #c8cdda; border-radius: 50%; height: 6px; width: 6px; box-shadow: 10px 0 #ced3e0, 20px 0 #ced3e0; }
-.mock-site .site-links { display: grid; grid-template-columns: repeat(2,1fr); padding: 5%; gap: .5em; font-size: .92em; }
-.site-links span { padding: .6em; text-align: center; color: #545d74; background: #f4f6fa; border-radius: 5px; }
-.mock-site > .icon { position: absolute; left: 48%; top: 44%; width: 2.1em; height: 2.1em; color: #222634; filter: drop-shadow(1px 1px 3px #11234448); }
-.site-cta { justify-content: space-between; min-height: 10.9em; }
-.site-cta strong { display: block; font-size: 1.62em; margin-block: .15em .5em; }
-.site-cta span { background: #3458dc; color: white; gap: .66em; padding: .46em 1em; border-radius: 6px; font-size: .9em; }
-.site-cta img { height: auto; width: 48%; }
-.site-cta + .icon { top: auto; left: calc(5.25% + 4.8em); bottom: 1.1em; }
 
 .strengths-list {
   display: grid;
@@ -639,7 +629,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 560; letter-spacing: -.045e
   .strengths-list p { font-size: clamp(12px, 3.45vw, 15px); }
 }
 
-/* Keep one comparison in view while the page scrolls through its four themes. */
+/* Keep one comparison in view for each full viewport of scrolling. */
 @media screen {
   #solutions.is-story { scroll-margin-top: calc(var(--pin) - var(--header) - 24px); }
   .is-story::after {
@@ -695,8 +685,6 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 560; letter-spacing: -.045e
   .example figcaption { font-size: 14px; }
   .ledger > div:not(:first-child) { padding-block: .48em; }
   .sample > .sample-head { padding-block: .45em; }
-  .mock-site .site-links { padding-block: 3%; }
-  .site-cta { min-height: 10em; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .is-story .proposal :is(h3, figure) {
