@@ -5,5 +5,15 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
+  },
+  "env": {
+    "production": {
+      "name": "inwave-jp",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [
+        { "pattern": "inwave.jp", "custom_domain": true }
+      ]
+    }
   }
 }
