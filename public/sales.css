@@ -7,6 +7,8 @@
   --won: #4163ee;
   --invoiced: #9366df;
   --paid: #2cb393;
+  display: grid;
+  grid-template-columns: 174px minmax(0, 1fr);
   background: var(--paper);
   color: #171b24;
   font-size: 13px;
@@ -23,41 +25,36 @@
   align-items: center;
 }
 .desk-bar, .chart-dates { justify-content: space-between; }
-.desk-bar { padding: 15px var(--inset); border-bottom: 1px solid var(--border); }
+.desk-bar { grid-column: 1 / -1; padding: 15px var(--inset) 15px 20px; border-bottom: 1px solid var(--border); }
 .desk-bar strong { gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
 .desk-bar strong .icon { width: 1.65em; height: 1.65em; padding: .25em; background: var(--blue); color: white; border-radius: 7px; }
 .desk-bar time { color: var(--muted); gap: 7px; }
-.desk-sidebar { display: none; }
-@media (min-width: 1025px) {
-  .desk { display: grid; grid-template-columns: 174px minmax(0, 1fr); }
-  .desk-bar { grid-column: 1 / -1; padding-left: 20px; }
-  .desk-sidebar {
-    grid-row: 2 / 5;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 18px 12px 14px;
-    border-right: 1px solid var(--border);
-    color: #545e70;
-    background: #fafbfc;
-  }
-  .desk-sidebar > span { display: flex; align-items: center; gap: 10px; padding: 10px; }
-  .desk-sidebar > span:first-child { color: #254fcf; background: #eaeffc; border-radius: 7px; font-weight: 540; }
-  .desk-sidebar .icon { width: 17px; height: 17px; }
-  .desk-account {
-    margin-top: auto;
-    border-top: 1px solid var(--border);
-    padding: 15px 8px 0;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 10px;
-    color: #171b24;
-    font-weight: 520;
-  }
-  .desk-account .avatar { grid-row: span 2; width: 32px; height: 32px; }
-  .desk-account small { color: var(--muted); font-size: 11px; font-weight: 400; }
+.desk-sidebar {
+  grid-row: 2 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 12px 14px;
+  border-right: 1px solid var(--border);
+  color: #545e70;
+  background: #fafbfc;
 }
+.desk-sidebar > span { display: flex; align-items: center; gap: 10px; padding: 10px; }
+.desk-sidebar > span:first-child { color: #254fcf; background: #eaeffc; border-radius: 7px; font-weight: 540; }
+.desk-sidebar .icon { width: 17px; height: 17px; }
+.desk-account {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 15px 8px 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  color: #171b24;
+  font-weight: 520;
+}
+.desk-account .avatar { grid-row: span 2; width: 32px; height: 32px; }
+.desk-account small { color: var(--muted); font-size: 11px; font-weight: 400; }
 .metrics {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
@@ -76,7 +73,7 @@
 .chart-key { gap: 14px; margin-left: auto; }
 .chart-key span { gap: 6px; }
 .chart-key span::before { content: ""; width: 14px; border-top: 2px solid #4163ee; }
-.chart-key span:last-child::before { border-top: 2px dashed #aab4cb; }
+.chart-key span:last-child::before { border-top-style: dashed; border-color: #aab4cb; }
 .change { font-size: 11px; color: #126c54; background: #e8f8f3; border-radius: 5px; padding: 3px 7px; font-weight: 500; }
 .chart { position: relative; margin: 16px 5px 0 0; }
 .chart svg { display: block; width: 100%; height: clamp(104px, 10vw, 132px); overflow: hidden; }
@@ -175,40 +172,59 @@
   .chart-key { gap: 10px; }
   .case-table .amount { padding-right: 18px; }
 }
-@media (max-width: 760px) {
-  .analytics { display: block; }
-  .pipeline, .case-table .company { display: none; }
-  .metrics { grid-template-columns: 1.45fr 1fr 1fr; }
+/* Keep the complete desktop illustration, including the sidebar and all five
+   columns. Scale its spacing and type together on smaller screens. */
+@media (max-width: 1024px) {
+  .desk {
+    --inset: 1.1em;
+    font-size: min(1.65vw, 12px);
+    grid-template-columns: 10.75em minmax(0, 1fr);
+  }
+  .desk-bar { padding: 1em var(--inset); }
+  .desk-bar strong { font-size: min(1.55em, 17px); gap: .55em; }
+  .desk-bar strong .icon { border-radius: .4em; }
+  .desk-bar time { gap: .45em; }
+  .desk-sidebar { gap: .3em; padding: 1em .5em; }
+  .desk-sidebar > span { gap: .5em; padding: .75em .45em; }
+  .desk-sidebar > span:first-child { border-radius: .5em; }
+  .desk-sidebar .icon { width: 1.25em; height: 1.25em; }
+  .desk-account { padding: 1em .4em 0; column-gap: .65em; }
+  .desk-account .avatar { width: 2.3em; height: 2.3em; }
+  .desk-account small { font-size: .88em; }
+
+  .metrics { padding-block: 1.05em; grid-template-columns: 1.36fr 1fr 1fr; }
+  .metrics dt { font-size: 1.08em; }
+  .metrics dd { font-size: 2.05em; margin-top: .16em; }
+  .analytics { padding-block: 1em; }
+  .metric-heading { gap: .55em; font-size: 1.13em; }
+  .chart-key, .chart-dates { font-size: .9em; }
+  .chart-key { gap: .85em; }
+  .chart-key span { gap: .4em; }
+  .chart-key span::before { width: 1.2em; border-top-width: .18em; }
+  .change { font-size: .8em; padding: .2em .45em; border-radius: .4em; }
+  .chart { margin: 1em .4em 0 0; }
+  .chart svg { height: 7.85em; clip-path: inset(0 .12em); }
+  .chart path { stroke-width: .1em; }
+  .chart path:last-child { stroke-width: .2em; }
+  .chart path[stroke-dasharray] { stroke-width: .14em; stroke-dasharray: .35em .35em; }
+  .chart::after { width: .7em; height: .7em; box-shadow: 0 0 0 .14em white; }
+  .chart-dates { margin-top: .4em; }
+  .pipeline { gap: .65em 7%; }
+  .distribution { font-size: 1em; }
+  .distribution strong { font-size: 1.9em; }
+  .pipeline dl { gap: .7em; }
+  .pipeline dt::before { width: .65em; height: .65em; margin-right: .5em; }
+
+  .case-table th, .case-table td { padding: .55em .4em; }
+  .case-table thead th { padding-block: .6em; }
+  .case-table thead th, .case-table td:last-child span { font-size: .95em; }
+  .case-table td:last-child span { padding-block: .22em; border-radius: .45em; }
+  .case-table .amount { padding-right: 1.3em; }
+  .case-table .avatar { width: 1.6em; height: 1.6em; margin-right: .5em; }
 }
-@media (max-width: 560px) {
-  .desk { --inset: clamp(11px, 3.8vw, 20px); }
-  .desk-bar { padding-block: 12px; }
-  .desk-bar strong { font-size: 14px; gap: 7px; }
-  .desk-bar strong .icon { border-radius: 6px; }
-  .desk-bar time { font-size: 11px; }
-  .desk-bar time .icon { display: none; }
-  .metrics { padding-block: 13px; grid-template-columns: 1.57fr 1fr 1.16fr; }
-  .metrics > div { padding-right: 0; }
-  .metrics dt, .chart-key, .chart-dates, .case-table thead th { font-size: 11px; }
-  .metrics dd { font-size: clamp(17px, 4.95vw, 23px); }
-  .metrics small { font-size: 11px; }
-  .analytics { padding-block: 12px; }
-  .metric-heading { gap: 8px; font-size: 13px; }
-  .change { font-size: 10px; padding: 2px 5px; }
-  .chart { margin-top: 10px; }
-  .chart svg { height: clamp(70px, 11svh, 102px); }
-  .case-table .owner { display: none; }
-  .case-table :is(th, td) { padding: 9px 3px; }
-  .case-table .amount { padding-right: 4vw; }
-  .case-table td:last-child span { font-size: 11px; border-radius: 5px; }
-}
-@media (max-width: 360px) {
-  .case-table { font-size: 11px; }
-  .desk-bar strong { font-size: 13px; }
-  .case-table .amount { padding-right: 8px; }
-  .chart-key { gap: 6px; }
-  .chart-key span::before { width: 10px; }
-  .metrics > div + div { padding-left: 8px; }
+@media (max-width: 650px) {
+  .app-host { --screen-radius: 2.3vw; border-radius: calc(var(--screen-radius) + 5px); }
+  .desk { border-radius: var(--screen-radius); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .chart { animation: reveal-data 1s cubic-bezier(.22,.66,.32,1); }
