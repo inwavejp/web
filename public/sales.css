@@ -1,4 +1,4 @@
-.desk, #editor {
+.desk {
   --border: #e6e8ed;
   --muted: #636b7b;
   --blue: #3458dc;
@@ -9,8 +9,6 @@
   line-height: 1.5;
   text-align: left;
   letter-spacing: -.01em;
-}
-.desk {
   --sidebar: 192px;
   container: salesdesk / inline-size;
   box-shadow: 0 2px 6px #18233a08;
@@ -19,14 +17,14 @@
   overflow: hidden;
 }
 .desk button, .desk select { touch-action: manipulation; }
-.desk :focus-visible, #editor :focus-visible { outline-offset: -2px; }
+.desk :focus-visible { outline-offset: -2px; }
 .desk .icon, .desk-icon .icon { height: 17px; width: 17px; }
-.desk h3, .desk h4, #editor h3 { font-weight: 580; letter-spacing: -.025em; margin: 0; }
+.desk h3, .desk h4 { font-weight: 580; letter-spacing: -.025em; margin: 0; }
 .desk h3 { font-size: 21px; }
 .desk h4 { font-size: 14px; }
 .desk-bar, .desk-name, .crumbs, .search, .desk-icon, .view-header, .calendar, .new-deal,
 #desk-sidebar button, .metric-heading, .stat, .chart-key, .chart-key span, .record-tools, .all-deals, .filters,
-.task-item, .task-item label, .badge, .form-header { display: flex; align-items: center; }
+.task-item, .task-item label, .badge { display: flex; align-items: center; }
 .desk-bar { height: 55px; border-bottom: 1px solid var(--border); gap: 13px; padding-right: 16px; }
 .desk-name {
   width: var(--sidebar);
@@ -39,15 +37,6 @@
   letter-spacing: -.025em;
   border-right: 1px solid var(--border);
   background: #fafbfc;
-}
-.desk-name span {
-  font-size: 11px;
-  font-weight: 510;
-  background: #eaeffc;
-  color: #254fcf;
-  border-radius: 5px;
-  padding: 5px 7px;
-  letter-spacing: 0;
 }
 .desk-icon { justify-content: center; flex: none; width: 32px; height: 32px; color: #545a66; border-radius: 6px; }
 .desk-icon:hover, #desk-sidebar button:hover, #by-stage button:hover { background-color: var(--hover); }
@@ -99,9 +88,10 @@
 .analytics { display: grid; grid-template-columns: 1.56fr 1fr; gap: 16px; }
 .panel { border: 1px solid var(--border); border-radius: 11px; min-width: 0; }
 .analytics .panel { padding: 17px 19px 12px; }
-.metric-heading, .record-tools, .form-header { justify-content: space-between; gap: 8px; }
+.metric-heading, .record-tools { justify-content: space-between; gap: 8px; }
 .chart-key { gap: 13px; }
-.chart-key span, #total { font-size: 11px; color: var(--muted); gap: 5px; }
+.chart-key span, .day-value, #total { font-size: 11px; color: var(--muted); gap: 5px; }
+.day-value:not([hidden]) + .chart-key { display: none; }
 .chart-key span::before { content: ""; width: 13px; border-top: 2px solid #4163ee; }
 .chart-key span:last-child::before { border-top: 2px dashed #b3bbcc; }
 .stat { flex-wrap: wrap; gap: 8px; padding: 7px 0 6px; }
@@ -110,9 +100,8 @@
 #comparison.negative { background: #fff1ed; color: #b13933; }
 .chart { position: relative; height: 125px; }
 #sales-chart, .chart input { position: absolute; inset: 0; height: 100%; width: 100%; }
-.chart input { cursor: crosshair; opacity: 0; margin: 0; }
+.chart input { cursor: crosshair; opacity: 0; margin: 0; touch-action: pan-y pinch-zoom; }
 .chart:has(input:focus-visible) { outline: 2px solid var(--blue); }
-.tooltip { position: absolute; white-space: nowrap; background: #212635; color: white; border-radius: 6px; padding: 6px 9px; font-size: 11px; pointer-events: none; }
 .desk [data-phase="0"] { --color: #4276ef; --label: #2452b6; }
 .desk [data-phase="1"] { --color: #9665ef; --label: #7942b4; }
 .desk [data-phase="2"] { --color: #f0b253; --label: #855812; }
@@ -143,7 +132,7 @@
 .case-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
 .case-table tr, .task-item { border-top: 1px solid var(--border); }
 .case-table th, .case-table td { padding: 9px 5px; font-weight: 420; text-align: left; }
-.case-table td, .deal-link, .case-table small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.case-table td, .deal-name, .case-table small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .case-table thead th { background-color: #f8f9fb; position: sticky; top: 0; z-index: 1; color: var(--muted); font-size: 11px; padding-block: 7px; }
 .case-table th:first-child { padding-left: 17px; width: 25%; }
 .case-table .owner { width: 16%; }
@@ -152,33 +141,15 @@
 .case-table tr > :nth-child(5) { width: 14%; }
 .case-table .avatar { margin-right: 7px; width: 21px; height: 21px; }
 .case-table small { display: none; }
-.case-table tbody tr:hover { background-color: var(--hover); }
-.case-table tbody tr { position: relative; }
-.deal-link { display: block; text-align: left; font-weight: 520; width: 100%; }
-.deal-link:hover { color: var(--blue); }
-.case-table .deal-link::after { content: ""; position: absolute; inset: 0; }
+.deal-name { display: block; text-align: left; font-weight: 520; width: 100%; }
 .badge { gap: 6px; padding: 3px 8px; width: fit-content; color: var(--label); border-radius: 20px; background: color-mix(in srgb, var(--color) 11%, white); font-size: 11px; font-weight: 500; }
 .badge::before { width: 6px; height: 6px; }
 .task-item { padding: 14px 18px; gap: 12px; }
 .task-item label { flex: 1; gap: 8px; overflow-wrap: anywhere; cursor: pointer; }
 .task-item input { accent-color: var(--blue); }
 .task-item input:checked + span { text-decoration: line-through; color: var(--muted); }
-.task-item .deal-link { width: 32%; font-size: 12px; color: var(--blue); }
+.task-item .deal-name { width: 32%; font-size: 12px; color: var(--muted); }
 .empty { padding: 36px 16px; text-align: center; color: var(--muted); }
-
-dialog { padding: 0; border: none; border-radius: 16px; }
-dialog::backdrop { background: #070b1996; backdrop-filter: blur(6px); }
-html:has(dialog[open]) { overflow: hidden; }
-#demo-modal { width: min(96vw, 1380px); max-width: 100%; max-height: 95dvh; }
-.app-host .close-demo { display: none; }
-#editor { width: min(92vw, 460px); max-height: 92dvh; padding: 24px; }
-#editor form, #editor label { display: grid; gap: 15px; }
-#editor h3 { font-size: 19px; }
-#editor label { gap: 5px; font-weight: 500; min-width: 0; }
-#editor :is(input, select) { min-width: 0; width: 100%; border: 1px solid #dce1ea; border-radius: 7px; background: #fff; padding: 9px 10px; font-size: 16px; font-weight: 400; }
-#editor .form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-#editor p { color: var(--muted); font-size: 12px; }
-#editor .button { background: var(--blue); color: white; border-radius: 9px; }
 
 @container salesdesk (min-width: 901px) {
   .collapsed .desk-body { grid-template-columns: 1fr; }
@@ -208,7 +179,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .case-table tr > :nth-child(5) { width: 95px; }
   .case-table .owner, .case-table .amount { width: 22%; }
   .case-table small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
-  .deal-link { min-height: 26px; }
+  .deal-name { min-height: 26px; }
   .pipeline .distribution { margin-block: 12px; }
   #by-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
   #by-stage button { grid-template-columns: 7px 1fr auto; gap: 6px; min-height: 38px; }
@@ -239,7 +210,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .badge { padding: 3px 6px; gap: 3px; }
   .task-item { padding-inline: 8px; gap: 6px; }
   .task-item .avatar { display: none; }
-  .task-item .deal-link { white-space: normal; overflow-wrap: anywhere; }
+  .task-item .deal-name { white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 650px) and (max-height: 760px) {

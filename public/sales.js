@@ -3,7 +3,7 @@
   const phases = ["初回相談", "提案中", "見積提出", "受注"];
   const won = phases.indexOf("受注");
   const views = { home: "ダッシュボード", deals: "案件一覧", tasks: "タスク" };
-  // Each month is an independent demo snapshot. The same records drive all views.
+  // Each month is an independent snapshot. The same records drive all views.
   const examples = {
     11: [
       ["顧客ポータルの構築", "日和デザイン", 1, 2, 1680000, 30, "見積書の回答を確認"],
@@ -52,19 +52,14 @@
 
   const app = document.querySelector(".desk");
   const get = selector => app.querySelector(selector);
-  const editor = document.getElementById("editor");
-  const form = editor.querySelector("form");
   const search = get(".search input");
   const month = get("#month");
   const stageFilter = get("#stage-filter");
   const ownerFilter = get("#owner-filter");
-  const modal = document.getElementById("demo-modal");
   const host = document.querySelector(".app-host");
   const yen = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" });
   let data = sampleData();
   let view = "home";
-  let editing = null;
-  let previousFocus;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -91,7 +86,7 @@
   const canvas = get("#sales-chart");
   const ctx = canvas.getContext("2d");
   const range = get(".chart input");
-  const tooltip = get(".tooltip");
+  const dayValue = get(".day-value");
   let current, previous;
 
   function drawChart() {
@@ -146,7 +141,7 @@
     }
     if (previous.length) line(previous, true);
     line(current, false);
-    const index = tooltip.hidden ? current.length - 1 : Number(range.value) - 1;
+    const index = Number(range.value) - 1;
     ctx.beginPath();
     ctx.arc(x(index), y(current[index]), 4.2, 0, Math.PI * 2);
     ctx.fillStyle = "#4163ee";
@@ -156,9 +151,7 @@
     ctx.stroke();
     const summary = month.value + "月" + (index + 1) + "日　" + yen.format(current[index]);
     range.setAttribute("aria-valuetext", summary);
-    tooltip.textContent = summary;
-    tooltip.style.left = Math.min(Math.max(x(index) - 72, 0), width - tooltip.offsetWidth) + "px";
-    tooltip.style.top = Math.max(y(current[index]) - 42, -10) + "px";
+    dayValue.textContent = summary;
   }
 
   function updateRevenue(rows) {
@@ -176,7 +169,7 @@
     }
     range.max = current.length;
     range.value = current.length;
-    tooltip.hidden = true;
+    dayValue.hidden = true;
     drawChart();
   }
 
@@ -211,9 +204,7 @@
     const row = element("tr");
     const first = element("th");
     first.scope = "row";
-    const link = element("button", "deal-link", deal.title);
-    link.addEventListener("click", () => openEditor(deal));
-    first.append(link, element("small", "", deal.client));
+    first.append(element("span", "deal-name", deal.title), element("small", "", deal.client));
     const owner = element("td", "owner");
     owner.append(avatar(deal.owner), owners[deal.owner]);
     const badge = element("span", "badge", phases[deal.stage]);
@@ -237,9 +228,7 @@
       deal.done = check.checked;
       updateTaskCount();
     });
-    const go = element("button", "deal-link", deal.title);
-    go.addEventListener("click", () => openEditor(deal));
-    row.append(label, go, avatar(deal.owner));
+    row.append(label, element("span", "deal-name", deal.title), avatar(deal.owner));
     return row;
   }
 
@@ -295,54 +284,11 @@
     stageFilter.value = ownerFilter.value = search.value = "";
   }
 
-  function openEditor(deal) {
-    editing = deal;
-    previousFocus = document.activeElement;
-    const fields = form.elements;
-    fields.title.value = deal.title;
-    fields.client.value = deal.client;
-    fields.owner.value = deal.owner;
-    fields.stage.value = deal.stage;
-    fields.amount.value = deal.amount;
-    fields.task.value = deal.task;
-    editor.showModal();
-  }
-
-  editor.querySelector(".desk-icon").addEventListener("click", () => editor.close());
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const fields = form.elements;
-    const rows = data[month.value];
-    const index = rows.indexOf(editing);
-    if (index < 0) return;
-    const task = fields.task.value.trim();
-    const deal = {
-      title: fields.title.value.trim(),
-      client: fields.client.value.trim(),
-      owner: Number(fields.owner.value),
-      stage: Number(fields.stage.value),
-      amount: Number(fields.amount.value),
-      day: month.value === "11" ? 30 : 31,
-      task,
-      done: editing.done && editing.task === task
-    };
-    rows.splice(index, 1);
-    rows.unshift(deal);
-    editor.close();
-    clearFilters();
-    navigate(view === "tasks" && !deal.task ? "deals" : view);
-    get(".sales-message").textContent = deal.title + "の変更を反映しました。";
-    const target = previousFocus?.isConnected ? previousFocus : get(".deal-link");
-    target?.focus({ preventScroll: true });
-  });
-
   phases.forEach((phase, i) => {
     stageFilter.add(new Option(phase, i));
-    form.elements.stage.add(new Option(phase, i));
   });
   owners.forEach((name, i) => {
     ownerFilter.add(new Option(name, i));
-    form.elements.owner.add(new Option(name, i));
     const member = element("button");
     member.append(avatar(i), name);
     member.addEventListener("click", () => {
@@ -369,7 +315,7 @@
     month.value = "11";
     clearFilters();
     navigate("home");
-    get(".sales-message").textContent = "デモを初期状態に戻しました。";
+    get(".sales-message").textContent = "表示を初期状態に戻しました。";
   });
   search.addEventListener("input", () => navigate(view === "home" ? "deals" : view));
   for (const select of [stageFilter, ownerFilter, month]) {
@@ -378,7 +324,7 @@
 
   function showDay(day) {
     range.value = day;
-    tooltip.hidden = false;
+    dayValue.hidden = false;
     drawChart();
   }
   range.addEventListener("input", () => showDay(range.value));
@@ -388,30 +334,11 @@
   });
   for (const eventName of ["pointerleave", "blur"]) {
     range.addEventListener(eventName, () => {
-      tooltip.hidden = true;
+      dayValue.hidden = true;
       range.value = current.length;
       drawChart();
     });
   }
-  let opener;
-  function expandDemo(event) {
-    event.preventDefault();
-    opener = event.currentTarget;
-    host.style.minHeight = host.offsetHeight + "px";
-    modal.append(app);
-    modal.showModal();
-    get(".close-demo").focus({ preventScroll: true });
-  }
-  document.querySelectorAll("[data-open-demo]").forEach(link => {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", expandDemo);
-  });
-  get(".close-demo").addEventListener("click", () => modal.close());
-  modal.addEventListener("close", () => {
-    host.append(app);
-    host.style.minHeight = "";
-    opener.focus({ preventScroll: true });
-  });
 
   render();
   host.querySelector(".poster").hidden = true;

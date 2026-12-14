@@ -1,34 +1,4 @@
 (() => {
-  const root = document.documentElement;
-  const menu = document.querySelector(".menu-button");
-  const nav = document.getElementById("navigation");
-
-  function setMenu(open) {
-    menu.setAttribute("aria-expanded", String(open));
-    menu.firstChild.textContent = open ? "閉じる " : "メニュー ";
-    menu.querySelector("use").setAttribute("href", open ? "assets/icons.svg#x" : "assets/icons.svg#menu");
-    nav.classList.toggle("open", open);
-  }
-
-  menu.hidden = false;
-  menu.addEventListener("click", () => {
-    const opening = !nav.classList.contains("open");
-    setMenu(opening);
-    if (opening) nav.querySelector("a").focus({ preventScroll: true });
-  });
-  document.addEventListener("click", (event) => {
-    if (nav.classList.contains("open") && !menu.contains(event.target)) setMenu(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("open")) {
-      setMenu(false);
-      menu.focus();
-    }
-  });
-  document.querySelector(".site-header").addEventListener("focusout", (event) => {
-    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
-  });
-
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const illustrations = document.querySelectorAll(".example, .strengths-list");
 
@@ -134,6 +104,7 @@
       syncIllustrations();
     }, { threshold: [0, .5] });
     illustrations.forEach(scene => observer.observe(scene));
+    document.querySelectorAll(".connections, .steps").forEach(scene => observer.observe(scene));
     reduced.addEventListener("change", syncIllustrations);
   }
 
@@ -146,20 +117,19 @@
     const track = frame.querySelector(".story-track");
     const segments = proposals.map(() => track.appendChild(document.createElement("span")));
     const header = document.querySelector(".site-header");
-    const changes = proposals.length - 1;
-    section.style.setProperty("--changes", changes);
+    section.style.setProperty("--count", proposals.length);
     let pin, step, active, lastPosition;
     let pending = false;
 
     function update() {
       pending = false;
       if (!step) return;
-      // The first and last examples also get reading time on entry and exit.
-      const progress = (pin - section.getBoundingClientRect().top) / step + .5;
+      // Zero is where the frame pins. Give the first and last items a full interval too.
+      const progress = (pin - section.getBoundingClientRect().top) / step;
       const position = Math.max(0, Math.min(proposals.length, progress));
       if (position === lastPosition) return;
       lastPosition = position;
-      const current = Math.min(changes, Math.floor(position));
+      const current = Math.min(proposals.length - 1, Math.floor(position));
       if (current !== active) {
         proposals.forEach((proposal, i) => {
           proposal.classList.toggle("current", i === current);
@@ -174,7 +144,12 @@
 
     function layout() {
       section.classList.add("is-story");
-      const space = window.innerHeight - header.offsetHeight - frame.offsetHeight;
+      // The spacer reserves 100svh per item. Unlike innerHeight, it stays fixed
+      // when the mobile browser controls slide in and out.
+      const frameHeight = frame.getBoundingClientRect().height;
+      const travel = section.getBoundingClientRect().height - frameHeight;
+      step = travel / proposals.length;
+      const space = step - header.offsetHeight - frameHeight;
       // On short screens or with large text, keep all content reachable in normal flow.
       if (space < 16) {
         section.classList.remove("is-story");
@@ -184,7 +159,6 @@
       }
       pin = header.offsetHeight + Math.floor(space / 2);
       section.style.setProperty("--pin", pin + "px");
-      step = (section.offsetHeight - frame.offsetHeight) / changes;
       update();
       syncIllustrations();
     }
@@ -200,217 +174,4 @@
     }, { passive: true });
   }
   setupProposals();
-
-  const journey = document.querySelector(".journey");
-  const canvas = document.getElementById("wave");
-  const ctx = canvas.getContext("2d");
-  const stages = [...journey.querySelectorAll(".stages a")];
-  const steps = stages.map(link => document.getElementById(link.hash.slice(1)));
-  const note = journey.querySelector(".annotation");
-  const connections = document.querySelector(".connections");
-  let progress = 1;
-  let cursor = progress;
-  let width, height, lineColors, bounds, ink;
-  let animation = 0;
-
-  if (!ctx) return;
-
-  // A few shallow swells lead to a longer crest at the end of the timeline.
-  const profile = [
-    [0, .035], [.09, .09], [.15, .07], [.28, .22], [.35, .18],
-    [.52, .43], [.61, .36], [.81, .7], [.87, .68], [1, 1]
-  ];
-  function waveHeight(x) {
-    const next = profile.findIndex(([at]) => at >= x);
-    if (next === 0) return profile[0][1];
-    const [left, from] = profile[next - 1];
-    const [right, to] = profile[next];
-    const distance = (x - left) / (right - left);
-    const blend = next === profile.length - 1
-      ? distance * distance
-      : (1 - Math.cos(Math.PI * distance)) / 2;
-    return from + (to - from) * blend;
-  }
-
-  // The leading point, curve and progress rails all use the same horizontal scale.
-  function draw(position, reveal = 1) {
-    cursor = Math.min(1, Math.max(0, position));
-    const stage = bounds.findIndex(end => cursor <= end);
-    const step = stages[stage];
-    const base = height - 1;
-    const xAt = t => 5 + t * (width - 10);
-    const yAt = t => base - (height - 63) * waveHeight(t);
-    const marker = xAt(cursor);
-    const y = yAt(cursor);
-    const count = Math.max(1, Math.round(width / 11));
-    ctx.clearRect(0, 0, width, height);
-    ctx.strokeStyle = lineColors;
-    ctx.lineWidth = 1.25;
-    for (let i = 0; i <= count; i++) {
-      const t = i / count;
-      const x = xAt(t);
-      if (Math.abs(marker - x) < 2) continue;
-      ctx.globalAlpha = t > reveal ? .26 : t > cursor ? .18 : .64;
-      ctx.beginPath();
-      ctx.moveTo(x, base);
-      ctx.lineTo(x, yAt(t));
-      ctx.stroke();
-    }
-
-    // Keep the whole outline visible while the colour travels across it.
-    function curve(end, stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.beginPath();
-      ctx.moveTo(xAt(0), yAt(0));
-      for (let t = 3 / width; t < end; t += 3 / width) {
-        ctx.lineTo(xAt(t), yAt(t));
-      }
-      ctx.lineTo(xAt(end), yAt(end));
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = 2;
-    if (reveal < 1) curve(1, "#9faec4");
-    curve(reveal, lineColors);
-
-    ctx.strokeStyle = ink;
-    ctx.fillStyle = ink;
-    ctx.lineWidth = 1.15;
-    ctx.beginPath();
-    ctx.moveTo(marker, base);
-    ctx.lineTo(marker, y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(marker, y, 4, 0, 2 * Math.PI);
-    ctx.fill();
-
-    if (!step.classList.contains("selected")) {
-      stages.forEach(item => item.classList.toggle("selected", step === item));
-      note.querySelector("strong").textContent = "Step " + String(stage + 1).padStart(2, "0");
-      note.querySelector("span").textContent = step.dataset.caption;
-    }
-    note.style.setProperty("--anchor", -cursor * 100 + "%");
-    note.style.transform = "translate(" + cursor * width + "px," + Math.max(0, y - 62) + "px)";
-
-    if (reveal === progress) return;
-    progress = reveal;
-    stages.forEach((item, i) => {
-      const start = bounds[i - 1] || 0;
-      const part = Math.max(0, Math.min(1, (reveal - start) / (bounds[i] - start)));
-      item.style.setProperty("--progress", part);
-      steps[i].style.setProperty("--progress", part);
-      steps[i].classList.toggle("upcoming", reveal < start);
-    });
-  }
-
-  function resizeWave() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    if (!width || !height) return;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.scale(ratio, ratio);
-    const rect = canvas.getBoundingClientRect();
-    // On desktop the plot lines up with the five descriptions. Phones have compact links instead.
-    const columns = stages[0].offsetWidth ? stages : steps;
-    bounds = columns.map(item => (item.getBoundingClientRect().right - rect.left) / rect.width);
-    bounds[bounds.length - 1] = 1;
-    lineColors = ctx.createLinearGradient(0, 0, width, 0);
-    ink = getComputedStyle(root).getPropertyValue("--ink").trim() || "#0d0d10";
-    stages.forEach((item, i) => {
-      const left = bounds[i - 1] || 0;
-      const accent = getComputedStyle(item).getPropertyValue("--accent").trim();
-      lineColors.addColorStop((left + bounds[i]) / 2, accent || ink);
-    });
-    const reveal = progress;
-    progress = -1;
-    draw(cursor, reveal);
-    journey.classList.add("ready");
-  }
-
-  function selectPosition(x) {
-    if (!bounds) return;
-    cancelAnimationFrame(animation);
-    animation = 0;
-    draw(x);
-  }
-  function scrub(event) {
-    const rect = canvas.getBoundingClientRect();
-    selectPosition((event.clientX - rect.left) / rect.width);
-  }
-  // A stationary pointer can cross the graph during a scroll. Let the wipe finish first.
-  canvas.addEventListener("pointermove", event => {
-    if (progress === 1 && event.pointerType !== "touch") scrub(event);
-  });
-  canvas.addEventListener("click", scrub);
-  function restore(event) {
-    if (progress === 1 && event.pointerType === "mouse" && !journey.contains(document.activeElement)) selectPosition(1);
-  }
-  journey.addEventListener("pointerleave", restore);
-  document.querySelector(".steps").addEventListener("pointerleave", restore);
-  stages.forEach((item, i) => {
-    const select = () => {
-      if (bounds) selectPosition(i === stages.length - 1 ? 1 : (bounds[i] + (bounds[i-1] || 0)) / 2);
-    };
-    item.addEventListener("focus", select);
-    const hover = event => {
-      if (progress === 1 && event.pointerType === "mouse" && !journey.contains(document.activeElement)) select();
-    };
-    item.addEventListener("pointerenter", hover);
-    steps[i].addEventListener("pointerenter", event => {
-      if (!item.offsetWidth) hover(event);
-    });
-  });
-  journey.addEventListener("focusout", (event) => {
-    if (!journey.contains(event.relatedTarget)) selectPosition(1);
-  });
-
-  function animateWave() {
-    const duration = stages[0].offsetWidth ? 2600 : 3500;
-    let start;
-    function appear(now) {
-      if (start === undefined) start = now;
-      const t = Math.min(1, (now - start) / duration);
-      const x = t - .035 * Math.sin(2 * Math.PI * t);
-      draw(x, x);
-      animation = t < 1 ? requestAnimationFrame(appear) : 0;
-    }
-    animation = requestAnimationFrame(appear);
-  }
-
-  function setupWave() {
-    resizeWave();
-    if ("ResizeObserver" in window) new ResizeObserver(resizeWave).observe(canvas);
-    else window.addEventListener("resize", resizeWave);
-    if (!("IntersectionObserver" in window)) return;
-    let entered = false;
-    const intro = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting, intersectionRatio} of entries) {
-        if (reduced.matches) continue;
-        if (target === connections) {
-          if (intersectionRatio >= .25) {
-            connections.classList.add("flowing");
-            intro.unobserve(target);
-          }
-        } else if (!isIntersecting) {
-          // The mobile list continues below the plot. Never erase its connections.
-          entered = false;
-          if (animation) selectPosition(1);
-        } else if (intersectionRatio >= .45 && !entered && bounds && !journey.contains(document.activeElement)) {
-          entered = true;
-          animateWave();
-        }
-      }
-    }, { threshold: [0, .25, .45] });
-    intro.observe(connections);
-    intro.observe(canvas);
-    reduced.addEventListener("change", () => {
-      if (reduced.matches) selectPosition(1);
-    });
-  }
-
-  // WebKit can execute this deferred script before the colour variables are available.
-  if (document.readyState === "complete" || getComputedStyle(root).getPropertyValue("--ink").trim()) setupWave();
-  else window.addEventListener("load", setupWave, { once: true });
 })();

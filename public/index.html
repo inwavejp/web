@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="only light">
   <title>inwave｜中小企業の業務システム開発・AI導入・Web制作</title>
-  <meta name="description" content="中小企業の業務に合わせた社内システム開発、AI導入・業務効率化、Webサイト制作、導入後のDX支援。営業管理システムのデモと、各サービスの費用・進め方をご覧いただけます。">
+  <meta name="description" content="中小企業の業務に合わせた社内システム開発、AI導入・業務効率化、Webサイト制作、導入後のDX支援。業務改善の提案例やサービスの料金、開発の流れをご覧いただけます。">
   <link rel="canonical" href="https://inwave.jp/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://inwave.jp/assets/social.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="inwaveのトップページ。営業管理システムのデモ画面">
+  <meta property="og:image:alt" content="inwaveのトップページ。営業管理システムの画面例">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/NotoSansJP.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -34,11 +34,9 @@
         <a href="#services" lang="en">Services</a>
         <a href="#solutions" lang="en">Solutions</a>
         <a href="#about" lang="en">About</a>
-        <a href="#contact" class="mobile-contact">お問い合わせ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
       </nav>
       <div class="header-actions">
         <a class="button contact-link" href="#contact">お問い合わせ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
-        <button class="button menu-button" type="button" aria-expanded="false" aria-controls="navigation" hidden>メニュー <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
       </div>
     </div>
   </header>
@@ -52,17 +50,16 @@
           <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
       </div>
-      <figure id="demo" aria-label="営業管理システムのデモ">
+      <figure id="sales" aria-label="営業管理システムの画面例">
         <div class="app-host">
-          <img class="poster" src="assets/salesdesk.webp" alt="営業管理のデモ画面。受注額や商談の進捗を一覧で確認できます。" width="1440" height="846">
-          <section class="desk" aria-label="営業管理デモ" hidden>
+          <img class="poster" src="assets/salesdesk.webp" alt="営業管理システムの画面例。受注額や商談の進捗を一覧で確認できます。" width="1440" height="839">
+          <section class="desk" aria-label="営業管理" hidden>
             <header class="desk-bar">
-              <div class="desk-name">営業管理 <span>デモ</span></div>
+              <div class="desk-name">営業管理</div>
               <button type="button" class="desk-icon sidebar-toggle" aria-label="サイドバーの表示切替" aria-controls="desk-sidebar" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panel-left"></use></svg></button>
               <div class="crumbs">営業チーム <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg> <span id="view-name">ダッシュボード</span></div>
               <label class="search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" placeholder="案件を検索" aria-label="案件を検索" autocomplete="off"></label>
-              <button type="button" class="desk-icon reset" title="デモを初期状態に戻す" aria-label="デモを初期状態に戻す"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rotate-ccw"></use></svg></button>
-              <button type="button" class="desk-icon close-demo" aria-label="拡大表示を閉じる"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+              <button type="button" class="desk-icon reset" title="表示を初期状態に戻す" aria-label="表示を初期状態に戻す"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rotate-ccw"></use></svg></button>
             </header>
             <div class="desk-body">
               <aside id="desk-sidebar">
@@ -88,13 +85,13 @@
                   <section class="panel revenue" aria-labelledby="revenue-title">
                     <div class="metric-heading">
                       <h4 id="revenue-title">受注金額</h4>
+                      <span class="day-value" aria-hidden="true" hidden></span>
                       <div class="chart-key"><span>当月</span><span>前月</span></div>
                     </div>
                     <div class="stat"><strong id="revenue"></strong><span id="comparison"></span></div>
                     <div class="chart">
                       <canvas id="sales-chart" aria-hidden="true"></canvas>
                       <input type="range" min="1" max="30" value="30" aria-label="日別の累計受注額">
-                      <output class="tooltip" hidden></output>
                     </div>
                   </section>
                   <section class="panel pipeline" aria-labelledby="pipeline-title">
@@ -143,13 +140,19 @@
           <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#files"></use></svg>帳票</span>
         </div>
         <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-          <path id="join" d="M0 28H20C58 28 42 100 80 100H100 M0 100H100 M0 172H20C58 172 42 100 80 100H100"/>
-          <use href="#join"/>
+          <path id="sheet-route" pathLength="1" d="M0 28H20C58 28 42 100 80 100H100"/>
+          <path id="mail-route" pathLength="1" d="M0 100H100"/>
+          <path id="file-route" pathLength="1" d="M0 172H20C58 172 42 100 80 100H100"/>
+          <use href="#sheet-route"/>
+          <use href="#mail-route"/>
+          <use href="#file-route"/>
         </svg>
         <div class="hub"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"></use></svg>業務システム</div>
         <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-          <path id="split" d="M0 100H19C57 100 45 64 81 64H100 M0 100H19C57 100 45 136 81 136H100"/>
-          <use href="#split"/>
+          <path id="totals-route" pathLength="1" d="M0 100H19C57 100 45 64 81 64H100"/>
+          <path id="invoice-route" pathLength="1" d="M0 100H19C57 100 45 136 81 136H100"/>
+          <use href="#totals-route"/>
+          <use href="#invoice-route"/>
         </svg>
         <div class="outputs">
           <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg>自動集計</span>
@@ -170,7 +173,6 @@
           </summary>
           <div class="more">
             <p>顧客・案件・請求を一つの画面で管理。業務に合わせて設計します。</p>
-            <a href="#demo" class="text-link" data-open-demo>デモを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></a>
           </div>
         </details>
         <details>
@@ -229,7 +231,7 @@
               <figcaption><small lang="en">After</small>全員の案件をひと目で</figcaption>
               <div class="scene">
                 <div class="sample ledger">
-                  <div class="sample-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users-round"></use></svg>顧客台帳 <a href="#demo" data-open-demo>デモを試す <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg></a></div>
+                  <div class="sample-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users-round"></use></svg>顧客台帳</div>
                   <div><span class="avatar" data-person="0"></span>北庭ロジスティクス<span class="phase">提案中</span></div>
                   <div><span class="avatar" data-person="1"></span>日和デザイン<span class="phase">見積提出</span></div>
                   <div><span class="avatar" data-person="2"></span>青葉プランニング<span class="phase">初回相談</span></div>
@@ -383,22 +385,6 @@
 
     <section class="wrap block" id="process" aria-labelledby="process-title">
       <h2 id="process-title">開発の流れ</h2>
-      <div class="journey" aria-label="ご相談から運用までの5つの工程" role="group">
-        <div class="plot" aria-hidden="true">
-          <svg class="wave-fallback" viewBox="0 0 1000 100" preserveAspectRatio="none">
-            <path d="M0 96.5 C45 96.5 45 91 90 91 S120 93 150 93 C215 93 215 78 280 78 S315 82 350 82 C435 82 435 57 520 57 S565 64 610 64 C710 64 710 30 810 30 S840 32 870 32 Q935 32 1000 0 V100 H0Z" fill="#eff3fd" stroke="#5271bd" stroke-width="2" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <canvas id="wave"></canvas>
-          <div class="annotation"><strong lang="en">Step 05</strong><span>使いながら改善を重ねる</span></div>
-        </div>
-        <div class="stages">
-          <a href="#listen" data-caption="困っている作業を伺う">ご相談</a>
-          <a href="#define" data-caption="仕事の流れを整理する">業務整理</a>
-          <a href="#design" data-caption="画面をつくって試す">設計・試作</a>
-          <a href="#develop" data-caption="開発して現場に届ける">開発・導入</a>
-          <a href="#improve" data-caption="使いながら改善を重ねる">運用・改善</a>
-        </div>
-      </div>
       <ol class="steps">
         <li id="listen"><span lang="en">Step 01</span><h3>ご相談</h3><p>困っている作業を伺います</p></li>
         <li id="define"><span lang="en">Step 02</span><h3>業務整理</h3><p>重複する作業を洗い出します</p></li>
@@ -457,30 +443,11 @@
       <div>
         <h3>サイトの閲覧について</h3>
         <p>当サイトの配信にはCloudflareを利用しています。ページの表示や不正アクセスの防止のため、IPアドレスやブラウザの情報などが処理される場合があります。</p>
-        <h3>営業管理デモの入力内容について</h3>
-        <p>デモで入力した内容は、お使いのブラウザ内で表示と集計に使用します。入力内容はサーバーに送信されず、ページを再読み込みすると初期データに戻ります。お試しの際は架空の情報をご利用ください。</p>
+        <h3>営業管理画面での検索について</h3>
+        <p>営業管理画面の検索欄に入力した内容は、ブラウザ内での絞り込みにのみ使用し、サーバーには送信しません。</p>
       </div>
     </details>
     <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>
   </footer>
-  <dialog id="editor" aria-labelledby="editor-title">
-    <form>
-      <div class="form-header">
-        <h3 id="editor-title">案件の詳細</h3>
-        <button type="button" class="desk-icon" aria-label="編集を閉じる"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
-      </div>
-      <label>案件名<input name="title" required maxlength="48" pattern=".*\S.*" autocomplete="off"></label>
-      <label>取引先<input name="client" required maxlength="40" pattern=".*\S.*" autocomplete="off"></label>
-      <label>見積金額（円）<input name="amount" type="number" inputmode="numeric" min="0" max="999999999" required></label>
-      <div class="form-pair">
-        <label>担当者<select name="owner"></select></label>
-        <label>ステータス<select name="stage"></select></label>
-      </div>
-      <label>次のタスク（任意）<input name="task" maxlength="60" autocomplete="off"></label>
-      <p>デモ用の変更は、ページを再読み込みすると元に戻ります。</p>
-      <button class="button" type="submit">変更を反映</button>
-    </form>
-  </dialog>
-  <dialog id="demo-modal" aria-label="営業管理システムのデモ"></dialog>
 </body>
 </html>
