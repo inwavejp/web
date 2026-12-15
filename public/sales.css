@@ -10,15 +10,13 @@
   --gap: .9cqw;
   --inset: 1.36cqw;
   --panel-shadow: 0 0 0 .065cqw #19182d0a, 0 .18cqw .38cqw #19182d05, 0 .48cqw 1.2cqw -.45cqw #19182d0d;
-  --quote: #f4ab6d;
-  --work: #5777e2;
-  --due: #b689e3;
-  --paid: #45bcb5;
-  --comparison: #5e7090;
-  --ocean: linear-gradient(105deg, #5473e9, #77b9f8 90%);
-  --lilac: linear-gradient(105deg, #8b77df, #d5a9ed);
-  --mint: linear-gradient(105deg, #36b3ab, #87dcca);
-  --apricot: linear-gradient(105deg, #ef9775, #fbd48e);
+  /* Blue highlights current sales and work in progress. */
+  --quote: #303641;
+  --work: #4c72dc;
+  --due: #8e99ab;
+  --paid: #c8cfd9;
+  --comparison: #818793;
+  --ocean: linear-gradient(110deg, #3a62d9, #8ab9fb);
   display: grid;
   grid-template-columns: 16.55% minmax(0, 1fr);
   background: #f7f7f8;
@@ -138,20 +136,19 @@
 .metrics dd small { margin-left: .25em; font-size: .55em; font-weight: 500; color: inherit; }
 .metric-note { font-size: .84em; color: var(--grey); gap: .5em; }
 .metric-note b { color: var(--copy); font-weight: 510; }
-.metrics > div:nth-child(-n+2) b { color: #17785f; }
 /* The ticks show progress toward the sales goal, then shares of 18 deals. */
 .metric-note::after {
   content: "";
   margin-left: auto;
   width: 5.6cqw;
   height: 1.51cqw;
-  background: var(--meter) left / var(--share) 100% no-repeat, var(--line);
+  background: var(--meter, linear-gradient(105deg, #36383d, #93979f)) left / var(--share) 100% no-repeat, var(--line);
   mask: repeating-linear-gradient(to right, #000 0 .16cqw, transparent .16cqw .35cqw);
 }
 .metrics > div:first-child { --share: 85.6%; --meter: var(--ocean); }
-.metrics > div:nth-child(2) { --share: 77.78%; --meter: var(--mint); }
-.metrics > div:nth-child(3) { --share: 22.22%; --meter: var(--apricot); }
-.metrics > div:last-child { --share: 16.67%; --meter: var(--lilac); }
+.metrics > div:nth-child(2) { --share: 77.78%; }
+.metrics > div:nth-child(3) { --share: 22.22%; }
+.metrics > div:last-child { --share: 16.67%; }
 
 /* Monthly sales and current pipeline */
 .analytics { grid-template-columns: 1.84fr 1fr; margin-top: var(--gap); }
@@ -212,17 +209,17 @@
   border-radius: 50%;
   /* Clockwise from the top, 20 degrees for each of the 18 deals. */
   background: conic-gradient(
-    #fee096, var(--quote) 44deg, #f98c86 78.5deg, transparent 78.5deg 80deg,
-    #96d6fb 80deg, var(--work) 148deg, #5b54d5 198.5deg, transparent 198.5deg 200deg,
-    #8a79db 200deg, var(--due) 229deg, #efb3db 258.5deg, transparent 258.5deg 260deg,
-    #65cbea 260deg, var(--paid) 307deg, #99e4bc 358.5deg, transparent 358.5deg);
+    #20242b, var(--quote) 78.5deg, transparent 78.5deg 80deg,
+    #87b6fa 80deg, var(--work) 165deg, #3f62ca 198.5deg, transparent 198.5deg 200deg,
+    #778399 200deg, var(--due) 258.5deg, transparent 258.5deg 260deg,
+    #b8c1cf 260deg, var(--paid) 358.5deg, transparent 358.5deg);
   mask: radial-gradient(closest-side, transparent 73%, #000 74%);
 }
 .pipeline dl { display: grid; gap: 1.07cqw; font-size: .91em; }
-.desk [data-stage="quote"] { --stage: var(--quote); --band: linear-gradient(105deg, #ffcdba, #fff0d3); }
-.desk [data-stage="work"] { --stage: var(--work); --band: linear-gradient(105deg, #bed0ff, #d9f3ff); }
-.desk [data-stage="due"] { --stage: var(--due); --band: linear-gradient(105deg, #d6caff, #fae3f7); }
-.desk [data-stage="paid"] { --stage: var(--paid); --band: linear-gradient(105deg, #aee8e4, #e5fae9); }
+.desk [data-stage="quote"] { --stage: var(--quote); }
+.desk [data-stage="work"] { --stage: var(--work); }
+.desk [data-stage="due"] { --stage: var(--due); }
+.desk [data-stage="paid"] { --stage: var(--paid); }
 .pipeline dt::before {
   content: "";
   display: inline-block;
@@ -295,8 +292,9 @@
   border-radius: .55cqw;
   font-size: .95em;
   font-weight: 505;
-  background: var(--band);
+  background: linear-gradient(105deg, #e9eaed, #f5f5f6);
 }
+.gantt-row[data-stage="work"] .gantt-track > span { background: linear-gradient(105deg, #cedffd, #edf4ff); }
 .gantt-track .avatar { background-color: #ffffffb3; }
 .gantt-row:nth-child(2) { --start: 3.33%; --duration: 56.67%; }
 .gantt-row:nth-child(3) { --start: 20%; --duration: 50%; }
