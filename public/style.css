@@ -807,7 +807,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 570; letter-spacing: -.045e
   }
 }
 
-/* One sheet keeps the service artwork identical in the list and the form. */
+/* Use the same service artwork in the pricing list and the contact form. */
 .service-icon { display: grid; place-items: center; }
 .service-icon::before {
   content: "";
@@ -815,7 +815,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 570; letter-spacing: -.045e
   aspect-ratio: 1;
   background: url("assets/service-icons.webp") var(--position) / 210% auto no-repeat;
 }
-.service-system { --position: 5% 5%; }
+.service-system::before { background: url("assets/dashboard-icons.webp") 2% 68% / 291% auto no-repeat; }
 .service-ai { --position: 95% 4%; }
 .service-web { --position: 3% 96%; }
 .service-partner { --position: 95% 97%; }
