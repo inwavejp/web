@@ -35,7 +35,7 @@ test("an email address alone reaches the fixed inbox as a general inquiry", asyn
   assert.equal(sent[0].replyTo, input.email);
   assert.match(sent[0].subject, /まずは相談したい/);
   assert.match(sent[0].text, /記入なし/);
-  assert.doesNotMatch(sent[0].text, /お名前/);
+  assert.doesNotMatch(sent[0].text, /お名前|電話番号/);
 });
 
 test("the old form and omitted optional fields still produce general inquiries", async () => {
@@ -66,6 +66,34 @@ test("multiple services and optional text are delivered as plain text", async ()
   assert.ok(sent[0].text.endsWith("業務の相談\n<詳細>"));
   assert.ok(sent[0].text.includes(input.email));
   assert.equal(sent[0].html, undefined);
+});
+
+test("optional phone numbers are normalized in the notification body only", async () => {
+  const { sent, submit } = setup();
+  for (const [phone, expected] of [
+    ["　０９０ー００００－００００　", "090-0000-0000"],
+    ["0300000000", "0300000000"],
+    ["＋８１（０）９０ ００００ ００００", "+81(0)90 0000 0000"]
+  ]) {
+    const response = await submit({ name: "山田", phone });
+    assert.equal(response.status, 200);
+    const mail = sent.at(-1);
+    assert.ok(mail.text.includes("電話番号\n" + expected + "\n"));
+    assert.ok(!mail.subject.includes(expected));
+    assert.equal(mail.replyTo, input.email);
+  }
+  await submit({ phone: "　 " });
+  assert.doesNotMatch(sent.at(-1).text, /電話番号/);
+});
+
+test("invalid phone numbers identify the field without sending or echoing the number", async () => {
+  const { sent, submit } = setup();
+  for (const phone of [null, 123, [], "0300", "x09000000000", "0".repeat(16), "09000000000\r\nBcc: a@example.com"]) {
+    const response = await submit({ phone });
+    assert.equal(response.status, 422);
+    assert.deepEqual(await response.json(), { ok: false, field: "phone" });
+  }
+  assert.equal(sent.length, 0);
 });
 
 test("invalid topics, header injection, spam and oversized messages send nothing", async () => {

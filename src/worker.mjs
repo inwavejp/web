@@ -10,8 +10,8 @@ const topics = new Map([
 
 const maxBytes = 8192;
 
-function reply(status, extra = {}) {
-  return Response.json({ ok: status === 200 }, {
+function reply(status, extra = {}, field) {
+  return Response.json({ ok: status === 200, field }, {
     status,
     headers: { "Cache-Control": "no-store", ...extra }
   });
@@ -57,12 +57,18 @@ async function contact(request, env) {
     return reply(400);
   }
   if (!data || data.website !== "") return reply(400);
-  if (!validEmail(data.email)) return reply(422);
-  const { topics: selected = [], email, name = "", message = "" } = data;
+  if (!validEmail(data.email)) return reply(422, {}, "email");
+  const { topics: selected = [], email, name = "", phone = "", message = "" } = data;
   if (!Array.isArray(selected) || selected.length > topics.size ||
       new Set(selected).size !== selected.length || !selected.every(id => topics.has(id))) return reply(400);
   if (typeof name !== "string" || name.length > 80 || /[\x00-\x1f\x7f\u2028\u2029]/.test(name)) return reply(400);
   if (typeof message !== "string" || message.length > 1000 || message.includes("\0")) return reply(400);
+
+  if (typeof phone !== "string" || phone.length > 32 || /[\x00-\x1f\x7f\u2028\u2029]/.test(phone)) {
+    return reply(422, {}, "phone");
+  }
+  const number = phone.normalize("NFKC").trim().replace(/[‐‑‒–—―−ー]/g, "-");
+  if (number && !/^\+?\d{7,15}$/.test(number.replace(/[ ()-]/g, ""))) return reply(422, {}, "phone");
 
   const interests = selected.length ? selected.map(id => topics.get(id)) : [topics.get("general")];
   try {
@@ -81,6 +87,7 @@ async function contact(request, env) {
         "返信先メールアドレス",
         email,
         "",
+        ...(number ? ["電話番号", number, ""] : []),
         "メッセージ",
         message.trim() || "（記入なし）"
       ].join("\n")
