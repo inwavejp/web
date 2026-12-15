@@ -61,13 +61,24 @@
         play(".ledger > div:not(.sample-head)", { opacity: [.15, 1], translate: ["-16px 0", "0 0"] }, 860, 480, 210);
         play(".phase", { scale: [.72, 1.06, 1], opacity: [0, 1, 1] }, 1030, 500, 210);
         break;
-      case "billing":
+      case "billing": {
         play(".paperwork .sample:last-child", { translate: ["-18% -12%", "0 0"] }, 150, 630);
-        play(".digits", { width: ["0ch", "9ch"] }, 340, 840, 0, "steps(9)");
+        // Reveal whole characters so the caret follows the actual width of each comma and digit.
+        const digits = scene.querySelector(".digits");
+        if (!digits.childElementCount) {
+          digits.replaceChildren(...Array.from(digits.textContent, char => {
+            const span = document.createElement("span");
+            span.textContent = char;
+            return span;
+          }));
+        }
+        const interval = 840 / digits.childElementCount;
+        play(".digits span", { fontSize: ["0px", "1em"] }, 340, interval, interval, "steps(1)");
         play(".invoice strong", reveal, 970, 510);
         play(".copied", rise, 1320, 500);
         play(".copied .icon", { scale: [.6, 1.22, 1] }, 1470, 450);
         break;
+      }
       case "knowledge":
         play(".folders span", { opacity: [.18, 1], translate: ["-12px 0", "0 0"] }, 100, 440, 190);
         play(".answer > span", rise, 720, 460);

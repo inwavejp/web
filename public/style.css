@@ -949,8 +949,7 @@ h2 { font-size: clamp(31px, 3vw, 44px); font-weight: 570; letter-spacing: -.045e
 .paperwork .sample:last-child { right: 2%; bottom: 6%; transform: rotate(6deg); }
 .paperwork b { font-weight: 550; }
 .paperwork .sample > span { font-size: .85em; color: #545e70; }
-.paperwork strong { font-size: 1.36em; margin-top: .5em; padding-top: .4em; border-top: 1px solid #e8eaf1; }
-.digits { display: inline-block; overflow: hidden; vertical-align: bottom; font-family: ui-monospace, monospace; letter-spacing: 0; }
+.paperwork strong { font-size: 1.36em; white-space: nowrap; margin-top: .5em; padding-top: .4em; border-top: 1px solid #e8eaf1; }
 .caret { display: inline-block; vertical-align: -.14em; height: 1.15em; border-right: 2px solid #3155dc; }
 .invoice p { padding: 1em 5.25% .3em; }
 .invoice strong { display: inline-block; font-size: 1.85em; padding-left: 5.25%; }
