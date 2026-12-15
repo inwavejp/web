@@ -201,60 +201,14 @@
   setupProposals();
 
   function setupProcess() {
+    if (!("IntersectionObserver" in window)) return;
     const list = document.querySelector("#process .steps");
     const steps = [...list.children];
-    const last = steps.length - 1;
-    const header = document.querySelector(".site-header");
-    let position = 0;
-    let frame = 0;
-    let previousTime = 0;
+    const segmentMs = 500;
+    const startDelayMs = 150;
+    let frame;
 
-    function requestUpdate() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-
-    function update(now) {
-      frame = 0;
-      if (reduced.matches) {
-        list.classList.remove("tracking");
-        return;
-      }
-
-      // The last vertical segment is shorter because there is no gap after step 05.
-      const firstTop = steps[0].getBoundingClientRect().top;
-      const lastStep = steps[last].getBoundingClientRect();
-      let progress;
-      if (lastStep.top > firstTop) {
-        const marker = innerHeight - lastStep.height / 2;
-        progress = marker < lastStep.top
-          ? (marker - firstTop) / (lastStep.top - firstTop) * last
-          : last + (marker - lastStep.top) / (lastStep.height / 2);
-      } else {
-        const available = innerHeight - header.offsetHeight;
-        const start = innerHeight - available * .18;
-        progress = (start - firstTop) / (available * .22) * steps.length;
-      }
-      const target = Math.max(0, Math.min(steps.length, progress));
-      if (position === target && list.classList.contains("tracking")) {
-        previousTime = 0;
-        return;
-      }
-
-      // Advance one tip, allowing 220 ms per full segment on a fast flick.
-      // Use elapsed time so dropped frames don't slow down the connection.
-      const dt = previousTime ? now - previousTime : 16;
-      const delta = target - position;
-      const distance = Math.min(dt / 220, Math.abs(delta) * (1 - Math.exp(-dt / 55)));
-      position += Math.sign(delta) * distance;
-      if (Math.abs(target - position) < .01 || firstTop >= innerHeight || lastStep.top < 0) {
-        position = target;
-        previousTime = 0;
-      } else {
-        previousTime = now;
-        requestUpdate();
-      }
-
-      list.classList.add("tracking");
+    function draw(position) {
       list.classList.toggle("complete", position >= steps.length);
       steps.forEach((step, i) => {
         step.classList.toggle("reached", position >= i);
@@ -262,12 +216,36 @@
       });
     }
 
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    window.addEventListener("pageshow", requestUpdate);
-    reduced.addEventListener("change", requestUpdate);
-    if ("ResizeObserver" in window) new ResizeObserver(requestUpdate).observe(document.querySelector("main"));
-    requestUpdate();
+    // Play once per visit. Only elapsed time controls the line and the dots.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          cancelAnimationFrame(frame);
+          draw(-1);
+          continue;
+        }
+        // Start the clock on the first rendered frame, even after a slow page load.
+        let start;
+        function advance(now) {
+          start ??= now + startDelayMs;
+          const position = (now - start) / segmentMs;
+          if (position >= 0) draw(position);
+          if (position < steps.length) frame = requestAnimationFrame(advance);
+        }
+        frame = requestAnimationFrame(advance);
+      }
+    });
+
+    function syncMotion() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      list.classList.toggle("tracking", !reduced.matches);
+      if (reduced.matches) return;
+      draw(-1);
+      observer.observe(list);
+    }
+    reduced.addEventListener("change", syncMotion);
+    syncMotion();
   }
   setupProcess();
 })();
