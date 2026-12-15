@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="sales.css">
   <script defer src="site.js"></script>
+  <script defer src="contact.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">本文へ移動</a>
@@ -403,9 +404,58 @@
       </div>
     </section>
 
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">お問い合わせ</h2>
-      <p>お問い合わせ窓口は準備中です。</p>
+    <section class="contact wrap block" id="contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <h2 id="contact-title">お問い合わせ</h2>
+        <a href="mailto:contact@inwave.jp">contact@inwave.jp <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+        <noscript><p>上記のアドレスまでメールでご相談ください。</p></noscript>
+      </div>
+      <form id="contact-form" method="post" action="/api/contact" hidden>
+        <fieldset>
+          <legend>ご相談内容 <small>複数選択可</small></legend>
+          <div class="topics">
+            <label>
+              <input type="checkbox" name="topic" value="system">
+              <img src="assets/system.webp" width="80" height="60" loading="lazy" alt="">
+              社内システム開発
+            </label>
+            <label>
+              <input type="checkbox" name="topic" value="ai">
+              <img src="assets/ai.webp" width="80" height="60" loading="lazy" alt="">
+              AI導入・業務効率化
+            </label>
+            <label>
+              <input type="checkbox" name="topic" value="web">
+              <img src="assets/web.webp" width="80" height="60" loading="lazy" alt="">
+              Webサイト制作
+            </label>
+            <label>
+              <input type="checkbox" name="topic" value="partner">
+              <img src="assets/partner.webp" width="80" height="60" loading="lazy" alt="">
+              DXパートナー
+            </label>
+            <label class="open-topic">
+              <input type="checkbox" name="topic" value="general">
+              まずは相談したい
+            </label>
+          </div>
+        </fieldset>
+        <label class="reply" for="reply-email">返信先メールアドレス</label>
+        <input type="email" id="reply-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.jp" required>
+        <details class="note">
+          <summary><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>メッセージを追加 <small>任意</small></summary>
+          <textarea name="message" aria-label="メッセージ" rows="4" maxlength="1000" placeholder="お困りのことやご希望など"></textarea>
+        </details>
+        <label class="contact-trap" aria-hidden="true">URL<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="contact-policy">送信前に<a href="#privacy">プライバシーポリシー</a>をご確認ください。</p>
+        <p id="contact-error" role="alert"></p>
+        <button type="submit" class="button"><span>送信する</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
+      </form>
+      <div class="contact-done" tabindex="-1" role="status" hidden>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>
+        <h3>お問い合わせを受け付けました</h3>
+        <p>内容を確認し、ご入力のアドレスにメールでご連絡します。</p>
+      </div>
     </section>
   </main>
   <footer class="site-footer wrap">
@@ -426,6 +476,8 @@
       <div>
         <h3>サイトの閲覧について</h3>
         <p>当サイトの配信にはCloudflareを利用しています。ページの表示や不正アクセスの防止のため、IPアドレスやブラウザの情報などが処理される場合があります。</p>
+        <h3>お問い合わせについて</h3>
+        <p>ご相談内容とメールアドレスは、お問い合わせへの対応に使用します。入力内容はCloudflareを通じてinwaveのGmailに届きます。内容の訂正や削除をご希望の際は、contact@inwave.jp までご連絡ください。</p>
       </div>
     </details>
     <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>

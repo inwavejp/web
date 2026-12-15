@@ -1,16 +1,27 @@
 {
   "name": "inwave-site",
+  "main": "src/worker.mjs",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/contact"],
     "not_found_handling": "404-page"
   },
+  "send_email": [{ "name": "CONTACT_MAIL", "allowed_sender_addresses": ["contact@inwave.jp"] }],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "37105", "simple": { "limit": 5, "period": 60 } }
+  ],
   "env": {
     "production": {
       "name": "inwave-jp",
       "workers_dev": false,
       "preview_urls": false,
+      "send_email": [{ "name": "CONTACT_MAIL", "allowed_sender_addresses": ["contact@inwave.jp"] }],
+      "ratelimits": [
+        { "name": "CONTACT_LIMIT", "namespace_id": "37106", "simple": { "limit": 5, "period": 60 } }
+      ],
       "routes": [
         { "pattern": "inwave.jp", "custom_domain": true }
       ]
