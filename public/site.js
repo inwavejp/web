@@ -22,16 +22,18 @@
   function prepareIllustration(scene) {
     const effects = [];
     const ease = "cubic-bezier(.2,.74,.2,1)";
+    function track(motion) {
+      if (!scene.classList.contains("ready")) motion.pause();
+      effects.push(motion);
+    }
     function play(selector, keyframes, delay, duration, stagger = 0, easing = ease) {
       scene.querySelectorAll(selector).forEach((node, i) => {
-        const motion = node.animate(keyframes, {
+        track(node.animate(keyframes, {
           delay: delay + i * stagger, duration, easing, fill: "backwards"
-        });
-        if (!scene.classList.contains("ready")) motion.pause();
-        effects.push(motion);
+        }));
       });
     }
-    const rise = { opacity: [0, 1], translate: ["0 12px", "0 0"] };
+    const rise = [{ opacity: 0, translate: "0 12px" }, { opacity: 1, translate: "0 0" }];
     const reveal = { clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] };
 
     if (scene.classList.contains("case-view")) {
@@ -40,14 +42,32 @@
     }
 
     if (scene.classList.contains("mini")) {
-      play(".pointer", { translate: ["75% 115%", "0 0", "0 0"], scale: [1, .82, 1] }, 140, 680);
-      play(".client-field span", { opacity: [.25, 1] }, 470, 270);
-      play(".autofill", rise, 780, 420, 230);
-      play(".enabled", { backgroundColor: ["#e1e4eb", "#3458dc"] }, 390, 420, 480);
-      play(".enabled i", { transform: ["translateX(0)", "translateX(100%)"] }, 390, 420, 480);
-      play(".request", rise, 300, 480);
-      play(".report", rise, 880, 490);
-      play(".report i", { transform: ["scaleX(0)", "scaleX(1)"] }, 1110, 600, 105);
+      // Keep the three panels on the same beat, including the hold and soft reset.
+      const holdUntil = 2000 + 3000;
+      const cycle = holdUntil + 320;
+      function loop(selector, frames, delay, duration, stagger = 0) {
+        scene.querySelectorAll(selector).forEach((node, i) => {
+          const start = delay + i * stagger;
+          const action = frames.map((frame, j) => ({
+            ...frame, offset: (start + duration * j / (frames.length - 1)) / cycle, easing: ease
+          }));
+          track(node.animate([
+            frames[0], ...action,
+            { ...frames[frames.length - 1], offset: holdUntil / cycle, easing: "ease-in-out" },
+            frames[0]
+          ], { duration: cycle, iterations: Infinity }));
+        });
+      }
+      loop(".pointer", [
+        { translate: "75% 115%", scale: 1 }, { translate: "0 0", scale: .82 }, { translate: "0 0", scale: 1 }
+      ], 140, 680);
+      loop(".client-field span", [{ opacity: .25 }, { opacity: 1 }], 470, 270);
+      loop(".autofill", rise, 780, 420, 230);
+      loop(".enabled", [{ backgroundColor: "#e1e4eb" }, { backgroundColor: "#3458dc" }], 390, 420, 480);
+      loop(".enabled i", [{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], 390, 420, 480);
+      loop(".request", rise, 300, 480);
+      loop(".report", rise, 880, 490);
+      loop(".report i", [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 1110, 600, 105);
       return effects;
     }
 
