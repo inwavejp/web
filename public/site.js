@@ -205,14 +205,15 @@
         return;
       }
 
-      // On a phone the dots are stacked. On desktop they enter together,
-      // so spread the horizontal drawing across a larger part of the viewport.
+      // On phones connect each dot as its text comes fully into view.
+      // On desktop the dots enter together, so use a wider scroll interval.
       const firstTop = steps[0].getBoundingClientRect().top;
-      const lastTop = steps[last].getBoundingClientRect().top;
+      const lastStep = steps[last].getBoundingClientRect();
+      const stacked = lastStep.top > firstTop;
       const available = innerHeight - header.offsetHeight;
-      const start = innerHeight - available * .18;
-      const end = innerHeight - available * (lastTop > firstTop ? .44 : .6);
-      const progress = (start - firstTop) / (lastTop - firstTop + start - end);
+      const start = innerHeight - (stacked ? lastStep.height : available * .18);
+      const range = stacked ? lastStep.top - firstTop : available * .22;
+      const progress = (start - firstTop) / range;
       const target = Math.max(0, Math.min(1, progress)) * last;
       if (position === target && list.classList.contains("tracking")) {
         previousTime = 0;
@@ -225,7 +226,7 @@
       const delta = target - position;
       const distance = Math.min(dt / 220, Math.abs(delta) * (1 - Math.exp(-dt / 55)));
       position += Math.sign(delta) * distance;
-      if (Math.abs(target - position) < .01 || firstTop >= innerHeight || lastTop < 0) {
+      if (Math.abs(target - position) < .01 || firstTop >= innerHeight || lastStep.top < 0) {
         position = target;
         previousTime = 0;
       } else {

@@ -36,8 +36,8 @@
   form.querySelector(".topics").addEventListener("change", updateExample);
   window.addEventListener("pageshow", updateExample);
 
-  // Carry the service into the form without clearing the visitor's other choices.
-  for (const link of document.querySelectorAll(".offers a[data-topic]")) {
+  // Carry the chosen topic into the form without clearing the visitor's other choices.
+  for (const link of document.querySelectorAll('a[href="#contact"][data-topic]')) {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || form.hidden || form.inert) return;
       const topic = form.querySelector(`input[value="${link.dataset.topic}"]`);

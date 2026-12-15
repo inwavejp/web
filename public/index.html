@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="only light">
   <title>inwave｜中小企業の業務システム開発・AI導入・Web制作</title>
-  <meta name="description" content="中小企業の業務に合わせた社内システム開発、AI導入・業務効率化、Webサイト制作、導入後のDX支援。業務改善の提案例やサービスの料金、開発の流れをご覧いただけます。">
+  <meta name="description" content="inwaveは中小企業の社内システム開発、AI導入、Webサイト制作を支援します。お使いのツールとの連携や、見積依頼の転記・通知の自動化など、具体的な提案例と料金をご覧いただけます。">
   <link rel="canonical" href="https://inwave.jp/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
     <div class="wrap header-inner">
       <a class="site-name" lang="en" href="#top" aria-label="Inwave. トップ">Inwave.</a>
       <nav id="navigation" aria-label="メインメニュー">
-        <a href="#about" lang="en">About</a>
+        <a href="#about" lang="en">Integrations</a>
         <a href="#solutions" lang="en">Solutions</a>
         <a href="#services" lang="en">Services</a>
         <a href="#process" lang="en">Process</a>
@@ -43,7 +43,7 @@
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>
         </summary>
         <nav aria-label="ページ内メニュー">
-          <a href="#about">inwaveについて</a>
+          <a href="#about">社内システム連携</a>
           <a href="#solutions">業務改善の提案例</a>
           <a href="#services">サービスと料金</a>
           <a href="#strengths">inwaveの強み</a>
@@ -264,37 +264,47 @@
     </section>
 
     <section class="wrap block about" id="about" aria-labelledby="about-title">
-      <div>
-        <span class="eyebrow" lang="en">About Inwave</span>
-        <h2 id="about-title"><span>バラバラの情報を、</span><br>ひとつの仕組みに。</h2>
-        <p>いつものExcelやメールを活かして、<br>転記や集計の手間を減らします。</p>
+      <div class="integration-copy">
+        <span class="eyebrow" lang="en">Integrations</span>
+        <h2 id="about-title"><span>いつものツールと</span><br>つながる社内システム。</h2>
+        <p>メールや書類から必要な情報をAIが読み取り、<br>転記や社内連絡の手間を減らします。</p>
       </div>
-      <figure class="connections" aria-label="Excel、メール、帳票の情報をまとめて、集計や請求書の作成を自動化する例">
-        <div class="inputs">
-          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"></use></svg>Excel</span>
-          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>メール</span>
-          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#files"></use></svg>帳票</span>
-        </div>
-        <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-          <path id="sheet-route" pathLength="1" d="M0 28H20C58 28 42 100 80 100H100"/>
-          <path id="mail-route" pathLength="1" d="M0 100H100"/>
-          <path id="file-route" pathLength="1" d="M0 172H20C58 172 42 100 80 100H100"/>
-          <use href="#sheet-route"/>
-          <use href="#mail-route"/>
-          <use href="#file-route"/>
+
+      <figure class="connections" role="img" aria-label="社内システムの連携例。GmailまたはGoogleフォームで届いた見積依頼をGeminiで整理し、Googleスプレッドシートに登録してSlackに通知します。">
+        <svg class="routes" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+          <g id="to-system">
+            <path pathLength="1" d="M96 90H145C188 90 158 130 203 130H300"/>
+            <path pathLength="1" d="M96 243H138C200 243 146 158 205 158H300"/>
+          </g>
+          <path id="to-ai" pathLength="1" d="M300 144V270"/>
+          <g id="from-system">
+            <path pathLength="1" d="M300 130H397C442 130 412 90 455 90H504"/>
+            <path pathLength="1" d="M300 158H395C454 158 400 243 462 243H504"/>
+          </g>
+          <use class="receive" href="#to-system"/>
+          <use class="extract" href="#to-ai"/>
+          <use class="send" href="#from-system"/>
         </svg>
-        <div class="hub"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"></use></svg>業務システム</div>
-        <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-          <path id="totals-route" pathLength="1" d="M0 100H19C57 100 45 64 81 64H100"/>
-          <path id="invoice-route" pathLength="1" d="M0 100H19C57 100 45 136 81 136H100"/>
-          <use href="#totals-route"/>
-          <use href="#invoice-route"/>
-        </svg>
-        <div class="outputs">
-          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg>自動集計</span>
-          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt-text"></use></svg>請求書作成</span>
+        <div class="app-node receive"><img src="assets/apps/gmail.svg" alt="" width="46" height="35" loading="lazy"><span>Gmail</span></div>
+        <div class="app-node receive lower"><img src="assets/apps/forms.png" alt="" width="48" height="48" loading="lazy"><span>Google フォーム</span></div>
+        <div class="app-node hub">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg>
+          社内システム
         </div>
+        <div class="app-node extract"><img src="assets/apps/gemini.svg" alt="" width="44" height="44" loading="lazy"><span>Gemini</span></div>
+        <div class="app-node send"><img src="assets/apps/sheets.png" alt="" width="48" height="48" loading="lazy"><span>Google スプレッドシート</span></div>
+        <div class="app-node send lower"><img src="assets/apps/slack.svg" alt="" width="40" height="40" loading="lazy"><span>Slack</span></div>
       </figure>
+
+      <div class="workflow">
+        <h3>連携例　見積依頼の受付</h3>
+        <ol>
+          <li>メールやフォームで見積依頼を受信</li>
+          <li>AIが会社名・依頼内容・希望納期を抽出</li>
+          <li>案件台帳に登録し、Slackで担当者に通知</li>
+        </ol>
+        <a href="#contact" data-topic="system">システム連携を相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+      </div>
     </section>
 
     <section class="wrap block" id="solutions" aria-labelledby="solutions-title">
@@ -403,7 +413,7 @@
         <a href="#contact" data-topic="ai">
           <img width="480" height="360" src="assets/ai.webp" alt="" loading="lazy">
           <h3>AI導入・業務効率化</h3>
-          <p>議事録作成や社内検索を効率化</p>
+          <p>メールや書類の読み取りを自動化</p>
           <span class="price"><b>10</b>万円〜</span>
           <span class="inquire">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
         </a>
@@ -493,8 +503,12 @@
           <p>「月末の集計が大変」など、今のお悩みだけでご相談いただけます。</p>
         </details>
         <details>
-          <summary>今のツールと連携できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-          <p>ExcelやCSVの取り込み、API連携など、今お使いのツールに合う方法をご案内します。</p>
+          <summary>今のツールを使い続けられますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>お使いのツール名と、自動化したい作業をお聞かせください。ご契約のプランや権限を確認し、API連携やExcel・CSVの取り込みなど、業務に合う方法をご提案します。</p>
+        </details>
+        <details>
+          <summary>AIの処理結果を人が確認できますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+          <p>はい。例えば、AIが読み取った見積依頼をいったん下書きにし、担当者が内容を確認してから案件台帳に登録する流れを設計できます。</p>
         </details>
         <details>
           <summary>開発費はどう決まりますか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
@@ -526,14 +540,14 @@
           <legend tabindex="-1">どんなご相談ですか？ <small>任意・複数選択可</small></legend>
           <div class="topics">
             <label>
-              <input type="checkbox" name="topic" value="system" data-example="例）複数のExcelに分かれた案件情報をまとめたいです。">
+              <input type="checkbox" name="topic" value="system" data-example="例）Gmailに届く見積依頼を案件台帳に自動で登録できますか？">
               <img src="assets/system.webp" width="80" height="60" loading="lazy" alt="">
               システムを作りたい
             </label>
             <label>
-              <input type="checkbox" name="topic" value="ai" data-example="例）会議の録音から議事録を作れますか？">
+              <input type="checkbox" name="topic" value="ai" data-example="例）注文書から品名や数量をAIで読み取れますか？">
               <img src="assets/ai.webp" width="80" height="60" loading="lazy" alt="">
-              AIで作業を減らしたい
+              AIで自動化したい
             </label>
             <label>
               <input type="checkbox" name="topic" value="web" data-example="例）会社紹介と採用情報を載せるサイトを考えています。">
@@ -588,7 +602,7 @@
   </main>
   <footer class="site-footer wrap">
     <nav class="footer-main" aria-label="フッターメニュー">
-      <a href="#about">inwaveについて</a>
+      <a href="#about">社内システム連携</a>
       <a href="#solutions">業務改善の提案例</a>
       <a href="#services">サービスと料金</a>
       <a href="#strengths">inwaveの強み</a>
