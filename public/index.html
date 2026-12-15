@@ -147,7 +147,7 @@
                     <div class="chart-scale"><span>1,500万</span><span>1,000万</span><span>500万</span><span>0</span></div>
                     <svg viewBox="0 0 480 150" preserveAspectRatio="none">
                       <path class="grid-lines" d="M0 0H480M0 50H480M0 100H480M0 150H480"/>
-                      <g fill="#e6e5e2">
+                      <g class="sales-bars">
                         <rect x="10" y="78" width="20" height="72" rx="2"/>
                         <rect x="50" y="91" width="20" height="59" rx="2"/>
                         <rect x="90" y="71" width="20" height="79" rx="2"/>
@@ -159,7 +159,7 @@
                         <rect x="330" y="75" width="20" height="75" rx="2"/>
                         <rect x="370" y="36" width="20" height="114" rx="2"/>
                         <rect x="410" y="45.7" width="20" height="104.3" rx="2"/>
-                        <rect x="450" y="21.6" width="20" height="128.4" rx="2" fill="#282725"/>
+                        <rect x="450" y="21.6" width="20" height="128.4" rx="2"/>
                       </g>
                       <path class="previous" d="M20 100L60 107 100 86 140 69 180 95 220 98 260 71 300 86 340 100 380 68 420 81 460 56"/>
                       <path class="last-point" d="M460 56h0" stroke-linecap="round"/>
@@ -174,10 +174,10 @@
                   <div class="panel-heading"><svg class="icon"><use href="assets/icons.svg#chart-pie"></use></svg> 案件の内訳</div>
                   <div class="distribution"><strong>18</strong>案件数</div>
                   <dl>
-                    <div><dt>見積中</dt><dd>4件</dd><dd>22%</dd></div>
-                    <div><dt>進行中</dt><dd>6件</dd><dd>33%</dd></div>
-                    <div><dt>入金待ち</dt><dd>3件</dd><dd>17%</dd></div>
-                    <div><dt>入金済</dt><dd>5件</dd><dd>28%</dd></div>
+                    <div data-stage="quote"><dt>見積中</dt><dd>4件</dd><dd>22%</dd></div>
+                    <div data-stage="work"><dt>進行中</dt><dd>6件</dd><dd>33%</dd></div>
+                    <div data-stage="due"><dt>入金待ち</dt><dd>3件</dd><dd>17%</dd></div>
+                    <div data-stage="paid"><dt>入金済</dt><dd>5件</dd><dd>28%</dd></div>
                   </dl>
                 </div>
               </div>
@@ -210,17 +210,17 @@
                 </div>
                 <div class="follow-ups">
                   <div class="panel-heading"><svg class="icon"><use href="assets/icons.svg#list-checks"></use></svg> 本日の対応 <time datetime="2026-11-18">11月18日（水）</time></div>
-                  <div class="task">
+                  <div class="task" data-stage="quote">
                     <time>09:30</time>
                     <span>見積の返答を確認<small>東和産業</small></span>
                     <i class="avatar" data-person="0"></i>
                   </div>
-                  <div class="task">
+                  <div class="task" data-stage="due">
                     <time>11:00</time>
                     <span>入金確認　¥540,000<small>みなと物流</small></span>
                     <i class="avatar" data-person="1"></i>
                   </div>
-                  <div class="task">
+                  <div class="task" data-stage="work">
                     <time>15:00</time>
                     <span>納品日の調整<small>小森工房</small></span>
                     <i class="avatar" data-person="3"></i>

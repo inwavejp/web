@@ -19,6 +19,9 @@
   --soft: #f6f7f9;
   --ink: #0d0d10;
   --blue: #3458dc;
+  --teal: #259d8b;
+  --violet: #8c65c2;
+  --amber: #d69428;
   --copy: #45454b;
   --grey: #64646b;
   --line: #e5e5e8;
@@ -196,11 +199,11 @@ details:not(.site-menu)::after {
 }
 details[open]::after, details:has(summary:hover)::after { transform: scaleX(1); }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); padding-left: 0; margin-top: 44px; }
-.steps li:nth-child(1) { --accent: #259d8b; }
+.steps li:nth-child(1) { --accent: var(--teal); }
 .steps li:nth-child(2) { --accent: #4683ca; }
-.steps li:nth-child(3) { --accent: #8c65c2; }
+.steps li:nth-child(3) { --accent: var(--violet); }
 .steps li:nth-child(4) { --accent: #db6a7a; }
-.steps li:nth-child(5) { --accent: #d69428; }
+.steps li:nth-child(5) { --accent: var(--amber); }
 .steps li { position: relative; padding: 27px min(2vw, 34px) 0 0; }
 .steps li:last-child { padding-right: 0; }
 /* Every segment runs from the centre of its own dot to the next dot. */
@@ -472,6 +475,7 @@ details[open]::after, details:has(summary:hover)::after { transform: scaleX(1); 
   .site-menu[open] nav { animation: menu-in .18s ease-out; }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
   .button, .icon { transition: transform .24s, background-color .24s, color .24s, opacity .2s; }
+  .actions .button, .actions .icon { transition-property: transform; }
   details::after { transition: transform .36s; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
