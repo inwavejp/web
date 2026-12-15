@@ -16,7 +16,7 @@
   });
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const illustrations = document.querySelectorAll(".example, .mini");
+  const illustrations = document.querySelectorAll(".example, .mini, .case-view");
 
   // Keep the resting artwork in the markup. Animations only run during a visit to a scene.
   function prepareIllustration(scene) {
@@ -34,11 +34,15 @@
     const rise = { opacity: [0, 1], translate: ["0 12px", "0 0"] };
     const reveal = { clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] };
 
+    if (scene.classList.contains("case-view")) {
+      play(".case-row span", rise, 360, 450, 370);
+      return effects;
+    }
+
     if (scene.classList.contains("mini")) {
-      play(".moving-field", {
-        transform: ["translate(11%, -126%) rotate(-5deg)", "translate(6%, 5%) rotate(1deg)", "none"]
-      }, 200, 1100);
-      play(".pointer", { scale: [1, .8, 1], translate: ["0 0", "0 0", "12% 22%"] }, 930, 440);
+      play(".pointer", { translate: ["75% 115%", "0 0", "0 0"], scale: [1, .82, 1] }, 140, 680);
+      play(".client-field span", { opacity: [.25, 1] }, 470, 270);
+      play(".autofill", rise, 780, 420, 230);
       play(".enabled", { backgroundColor: ["#e1e4eb", "#3458dc"] }, 390, 420, 480);
       play(".enabled i", { transform: ["translateX(0)", "translateX(100%)"] }, 390, 420, 480);
       play(".request", rise, 300, 480);
@@ -216,16 +220,21 @@
         return;
       }
 
-      // On phones connect each dot as its text comes fully into view.
-      // On desktop the dots enter together, so use a wider scroll interval.
+      // The last vertical segment is shorter because there is no gap after step 05.
       const firstTop = steps[0].getBoundingClientRect().top;
       const lastStep = steps[last].getBoundingClientRect();
-      const stacked = lastStep.top > firstTop;
-      const available = innerHeight - header.offsetHeight;
-      const start = innerHeight - (stacked ? lastStep.height : available * .18);
-      const range = stacked ? lastStep.top - firstTop : available * .22;
-      const progress = (start - firstTop) / range;
-      const target = Math.max(0, Math.min(1, progress)) * last;
+      let progress;
+      if (lastStep.top > firstTop) {
+        const marker = innerHeight - lastStep.height / 2;
+        progress = marker < lastStep.top
+          ? (marker - firstTop) / (lastStep.top - firstTop) * last
+          : last + (marker - lastStep.top) / (lastStep.height / 2);
+      } else {
+        const available = innerHeight - header.offsetHeight;
+        const start = innerHeight - available * .18;
+        progress = (start - firstTop) / (available * .22) * steps.length;
+      }
+      const target = Math.max(0, Math.min(steps.length, progress));
       if (position === target && list.classList.contains("tracking")) {
         previousTime = 0;
         return;
@@ -246,9 +255,10 @@
       }
 
       list.classList.add("tracking");
+      list.classList.toggle("complete", position >= steps.length);
       steps.forEach((step, i) => {
         step.classList.toggle("reached", position >= i);
-        if (i < last) step.style.setProperty("--segment", Math.max(0, Math.min(1, position - i)) * 100 + "%");
+        step.style.setProperty("--segment", Math.max(0, Math.min(1, position - i)) * 100 + "%");
       });
     }
 
