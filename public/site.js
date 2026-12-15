@@ -16,7 +16,7 @@
   });
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const illustrations = document.querySelectorAll(".example, .strengths-list");
+  const illustrations = document.querySelectorAll(".example, .mini");
 
   // Keep the resting artwork in the markup. Animations only run during a visit to a scene.
   function prepareIllustration(scene) {
@@ -33,20 +33,17 @@
     }
     const rise = { opacity: [0, 1], translate: ["0 12px", "0 0"] };
     const reveal = { clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] };
-    const settle = { opacity: [.14, 1, 1], transform: ["translateY(-16px)", "translateY(2px)", "none"], offset: [0, .75, 1] };
-    const trace = { strokeDasharray: ["1 1", "1 1"], strokeDashoffset: [1, 0] };
 
-    if (scene.classList.contains("strengths-list")) {
-      play(".layers > use", { transform: ["translate(-19px, 9px)", "none"] }, 60, 780);
-      play(".layers > g", { transform: ["translate(19px, -9px)", "none"] }, 140, 780);
-      play(".layers > path.accent-plane", settle, 650, 550);
-      play(".blocks use:not(.accent-plane)", settle, 480, 460, 85);
-      play(".blocks > path", { opacity: [0, 1] }, 1200, 280);
-      play(".blocks .accent-plane", settle, 1370, 630);
-      play(".support .guide", { opacity: [.18, 1] }, 900, 950);
-      play(".support use:not(.guide, .orbit-trace)", trace, 840, 1150, 70, "ease-in-out");
-      play(".orbit-trace", { strokeDashoffset: [0, -1], opacity: [0, 1, 1, 0] }, 1510, 1570, 0, "linear");
-      play(".support path.accent-line", trace, 2590, 690);
+    if (scene.classList.contains("mini")) {
+      play(".moving-field", {
+        transform: ["translate(11%, -126%) rotate(-5deg)", "translate(6%, 5%) rotate(1deg)", "none"]
+      }, 200, 1100);
+      play(".pointer", { scale: [1, .8, 1], translate: ["0 0", "0 0", "12% 22%"] }, 930, 440);
+      play(".enabled", { backgroundColor: ["#e1e4eb", "#3458dc"] }, 390, 420, 480);
+      play(".enabled i", { transform: ["translateX(0)", "translateX(100%)"] }, 390, 420, 480);
+      play(".request", rise, 300, 480);
+      play(".report", rise, 880, 490);
+      play(".report i", { transform: ["scaleX(0)", "scaleX(1)"] }, 1110, 600, 105);
       return effects;
     }
 
@@ -122,8 +119,7 @@
     const frame = section.querySelector(".solutions-frame");
     const proposals = [...frame.querySelectorAll(".proposal")];
     if (proposals.length < 2 || !CSS.supports("height", "1svh")) return;
-    const track = frame.querySelector(".story-track");
-    const segments = proposals.map(() => track.appendChild(document.createElement("span")));
+    const segments = proposals.map(proposal => proposal.querySelector("h3"));
     const header = document.querySelector(".site-header");
     section.style.setProperty("--count", proposals.length);
     let pin, step, active, lastPosition;
@@ -151,6 +147,11 @@
     }
 
     function layout() {
+      if (reduced.matches) {
+        step = 0;
+        section.classList.remove("is-story");
+        return;
+      }
       section.classList.add("is-story");
       // The spacer reserves 100svh per item. Unlike innerHeight, it stays fixed
       // when the mobile browser controls slide in and out.
@@ -173,6 +174,7 @@
 
     layout();
     document.fonts.ready.then(layout);
+    reduced.addEventListener("change", layout);
     window.addEventListener("resize", layout);
     window.addEventListener("pageshow", layout);
     window.addEventListener("scroll", () => {

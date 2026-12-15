@@ -31,9 +31,11 @@
     <div class="wrap header-inner">
       <a class="site-name" lang="en" href="#top" aria-label="Inwave. トップ">Inwave.</a>
       <nav id="navigation" aria-label="メインメニュー">
-        <a href="#services" lang="en">Services</a>
-        <a href="#solutions" lang="en">Solutions</a>
         <a href="#about" lang="en">About</a>
+        <a href="#solutions" lang="en">Solutions</a>
+        <a href="#services" lang="en">Services</a>
+        <a href="#process" lang="en">Process</a>
+        <a href="#faq" lang="en">FAQ</a>
       </nav>
       <details class="site-menu">
         <summary aria-label="メニュー">
@@ -42,8 +44,8 @@
         </summary>
         <nav aria-label="ページ内メニュー">
           <a href="#about">inwaveについて</a>
-          <a href="#services">サービスと料金</a>
           <a href="#solutions">業務改善の提案例</a>
+          <a href="#services">サービスと料金</a>
           <a href="#strengths">inwaveの強み</a>
           <a href="#process">開発の流れ</a>
           <a href="#faq">よくある質問</a>
@@ -56,11 +58,16 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="lead">
+        <a class="preview-link" href="#solutions">
+          <svg viewBox="0 0 22 18" aria-hidden="true" class="signal"><path d="M2 7v4M6.5 4v10M11 1.5v15M15.5 5.5v7M20 7v4"/></svg>
+          業務改善の提案例を見る
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
+        </a>
         <h1 id="headline">毎日の業務を、<br>もっとシンプルに。</h1>
         <p class="summary">中小企業のための<wbr>システム開発・AI導入・Web制作</p>
         <div class="actions">
           <a class="button" href="#contact">まずは相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-          <a class="button secondary" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="button secondary" href="#services">サービスと料金 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
       </div>
       <figure id="sales" role="img" aria-label="中小企業向けの案件・売上管理画面の例。売上の推移と案件の内訳、各案件の工程、本日の予定、最近の更新をまとめたダッシュボードです。">
@@ -258,8 +265,9 @@
 
     <section class="wrap block about" id="about" aria-labelledby="about-title">
       <div>
-        <h2 id="about-title" class="subtle-title">inwaveについて</h2>
-        <p>バラバラの情報を、<br>ひとつの仕組みに。</p>
+        <span class="eyebrow" lang="en">About Inwave</span>
+        <h2 id="about-title"><span>バラバラの情報を、</span><br>ひとつの仕組みに。</h2>
+        <p>いつものExcelやメールを活かして、<br>転記や集計の手間を減らします。</p>
       </div>
       <figure class="connections" aria-label="Excel、メール、帳票の情報をまとめて、集計や請求書の作成を自動化する例">
         <div class="inputs">
@@ -289,73 +297,20 @@
       </figure>
     </section>
 
-    <section class="wrap block" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">サービスと料金</h2>
-      <div class="offers">
-        <details>
-          <summary>
-            <img width="480" height="360" src="assets/system.webp" alt="" loading="lazy">
-            <span>社内システム開発</span>
-            <span class="price">50万円〜</span>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
-          </summary>
-          <div class="more">
-            <p>顧客・案件・請求を一つの画面で管理。業務に合わせて設計します。</p>
-            <a href="#contact" data-topic="system">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-          </div>
-        </details>
-        <details>
-          <summary>
-            <img width="480" height="360" src="assets/ai.webp" alt="" loading="lazy">
-            <span>AI導入・業務効率化</span>
-            <span class="price">10万円〜</span>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
-          </summary>
-          <div class="more">
-            <p>議事録の要約や社内資料の検索など、繰り返す作業にAIを取り入れます。</p>
-            <a href="#contact" data-topic="ai">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-          </div>
-        </details>
-        <details>
-          <summary>
-            <img width="480" height="360" src="assets/web.webp" alt="" loading="lazy">
-            <span>Webサイト制作</span>
-            <span class="price">15万円〜</span>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
-          </summary>
-          <div class="more">
-            <p class="phrases">会社らしさを伝える<wbr>デザインで、<wbr>信頼される<wbr>ブランドを<wbr>育てます。</p>
-            <a href="#contact" data-topic="web">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-          </div>
-        </details>
-        <details>
-          <summary>
-            <img width="480" height="360" src="assets/partner.webp" alt="" loading="lazy">
-            <span>DXパートナー</span>
-            <span class="price">月額5万円〜</span>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
-          </summary>
-          <div class="more">
-            <p>ツール選びから導入後の運用まで。月額で相談と改善を続けられます。</p>
-            <a href="#contact" data-topic="partner">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-          </div>
-        </details>
-      </div>
-    </section>
-
-
     <section class="wrap block" id="solutions" aria-labelledby="solutions-title">
       <div class="solutions-frame">
-        <h2 id="solutions-title">業務改善の提案例</h2>
-        <div class="story-progress" aria-hidden="true">
-          <div class="story-track"></div>
-          <svg class="icon"><use href="assets/icons.svg#arrow-right"></use></svg>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" lang="en">Solutions</span>
+            <h2 id="solutions-title">業務改善の提案例</h2>
+          </div>
+          <a class="next-section" href="#services">料金を見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
         <div class="proposal">
           <h3 id="clients-title"><span>01</span>顧客管理</h3>
           <div class="example" id="clients" role="group" aria-labelledby="clients-title">
             <figure>
-              <figcaption><small lang="en">Before</small>担当者ごとに別のExcel</figcaption>
+              <figcaption><small lang="en">Before</small>顧客リストが担当者ごとに分散</figcaption>
               <div class="scene">
                 <div class="sheets">
                   <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"></use></svg>顧客リスト_佐藤.xlsx</div>
@@ -366,7 +321,7 @@
             </figure>
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg>
             <figure>
-              <figcaption><small lang="en">After</small>全員の案件をひと目で</figcaption>
+              <figcaption><small lang="en">After</small>全員の商談状況をひと目で確認</figcaption>
               <div class="scene">
                 <div class="sample ledger">
                   <div class="sample-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users-round"></use></svg>顧客台帳</div>
@@ -434,73 +389,104 @@
       </div>
     </section>
 
+    <section class="wrap block" id="services" aria-labelledby="services-title">
+      <span class="eyebrow" lang="en">Services</span>
+      <h2 id="services-title">サービスと料金</h2>
+      <div class="offers">
+        <a href="#contact" data-topic="system">
+          <img width="480" height="360" src="assets/system.webp" alt="" loading="lazy">
+          <h3>社内システム開発</h3>
+          <p>顧客・案件・請求をまとめて管理</p>
+          <span class="price"><b>50</b>万円〜</span>
+          <span class="inquire">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+        </a>
+        <a href="#contact" data-topic="ai">
+          <img width="480" height="360" src="assets/ai.webp" alt="" loading="lazy">
+          <h3>AI導入・業務効率化</h3>
+          <p>議事録作成や社内検索を効率化</p>
+          <span class="price"><b>10</b>万円〜</span>
+          <span class="inquire">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+        </a>
+        <a href="#contact" data-topic="web">
+          <img width="480" height="360" src="assets/web.webp" alt="" loading="lazy">
+          <h3>Webサイト制作</h3>
+          <p>会社の強みを伝え、信頼を育てる</p>
+          <span class="price"><b>15</b>万円〜</span>
+          <span class="inquire">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+        </a>
+        <a href="#contact" data-topic="partner">
+          <img width="480" height="360" src="assets/partner.webp" alt="" loading="lazy">
+          <h3>DXパートナー</h3>
+          <p>ツール選びや導入後の改善を支援</p>
+          <span class="price"><small>月額</small><b>5</b>万円〜</span>
+          <span class="inquire">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span>
+        </a>
+      </div>
+    </section>
 
     <section class="wrap block" id="strengths" aria-labelledby="strengths-title">
+      <span class="eyebrow" lang="en">Why Inwave</span>
       <h2 id="strengths-title">inwaveの強み</h2>
       <div class="strengths-list">
         <div>
-          <svg class="layers" viewBox="0 0 180 120" aria-hidden="true">
-            <path id="plane" d="M21 77 90 45l69 32v4l-69 32-69-32z M21 77l69 32 69-32 M90 109v4"/>
-            <use href="#plane" y="-18" class="accent-plane"/>
-            <g>
-              <use href="#plane" y="-36"/>
-              <path d="M44 30.3 113 62.3M67 19.6 136 51.7M44 51.7 113 19.6M67 62.3 136 30.3" fill="none" opacity=".42"/>
-            </g>
-            <path d="m67 40.9 23-10.6 23 10.6-23 10.8z" class="accent-plane"/>
-          </svg>
+          <div class="mini fields" aria-hidden="true">
+            <div class="mini-panel">
+              <div>取引先<span>日和デザイン</span></div>
+              <div>案件名<span>オフィス移転</span></div>
+              <div class="moving-field">納品日<span>11月25日</span>
+                <svg viewBox="0 0 24 24" class="pointer"><path d="m3 3 18 7-7 3-3 8z"/></svg>
+              </div>
+            </div>
+          </div>
           <h3>現場に合わせる</h3>
-          <p>いつもの作業手順を画面に反映</p>
+          <p>いつもの作業順で入力できる画面に。</p>
         </div>
         <div>
-          <svg class="blocks" viewBox="0 0 180 120" aria-hidden="true">
-            <defs><path id="module" d="m24 60 19-9 19 9v21l-19 9-19-9z M24 60l19 9 19-9M43 69v21"/></defs>
-            <use href="#module"/>
-            <use href="#module" x="44" y="-22"/>
-            <use href="#module" x="22" y="-11"/>
-            <use href="#module" x="66" y="-11"/>
-            <use href="#module" x="44"/>
-            <use href="#module" x="88"/>
-            <use href="#module" x="22" y="11"/>
-            <use href="#module" x="66" y="11"/>
-            <use href="#module" x="44" y="22"/>
-            <path d="M68 36v22M106 36v22M87 45v22" stroke-dasharray="2 3"/>
-            <use href="#module" x="44" y="-42" class="accent-plane"/>
-          </svg>
+          <div class="mini modules" aria-hidden="true">
+            <div class="mini-panel">
+              <div><svg class="icon"><use href="assets/icons.svg#briefcase-business"></use></svg>案件管理<span class="enabled"><i></i></span></div>
+              <div><svg class="icon"><use href="assets/icons.svg#receipt-text"></use></svg>請求書の発行<span class="enabled"><i></i></span></div>
+              <div><svg class="icon"><use href="assets/icons.svg#chart-column"></use></svg>売上レポート<span></span></div>
+            </div>
+          </div>
           <h3>小さく始める</h3>
-          <p>必要な機能を一つずつ追加</p>
+          <p>必要な機能から、一つずつ追加。</p>
         </div>
         <div>
-          <svg class="support" viewBox="0 0 180 120" aria-hidden="true">
-            <g fill="none">
-              <defs><path id="orbit" pathLength="1" d="M90 50C66 20 58 15 44 15a35 35 0 0 0 0 70C78 85 102 15 136 15a35 35 0 0 1 0 70C122 85 114 80 90 50Z"/></defs>
-              <use href="#orbit"/>
-              <use href="#orbit" y="5"/>
-              <use href="#orbit" y="10" class="guide"/>
-              <use href="#orbit" y="15"/>
-              <use href="#orbit" y="20"/>
-              <use href="#orbit" y="8" class="accent-line orbit-trace" opacity="0" stroke-dasharray=".16 .84"/>
-              <path d="M15 45c4-14 16-23 29-23 35 0 56 70 92 70 16 0 28-9 33-21" class="accent-line" pathLength="1"/>
-            </g>
-          </svg>
+          <div class="mini support" aria-hidden="true">
+            <div class="mini-panel">
+              <div class="request">担当者別に売上を見たいです</div>
+              <div class="report">
+                <span>担当者別売上</span>
+                <div>佐藤<i></i></div>
+                <div>小林<i></i></div>
+                <div>鈴木<i></i></div>
+              </div>
+            </div>
+          </div>
           <h3>導入後も支える</h3>
-          <p>現場の声をもとに継続して改善</p>
+          <p>使う人の声を聞いて、機能を改善。</p>
         </div>
       </div>
     </section>
 
     <section class="wrap block" id="process" aria-labelledby="process-title">
+      <span class="eyebrow" lang="en">Process</span>
       <h2 id="process-title">開発の流れ</h2>
       <ol class="steps">
-        <li id="listen"><span lang="en">Step 01</span><h3>ご相談</h3><p>困っている作業を伺います</p></li>
-        <li id="define"><span lang="en">Step 02</span><h3>業務整理</h3><p>重複する作業を洗い出します</p></li>
-        <li id="design"><span lang="en">Step 03</span><h3>設計・試作</h3><p>試作画面で使い勝手を確認</p></li>
-        <li id="develop"><span lang="en">Step 04</span><h3>開発・導入</h3><p>動作を確認して現場へ</p></li>
-        <li id="improve"><span lang="en">Step 05</span><h3>運用・改善</h3><p>使う人の声をもとに調整</p></li>
+        <li id="listen"><span>01</span><h3>ご相談</h3><p>手間のかかる作業を伺います</p></li>
+        <li id="define"><span>02</span><h3>業務整理</h3><p>重複する作業を洗い出します</p></li>
+        <li id="design"><span>03</span><h3>設計・試作</h3><p>試作画面で使い勝手を確認</p></li>
+        <li id="develop"><span>04</span><h3>開発・導入</h3><p>動作を確認して現場へ</p></li>
+        <li id="improve"><span>05</span><h3>運用・改善</h3><p>使う人の声をもとに調整</p></li>
       </ol>
     </section>
 
     <section class="wrap block split" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">よくある質問</h2>
+      <div>
+        <span class="eyebrow" lang="en">FAQ</span>
+        <h2 id="faq-title">よくある質問</h2>
+      </div>
       <div class="questions">
         <details>
           <summary>相談前に準備は必要ですか？ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
@@ -527,8 +513,9 @@
 
     <section class="contact wrap block" id="contact" aria-labelledby="contact-title">
       <div class="contact-intro">
+        <span class="eyebrow" lang="en">Contact</span>
         <h2 id="contact-title">お問い合わせ</h2>
-        <p>メールアドレスだけでご相談いただけます。</p>
+        <p>まだ内容が決まっていなくても大丈夫です。<br>メールアドレスだけでご相談いただけます。</p>
       </div>
       <form id="contact-form" method="post" action="/api/contact" hidden>
         <ol class="contact-progress" aria-label="お問い合わせの手順">
@@ -600,18 +587,15 @@
     </section>
   </main>
   <footer class="site-footer wrap">
-    <div class="footer-main">
-      <div><a class="site-name" lang="en" href="#top" aria-label="inwave トップ">inwave</a><p>中小企業のためのAI・DX支援</p></div>
-      <nav aria-label="フッターメニュー">
-        <a href="#about">inwaveについて</a>
-        <a href="#services">サービスと料金</a>
-        <a href="#solutions">業務改善の提案例</a>
-        <a href="#strengths">inwaveの強み</a>
-        <a href="#process">開発の流れ</a>
-        <a href="#faq">よくある質問</a>
-        <a href="#contact">お問い合わせ</a>
-      </nav>
-    </div>
+    <nav class="footer-main" aria-label="フッターメニュー">
+      <a href="#about">inwaveについて</a>
+      <a href="#solutions">業務改善の提案例</a>
+      <a href="#services">サービスと料金</a>
+      <a href="#strengths">inwaveの強み</a>
+      <a href="#process">開発の流れ</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
     <details class="privacy" id="privacy">
       <summary>プライバシーポリシー <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
       <div>
@@ -621,6 +605,7 @@
         <p>メールアドレス、お名前、電話番号、ご相談内容は、お問い合わせへの対応に使用します。入力内容はCloudflareを通じてinwaveのGmailに届きます。内容の訂正や削除をご希望の際は、contact@inwave.jp までご連絡ください。</p>
       </div>
     </details>
+    <div class="wordmark" aria-hidden="true">Inwave.</div>
     <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>
   </footer>
 </body>
