@@ -22,9 +22,9 @@ function setup() {
   return { env, sent, submit };
 }
 
-test("a topic and a reply address suffice, and the recipient stays fixed", async () => {
+test("an email address alone reaches the fixed inbox as a general inquiry", async () => {
   const { sent, submit } = setup();
-  const response = await submit({ to: "elsewhere@example.com", cc: "other@example.org" });
+  const response = await submit({ topics: [], to: "elsewhere@example.com", cc: "other@example.org" });
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.deepEqual(await response.json(), { ok: true });
@@ -35,6 +35,28 @@ test("a topic and a reply address suffice, and the recipient stays fixed", async
   assert.equal(sent[0].replyTo, input.email);
   assert.match(sent[0].subject, /まずは相談したい/);
   assert.match(sent[0].text, /記入なし/);
+  assert.doesNotMatch(sent[0].text, /お名前/);
+});
+
+test("the old form and omitted optional fields still produce general inquiries", async () => {
+  const { sent, submit } = setup();
+  await submit();
+  await submit({ topics: undefined, message: undefined });
+  assert.equal(sent.length, 2);
+  assert.deepEqual(sent[0], sent[1]);
+});
+
+test("a service, fee and schedule can be requested together with an optional name", async () => {
+  const { sent, submit } = setup();
+  const response = await submit({ topics: ["web", "cost", "time"], name: "　山田 太郎　" });
+  assert.equal(response.status, 200);
+  assert.match(sent[0].subject, /Webサイト制作・費用を知りたい・納期を知りたい/);
+  assert.match(sent[0].text, /お名前\n山田 太郎\n/);
+  assert.doesNotMatch(sent[0].subject, /山田/);
+  assert.equal(sent[0].replyTo, input.email);
+  await submit({ topics: ["cost"], name: " " });
+  assert.match(sent[1].subject, /費用を知りたい$/);
+  assert.doesNotMatch(sent[1].text, /お名前/);
 });
 
 test("multiple services and optional text are delivered as plain text", async () => {
@@ -48,8 +70,11 @@ test("multiple services and optional text are delivered as plain text", async ()
 
 test("invalid topics, header injection, spam and oversized messages send nothing", async () => {
   const { sent, submit } = setup();
-  for (const topics of [[], "web", ["unknown"], ["web", "web"], [null]]) {
+  for (const topics of [null, "web", ["unknown"], ["web", "web"], [null]]) {
     assert.equal((await submit({ topics })).status, 400);
+  }
+  for (const name of [[], null, "a".repeat(81), "田中\nsomeone@example.com", "a\u2028b"]) {
+    assert.equal((await submit({ name })).status, 400);
   }
   for (const email of ["", null, "name@domain", "x..y@example.com", "x@example.com\r\nBcc:a@example.com"]) {
     assert.equal((await submit({ email })).status, 422);

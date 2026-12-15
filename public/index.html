@@ -59,7 +59,8 @@
         <h1 id="headline">毎日の業務を、<br>もっとシンプルに。</h1>
         <p class="summary">中小企業のための<wbr>システム開発・AI導入・Web制作</p>
         <div class="actions">
-          <a class="button" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="button" href="#contact">まずは相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="button secondary" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
       </div>
       <figure id="sales" role="img" aria-label="案件・売上管理システムの画面例。月間売上や受注件数、進行中の案件数と、見積から入金までの進捗がひと目でわかるダッシュボードです。">
@@ -190,6 +191,7 @@
           </summary>
           <div class="more">
             <p>顧客・案件・請求を一つの画面で管理。業務に合わせて設計します。</p>
+            <a href="#contact" data-topic="system">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
           </div>
         </details>
         <details>
@@ -199,7 +201,10 @@
             <span class="price">10万円〜</span>
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
           </summary>
-          <div class="more"><p>議事録の要約や社内資料の検索など、繰り返す作業にAIを取り入れます。</p></div>
+          <div class="more">
+            <p>議事録の要約や社内資料の検索など、繰り返す作業にAIを取り入れます。</p>
+            <a href="#contact" data-topic="ai">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </div>
         </details>
         <details>
           <summary>
@@ -208,7 +213,10 @@
             <span class="price">15万円〜</span>
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
           </summary>
-          <div class="more"><p class="phrases">会社らしさを伝える<wbr>デザインで、<wbr>信頼される<wbr>ブランドを<wbr>育てます。</p></div>
+          <div class="more">
+            <p class="phrases">会社らしさを伝える<wbr>デザインで、<wbr>信頼される<wbr>ブランドを<wbr>育てます。</p>
+            <a href="#contact" data-topic="web">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </div>
         </details>
         <details>
           <summary>
@@ -217,7 +225,10 @@
             <span class="price">月額5万円〜</span>
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
           </summary>
-          <div class="more"><p>ツール選びから導入後の運用まで。月額で相談と改善を続けられます。</p></div>
+          <div class="more">
+            <p>ツール選びから導入後の運用まで。月額で相談と改善を続けられます。</p>
+            <a href="#contact" data-topic="partner">相談する <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </div>
         </details>
       </div>
     </section>
@@ -407,54 +418,64 @@
     <section class="contact wrap block" id="contact" aria-labelledby="contact-title">
       <div class="contact-intro">
         <h2 id="contact-title">お問い合わせ</h2>
-        <a href="mailto:contact@inwave.jp">contact@inwave.jp <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
-        <noscript><p>上記のアドレスまでメールでご相談ください。</p></noscript>
+        <p>メールアドレスだけでご相談いただけます。</p>
       </div>
       <form id="contact-form" method="post" action="/api/contact" hidden>
         <fieldset>
-          <legend>ご相談内容 <small>複数選択可</small></legend>
+          <legend>相談したいこと <small>任意・複数選択可</small></legend>
           <div class="topics">
             <label>
-              <input type="checkbox" name="topic" value="system">
+              <input type="checkbox" name="topic" value="system" data-example="例）複数のExcelに分かれた案件情報をまとめたいです。">
               <img src="assets/system.webp" width="80" height="60" loading="lazy" alt="">
-              社内システム開発
+              システムを作りたい
             </label>
             <label>
-              <input type="checkbox" name="topic" value="ai">
+              <input type="checkbox" name="topic" value="ai" data-example="例）会議の録音から議事録を作れますか？">
               <img src="assets/ai.webp" width="80" height="60" loading="lazy" alt="">
-              AI導入・業務効率化
+              AIで作業を減らしたい
             </label>
             <label>
-              <input type="checkbox" name="topic" value="web">
+              <input type="checkbox" name="topic" value="web" data-example="例）会社紹介と採用情報を載せるサイトを考えています。">
               <img src="assets/web.webp" width="80" height="60" loading="lazy" alt="">
-              Webサイト制作
+              Webサイトを作りたい
             </label>
             <label>
-              <input type="checkbox" name="topic" value="partner">
+              <input type="checkbox" name="topic" value="partner" data-example="例）社内にIT担当者がいないので、ツール選びから相談したいです。">
               <img src="assets/partner.webp" width="80" height="60" loading="lazy" alt="">
-              DXパートナー
+              ITの相談相手がほしい
             </label>
-            <label class="open-topic">
-              <input type="checkbox" name="topic" value="general">
-              まずは相談したい
+            <label class="question-topic">
+              <input type="checkbox" name="topic" value="cost" data-example="例）初期費用のほかに、毎月いくらかかりますか？">
+              費用を知りたい
+            </label>
+            <label class="question-topic">
+              <input type="checkbox" name="topic" value="time" data-example="例）今からお願いすると、いつごろ使い始められますか？">
+              納期を知りたい
             </label>
           </div>
         </fieldset>
-        <label class="reply" for="reply-email">返信先メールアドレス</label>
+        <label class="reply" for="reply-email">返信先メールアドレス <small>必須</small></label>
         <input type="email" id="reply-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.jp" required>
         <details class="note">
-          <summary><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>メッセージを追加 <small>任意</small></summary>
-          <textarea name="message" aria-label="メッセージ" rows="4" maxlength="1000" placeholder="お困りのことやご希望など"></textarea>
+          <summary><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>お名前・メッセージを追加 <small>任意</small></summary>
+          <label for="contact-name">お名前</label>
+          <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="80" placeholder="山田 太郎">
+          <label for="contact-message">メッセージ</label>
+          <textarea id="contact-message" name="message" rows="3" maxlength="1000" placeholder="例）Excelでの月末の集計を自動化できますか？"></textarea>
         </details>
         <label class="contact-trap" aria-hidden="true">URL<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="contact-policy">送信前に<a href="#privacy">プライバシーポリシー</a>をご確認ください。</p>
         <p id="contact-error" role="alert"></p>
-        <button type="submit" class="button"><span>送信する</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
+        <button type="submit" class="button"><span>この内容で相談する</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
       </form>
       <div class="contact-done" tabindex="-1" role="status" hidden>
         <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>
         <h3>お問い合わせを受け付けました</h3>
-        <p>内容を確認し、ご入力のアドレスにメールでご連絡します。</p>
+        <p>内容を確認し、ご入力のアドレスにメールでお返事します。</p>
+      </div>
+      <div class="direct-mail">
+        <noscript><p>メールで直接ご相談ください。</p></noscript>
+        <a href="mailto:contact@inwave.jp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>contact@inwave.jp</a>
       </div>
     </section>
   </main>
@@ -477,7 +498,7 @@
         <h3>サイトの閲覧について</h3>
         <p>当サイトの配信にはCloudflareを利用しています。ページの表示や不正アクセスの防止のため、IPアドレスやブラウザの情報などが処理される場合があります。</p>
         <h3>お問い合わせについて</h3>
-        <p>ご相談内容とメールアドレスは、お問い合わせへの対応に使用します。入力内容はCloudflareを通じてinwaveのGmailに届きます。内容の訂正や削除をご希望の際は、contact@inwave.jp までご連絡ください。</p>
+        <p>メールアドレス、お名前、ご相談内容は、お問い合わせへの対応に使用します。入力内容はCloudflareを通じてinwaveのGmailに届きます。内容の訂正や削除をご希望の際は、contact@inwave.jp までご連絡ください。</p>
       </div>
     </details>
     <div class="footer-bottom"><small lang="en">© inwave</small><a href="#top">ページ先頭へ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>

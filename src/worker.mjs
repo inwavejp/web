@@ -3,6 +3,8 @@ const topics = new Map([
   ["ai", "AI導入・業務効率化"],
   ["web", "Webサイト制作"],
   ["partner", "DXパートナー"],
+  ["cost", "費用を知りたい"],
+  ["time", "納期を知りたい"],
   ["general", "まずは相談したい"]
 ]);
 
@@ -56,24 +58,26 @@ async function contact(request, env) {
   }
   if (!data || data.website !== "") return reply(400);
   if (!validEmail(data.email)) return reply(422);
-  const { topics: selected, email, message } = data;
-  if (!Array.isArray(selected) || !selected.length || selected.length > topics.size ||
+  const { topics: selected = [], email, name = "", message = "" } = data;
+  if (!Array.isArray(selected) || selected.length > topics.size ||
       new Set(selected).size !== selected.length || !selected.every(id => topics.has(id))) return reply(400);
+  if (typeof name !== "string" || name.length > 80 || /[\x00-\x1f\x7f\u2028\u2029]/.test(name)) return reply(400);
   if (typeof message !== "string" || message.length > 1000 || message.includes("\0")) return reply(400);
 
-  const services = selected.map(id => topics.get(id));
+  const interests = selected.length ? selected.map(id => topics.get(id)) : [topics.get("general")];
   try {
     await env.CONTACT_MAIL.send({
       from: { name: "Inwave", email: "contact@inwave.jp" },
       to: env.CONTACT_TO,
       replyTo: email,
-      subject: "【inwave】お問い合わせ｜" + services.join("・"),
+      subject: "【inwave】お問い合わせ｜" + interests.join("・"),
       text: [
         "inwave.jp のお問い合わせフォームから届きました。",
         "",
         "ご相談内容",
-        ...services.map(label => "・" + label),
+        ...interests.map(label => "・" + label),
         "",
+        ...(name.trim() ? ["お名前", name.trim(), ""] : []),
         "返信先メールアドレス",
         email,
         "",

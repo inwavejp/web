@@ -2,32 +2,47 @@
   const form = document.getElementById("contact-form");
   const button = form.querySelector("button");
   const label = button.querySelector("span");
+  const submitText = label.textContent;
   const error = document.getElementById("contact-error");
   const done = document.querySelector(".contact-done");
-  const firstTopic = form.querySelector('[name="topic"]');
   const email = form.elements.email;
+  const contactName = form.elements.namedItem("name");
   const message = form.elements.message;
+  const defaultExample = message.placeholder;
+
+  function updateExample() {
+    const topic = form.querySelector('[name="topic"]:checked');
+    message.placeholder = topic?.dataset.example || defaultExample;
+  }
+  form.querySelector(".topics").addEventListener("change", updateExample);
+  window.addEventListener("pageshow", updateExample);
+
+  // Carry the service into the form without clearing the visitor's other choices.
+  for (const link of document.querySelectorAll(".offers a[data-topic]")) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || form.hidden) return;
+      const topic = form.querySelector(`input[value="${link.dataset.topic}"]`);
+      if (topic) {
+        topic.checked = true;
+        updateExample();
+      }
+    });
+  }
 
   form.querySelector(".contact-policy a").addEventListener("click", () => {
     document.getElementById("privacy").open = true;
   });
   form.addEventListener("input", () => {
     error.textContent = "";
-    firstTopic.setCustomValidity("");
     email.setCustomValidity("");
-    form.querySelector(".note small").textContent = message.value.trim() ? "入力済み" : "任意";
+    const hasNote = contactName.value.trim() || message.value.trim();
+    form.querySelector(".note small").textContent = hasNote ? "入力済み" : "任意";
   });
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (button.disabled) return;
     const data = new FormData(form);
-    const topics = data.getAll("topic");
-    if (!topics.length) {
-      firstTopic.setCustomValidity("ご相談内容を1つ以上選んでください。");
-      firstTopic.reportValidity();
-      return;
-    }
     error.textContent = "";
     button.disabled = true;
     label.textContent = "送信中…";
@@ -38,8 +53,9 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          topics,
+          topics: data.getAll("topic"),
           email: email.value.trim(),
+          name: contactName.value.trim(),
           message: message.value.trim(),
           website: data.get("website")
         })
@@ -62,7 +78,7 @@
       form.inert = false;
       form.removeAttribute("aria-busy");
       button.disabled = false;
-      label.textContent = "送信する";
+      label.textContent = submitText;
     }
     if (email.validity.customError) email.reportValidity();
     else button.focus();
