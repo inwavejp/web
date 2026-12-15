@@ -353,8 +353,17 @@
   }
 }
 
-/* The same people appear in the customer management example. */
-.avatar { display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%; background: url("assets/team-demo.webp") 0 0 / 200% auto; vertical-align: middle; }
-.avatar[data-person="1"] { background-position: 100% 0; }
-.avatar[data-person="2"] { background-position: 0 100%; }
-.avatar[data-person="3"] { background-position: 100% 100%; }
+/* Shared default avatar for the dashboard and customer list. */
+.avatar {
+  --silhouette: color-mix(in srgb, var(--grey) 64%, var(--paper));
+  display: inline-block;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background:
+    radial-gradient(circle closest-side at 50% 36%, var(--silhouette) 48%, transparent 54%),
+    radial-gradient(ellipse 35% 34% at 50% 94%, var(--silhouette) 94%, transparent 100%),
+    var(--line);
+}
