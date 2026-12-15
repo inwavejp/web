@@ -240,10 +240,7 @@ details[open]::after, .privacy:has(summary:hover)::after,
   --spectrum: linear-gradient(var(--direction), var(--teal), var(--indigo), var(--violet),
     var(--rose), var(--orange), var(--ochre), var(--aqua));
 }
-.questions {
-  border-top: 2px solid var(--line);
-  border-image: var(--spectrum) 1;
-}
+.questions { border-top: 2px solid var(--ink); }
 .questions details::after { height: 2px; background: var(--spectrum); }
 .steps {
   position: relative;
