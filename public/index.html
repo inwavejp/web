@@ -63,84 +63,171 @@
           <a class="button secondary" href="#services">サービスを見る <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
         </div>
       </div>
-      <figure id="sales" role="img" aria-label="案件・売上管理システムの画面例。月間売上や受注件数、進行中の案件数と、見積から入金までの進捗がひと目でわかるダッシュボードです。">
+      <figure id="sales" role="img" aria-label="中小企業向けの案件・売上管理画面の例。今月の売上、受注、見積の回答待ち、入金待ちを集計し、案件ごとの工程と今日対応する取引先を確認できます。">
         <div class="app-host">
-          <div class="desk">
-            <div class="desk-bar">
-              <strong><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg>案件・売上管理システム</strong>
-              <time datetime="2026-11"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg>2026年11月</time>
+          <div class="desk" aria-hidden="true">
+            <div class="desk-sidebar">
+              <div class="desk-name">
+                <svg viewBox="0 0 28 28" fill="currentColor">
+                  <rect width="28" height="28" rx="7"/>
+                  <path fill="white" d="M5 21v-7l4-3v10zm7 0V9l4-3v15zm7 0v-9l4-3v12z"/>
+                </svg>
+                Sales Desk
+              </div>
+              <div class="desk-nav">
+                <span><svg class="icon"><use href="assets/icons.svg#layout-dashboard"></use></svg> ダッシュボード</span>
+                <span><svg class="icon"><use href="assets/icons.svg#briefcase-business"></use></svg> 案件一覧</span>
+                <span><svg class="icon"><use href="assets/icons.svg#users-round"></use></svg> 取引先</span>
+                <span><svg class="icon"><use href="assets/icons.svg#file-text"></use></svg> 見積書</span>
+                <span><svg class="icon"><use href="assets/icons.svg#receipt-text"></use></svg> 請求・入金</span>
+                <span><svg class="icon"><use href="assets/icons.svg#calendar-days"></use></svg> カレンダー</span>
+                <span><svg class="icon"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg> 売上レポート</span>
+                <span><svg class="icon"><use href="assets/icons.svg#settings"></use></svg> 設定</span>
+              </div>
+              <div class="sales-goal">
+                <span><svg class="icon"><use href="assets/icons.svg#goal"></use></svg> 今月の売上目標</span>
+                <strong>85.6<small>%</small></strong>
+                <div class="goal-track"></div>
+                <small>目標まであと<b>216万円</b></small>
+              </div>
+              <div class="desk-account">
+                <span class="avatar" data-person="0"></span>
+                <span>佐藤 直樹<small>営業部</small></span>
+                <svg class="icon"><use href="assets/icons.svg#chevrons-up-down"></use></svg>
+              </div>
             </div>
-            <div class="desk-sidebar" aria-hidden="true">
-              <span><svg class="icon"><use href="assets/icons.svg#layout-dashboard"></use></svg>ダッシュボード</span>
-              <span><svg class="icon"><use href="assets/icons.svg#briefcase-business"></use></svg>案件一覧</span>
-              <span><svg class="icon"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg>売上管理</span>
-              <span><svg class="icon"><use href="assets/icons.svg#receipt-text"></use></svg>請求管理</span>
-              <span><svg class="icon"><use href="assets/icons.svg#users-round"></use></svg>取引先</span>
-              <div class="desk-account"><span class="avatar" data-person="0"></span>佐藤 直樹<small>営業部</small></div>
-            </div>
-            <dl class="metrics">
-              <div><dt>月間売上</dt><dd>¥12,840,000</dd></div>
-              <div><dt>受注件数</dt><dd>14<small>件</small></dd></div>
-              <div><dt>進行中の案件</dt><dd>6<small>件</small></dd></div>
-            </dl>
-            <div class="analytics">
-              <div class="revenue">
-                <div class="metric-heading">売上推移<span class="change">前月比 +23.1%</span><span class="chart-key"><span>当月</span><span>前月</span></span></div>
-                <div class="chart">
-                  <svg viewBox="0 -4 580 138" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="revenue-fill" x2="0" y2="1">
-                        <stop stop-color="#4163ee" stop-opacity=".2"/>
-                        <stop offset="1" stop-color="#4163ee" stop-opacity="0"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M0 0H580M0 43H580M0 87H580M0 130H580" stroke="#e6e9ef" fill="none"/>
-                    <path d="M0 130L19 123H97L116 108H135L155 98H232L251 78H309L329 73H367L387 59H445L464 41H483L503 37H561L580 24"
-                      fill="none" stroke="#aab4cb" stroke-width="1.6" stroke-dasharray="4 4"/>
-                    <path d="M-4 140V130H0L20 123H40L60 114H80L100 107H140L160 94H200L220 89L240 72H280L300 64H340L360 45H440L460 23H480L500 7H540L560 0H584V140"
-                      fill="url(#revenue-fill)" stroke="#4163ee" stroke-width="2.4"/>
-                  </svg>
+
+            <div class="desk-main">
+              <div class="desk-bar">
+                <svg class="icon"><use href="assets/icons.svg#panel-left"></use></svg> 営業部 <span>/</span> <b>ダッシュボード</b>
+                <div class="desk-team">
+                  <span class="avatar" data-person="1"></span>
+                  <span class="avatar" data-person="2"></span>
+                  <span class="avatar" data-person="3"></span>
+                  <span class="avatar" data-person="0"></span>
                 </div>
-                <div class="chart-dates"><span>11/1</span><span>11/8</span><span>11/15</span><span>11/22</span><span>11/30</span></div>
+                <svg class="icon"><use href="assets/icons.svg#bell"></use></svg>
               </div>
-              <div class="pipeline">
-                <div class="metric-heading">案件ステータス</div>
-                <div class="distribution"><span><strong>18</strong> 件</span></div>
-                <dl>
-                  <div><dt class="quoted">見積中</dt><dd>4件</dd></div>
-                  <div><dt class="won">受注</dt><dd>6件</dd></div>
-                  <div><dt class="invoiced">請求済</dt><dd>3件</dd></div>
-                  <div><dt class="paid">入金済</dt><dd>5件</dd></div>
-                </dl>
+              <div class="desk-title">
+                <div>おはようございます、佐藤さん<strong>案件・売上管理</strong></div>
+                <time datetime="2026-11"><svg class="icon"><use href="assets/icons.svg#calendar-days"></use></svg> 2026年11月 <svg class="icon"><use href="assets/icons.svg#chevron-down"></use></svg></time>
+                <span><svg class="icon"><use href="assets/icons.svg#download"></use></svg> レポート出力</span>
+              </div>
+
+              <dl class="metrics">
+                <div>
+                  <dt>今月の売上 <svg class="icon"><use href="assets/icons.svg#chart-column"></use></svg></dt>
+                  <dd>¥12,840,000</dd>
+                  <dd class="metric-note">前月比<b>↑ 23.1%</b></dd>
+                </div>
+                <div>
+                  <dt>受注件数 <svg class="icon"><use href="assets/icons.svg#circle-check"></use></svg></dt>
+                  <dd>14<small>件</small></dd>
+                  <dd class="metric-note">前月比<b>↑ 2件</b></dd>
+                </div>
+                <div>
+                  <dt>見積の回答待ち <svg class="icon"><use href="assets/icons.svg#file-text"></use></svg></dt>
+                  <dd>4<small>件</small></dd>
+                  <dd class="metric-note">本日期限<b>1件</b></dd>
+                </div>
+                <div>
+                  <dt>入金待ち <svg class="icon"><use href="assets/icons.svg#receipt-text"></use></svg></dt>
+                  <dd>¥1,860,000</dd>
+                  <dd class="metric-note">請求書<b>3件</b></dd>
+                </div>
+              </dl>
+
+              <div class="analytics">
+                <div class="revenue">
+                  <div class="panel-heading"><svg class="icon"><use href="assets/icons.svg#chart-column"></use></svg> 売上推移
+                    <span class="chart-key"><span>売上</span><span>前年</span></span>
+                    <small>直近12か月 <svg class="icon"><use href="assets/icons.svg#chevron-down"></use></svg></small>
+                  </div>
+                  <div class="chart">
+                    <div class="chart-scale"><span>1,500万</span><span>1,000万</span><span>500万</span><span>0</span></div>
+                    <svg viewBox="0 0 480 150" preserveAspectRatio="none">
+                      <path class="grid-lines" d="M0 0H480M0 50H480M0 100H480M0 150H480"/>
+                      <g fill="#e6e5e2">
+                        <rect x="10" y="78" width="20" height="72" rx="2"/>
+                        <rect x="50" y="91" width="20" height="59" rx="2"/>
+                        <rect x="90" y="71" width="20" height="79" rx="2"/>
+                        <rect x="130" y="44" width="20" height="106" rx="2"/>
+                        <rect x="170" y="80" width="20" height="70" rx="2"/>
+                        <rect x="210" y="63" width="20" height="87" rx="2"/>
+                        <rect x="250" y="49" width="20" height="101" rx="2"/>
+                        <rect x="290" y="61" width="20" height="89" rx="2"/>
+                        <rect x="330" y="75" width="20" height="75" rx="2"/>
+                        <rect x="370" y="36" width="20" height="114" rx="2"/>
+                        <rect x="410" y="45.7" width="20" height="104.3" rx="2"/>
+                        <rect x="450" y="21.6" width="20" height="128.4" rx="2" fill="#282725"/>
+                      </g>
+                      <path class="previous" d="M20 100L60 107 100 86 140 69 180 95 220 98 260 71 300 86 340 100 380 68 420 81 460 56"/>
+                      <path class="last-point" d="M460 56h0" stroke-linecap="round"/>
+                    </svg>
+                    <div class="chart-dates">
+                      <span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span>
+                      <span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pipeline">
+                  <div class="panel-heading"><svg class="icon"><use href="assets/icons.svg#chart-pie"></use></svg> 案件の内訳</div>
+                  <div class="distribution"><strong>18</strong>案件数</div>
+                  <dl>
+                    <div><dt>見積中</dt><dd>4件</dd><dd>22%</dd></div>
+                    <div><dt>進行中</dt><dd>6件</dd><dd>33%</dd></div>
+                    <div><dt>入金待ち</dt><dd>3件</dd><dd>17%</dd></div>
+                    <div><dt>入金済</dt><dd>5件</dd><dd>28%</dd></div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="operations">
+                <div class="schedule">
+                  <div class="panel-heading"><svg class="icon"><use href="assets/icons.svg#clock-3"></use></svg> 案件スケジュール <small>今月 <svg class="icon"><use href="assets/icons.svg#chevron-down"></use></svg></small></div>
+                  <div class="gantt">
+                    <div class="gantt-header">
+                      <span>案件名</span>
+                      <div><span>11/1</span><span>11/8</span><span>11/15</span><span>11/22</span><span>11/29</span></div>
+                    </div>
+                    <div class="gantt-row">
+                      <span><svg class="icon"><use href="assets/icons.svg#building-2"></use></svg> オフィス移転<small>日和デザイン</small></span>
+                      <div class="gantt-track"><span><i class="avatar" data-person="1"></i>現地調査</span></div>
+                    </div>
+                    <div class="gantt-row">
+                      <span><svg class="icon"><use href="assets/icons.svg#wrench"></use></svg> 倉庫の設備点検<small>北庭ロジスティクス</small></span>
+                      <div class="gantt-track"><span><i class="avatar" data-person="0"></i>点検・報告</span></div>
+                    </div>
+                    <div class="gantt-row">
+                      <span><svg class="icon"><use href="assets/icons.svg#package"></use></svg> 什器の追加納品<small>小森工房</small></span>
+                      <div class="gantt-track"><span><i class="avatar" data-person="3"></i>製作・納品</span></div>
+                    </div>
+                    <div class="gantt-row">
+                      <span><svg class="icon"><use href="assets/icons.svg#briefcase-business"></use></svg> 会議室の改装<small>青葉プランニング</small></span>
+                      <div class="gantt-track"><span><i class="avatar" data-person="2"></i>内装工事</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="follow-ups">
+                  <div class="panel-heading"><svg class="icon"><use href="assets/icons.svg#list-checks"></use></svg> 本日の対応 <time datetime="2026-11-18">11月18日（水）</time></div>
+                  <div class="task">
+                    <time>09:30</time>
+                    <span>見積の返答を確認<small>東和産業</small></span>
+                    <i class="avatar" data-person="0"></i>
+                  </div>
+                  <div class="task">
+                    <time>11:00</time>
+                    <span>入金確認　¥540,000<small>みなと物流</small></span>
+                    <i class="avatar" data-person="1"></i>
+                  </div>
+                  <div class="task">
+                    <time>15:00</time>
+                    <span>納品日の調整<small>小森工房</small></span>
+                    <i class="avatar" data-person="3"></i>
+                  </div>
+                </div>
               </div>
             </div>
-            <table class="case-table" aria-label="最近の案件">
-              <thead>
-                <tr><th scope="col">案件名</th><th scope="col" class="company">取引先</th><th scope="col" class="owner">担当者</th><th scope="col" class="amount">金額</th><th scope="col">ステータス</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">オフィス移転</th><td class="company">日和デザイン</td>
-                  <td class="owner"><span class="avatar" data-person="1"></span>小林 美月</td>
-                  <td class="amount">¥1,680,000</td><td><span class="quoted">見積中</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">倉庫の設備点検</th><td class="company">北庭ロジスティクス</td>
-                  <td class="owner"><span class="avatar" data-person="0"></span>佐藤 直樹</td>
-                  <td class="amount">¥540,000</td><td><span class="won">受注</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">什器の追加納品</th><td class="company">小森工房</td>
-                  <td class="owner"><span class="avatar" data-person="3"></span>清水 彩</td>
-                  <td class="amount">¥680,000</td><td><span class="invoiced">請求済</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">会議室の改装</th><td class="company">青葉プランニング</td>
-                  <td class="owner"><span class="avatar" data-person="2"></span>鈴木 遼</td>
-                  <td class="amount">¥1,200,000</td><td><span class="paid">入金済</span></td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </figure>

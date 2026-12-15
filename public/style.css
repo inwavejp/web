@@ -174,26 +174,12 @@ summary::-webkit-details-marker { display: none; }
 .secondary .icon { transform: rotate(90deg); }
 .secondary:hover .icon { transform: translateY(2px) rotate(90deg); }
 #sales {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 1140px);
+  /* Keep the charts in view on shorter laptop displays. */
+  width: min(100%, clamp(936px, 130svh, 1140px));
   margin: clamp(34px, 5.5svh, 64px) auto 0;
 }
 .app-host {
-  padding: 9px;
-  background: var(--soft);
-  background: color-mix(in srgb, var(--soft) 97%, var(--blue));
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: 0 14px 60px -22px #324faf38, 0 3px 12px #1c364311;
-}
-#sales::before {
-  content: "";
-  z-index: -1;
-  position: absolute;
-  inset: -23px max(-5vw, -104px) 0;
-  background: radial-gradient(color-mix(in srgb, var(--blue) 25%, transparent) 1px, transparent 1px) 0 0/15px 15px;
-  mask-image: linear-gradient(transparent, #000 23%, #000 75%, transparent);
+  container-type: inline-size;
 }
 
 details { position: relative; }
@@ -464,8 +450,7 @@ details[open]::after, details:has(summary:hover)::after { transform: scaleX(1); 
   .actions { margin-top: 20px; gap: 9px; }
   .actions .button { padding-inline: clamp(12px, 4vw, 20px); min-height: 44px; font-size: 14px; gap: 8px; }
   #sales { margin-top: clamp(26px, 4svh, 36px); }
-  .app-host { padding: 4px; margin-inline: -5px; border-radius: 20px; }
-  #sales::before { display: none; }
+  .app-host { margin-inline: -5px; }
   .questions p { font-size: 15px; }
   .questions summary { font-size: 16px; gap: 18px; padding-block: 20px; }
   .footer-main { display: block; padding-bottom: 34px; }
